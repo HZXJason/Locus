@@ -1,0 +1,35 @@
+name: ✨ Feature Request / 功能建议
+description: Suggest a new indicator, drawing tool, workflow, or UX improvement / 建议新指标、画线工具、看盘交互或体验优化
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / 所属方向
+      options:
+        - Indicator / Overlay (技术指标)
+        - Drawing Tool (画线工具)
+        - Chart Workspace / Multi-Screen (多图布局与交互)
+        - Trade Plans / Alerts / Push (交易计划与推送)
+        - Bar Replay / Journal (回放与复盘)
+        - Python Bridge / Quant Workflow (Python 桥接与量化)
+        - Platform / Performance / Other (平台、性能或其他)
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Trading Workflow / Pain Point (使用场景与痛点)
+      description: What workflow are you trying to accomplish? / 你在什么看盘或交易场景下需要这个能力？
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 期望效果
+      description: Describe how you envision this feature working in Locus / 描述你期待的交互或功能形态
+    validations:
+      required: true

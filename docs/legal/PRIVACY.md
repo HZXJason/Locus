@@ -1,0 +1,173 @@
+# Locus Privacy Policy
+
+**Version:** 2026-12-03.1  
+**Effective Date:** 2026-12-03  
+**Publisher & Privacy Contact:** Jason (Individual Developer, China)  
+**Email:** [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)  
+**Official Repository:** [https://github.com/HZXJason/Locus](https://github.com/HZXJason/Locus)
+
+> **Executive Summary**
+>
+> Official Locus desktop builds follow a **local-first architecture**. Locus has **no user account system, no publisher-operated cloud sync or market-data relay server, no advertising SDK, no usage analytics or telemetry upload, and no automatic crash-report submission**. Your research assets and settings remain on your device by default.
+>
+> **Important Notice:** Local-first does not mean completely offline. Whenever you enable a market data source, configure an outbound push/webhook channel, check for software updates (via public GitHub Releases metadata; automatic launch checks can be disabled in Settings), or open an external link, your device communicates directly with the selected third-party service. Additionally, **API keys, optional proxy URLs, and push-channel credentials saved in the local SQLite database are not encrypted at the application layer and are not stored in an OS credential vault in the current build**. Please review this Policy carefully before using Locus.
+
+---
+
+## 1. Scope & Definitions
+
+1. **Scope:** This Privacy Policy governs the official **Locus desktop application** (application identifier: `com.locus.terminal`), its bundled offline legal notices, and voluntary user-support communications sent to the Publisher.
+2. **Exclusions:** This Policy does not govern data processing conducted independently by market data providers you connect to, local bridge scripts you operate, third-party messaging or webhook platforms, cloud storage providers you use for backups, code-hosting platforms, or your operating system. Those services are governed by their own terms and privacy policies.
+3. **Browser Development Previews:** Browser-based development previews may use synthetic data and browser storage and do not reflect the connectivity or storage behavior of official desktop releases.
+
+---
+
+## 2. Data Stored & Processed Locally on Your Device
+
+Locus processes and stores the following categories of data locally on your device to render charts, restore workspaces, evaluate trade-plan alerts, record trade reviews, and remember preferences. The Publisher does not receive or access these local records through any Locus server.
+
+### 2.1 Market Data Caches & Metadata (Local SQLite)
+
+- Cached historical and live OHLCV candles, corporate actions (dividends and splits), instrument directories and metadata, observed trading sessions, and adjustment-anchor histories for drawings.
+- **Purpose:** Fast symbol switching, incremental history synchronization, local price-adjustment calculations (QFQ/HFQ), and offline viewing of cached charts.
+
+### 2.2 Research Assets & Trade Journal (Local SQLite)
+
+- **Watchlists & Layouts:** Watchlist groups and symbols, section tags and color flags, and multi-pane tiling layouts.
+- **Charts & Drawings:** Vector drawings, indicator templates, drawing style templates, and local image annotations you insert onto charts (PNG/JPEG/WebP stored as SHA-256-keyed BLOBs in local SQLite; legacy IndexedDB images migrate automatically upon read, and unreferenced image blobs are pruned on startup).
+- **Trade Plans & Alert Logs:** User-configured trade-plan conditions, execution coverage logs, and triggered alert history.
+- **Trade Journal:** Plan-linked or manual trade reviews, including planned/actual entry, exit, stop-loss, and take-profit levels, R-multiples, custom tags, free-text notes, and optional chart snapshots (Base64 images).
+- **Local File Imports:** Watchlist `.txt` / `.csv` files or pasted text imported via Watchlist Import are parsed exclusively on-device and are never uploaded to the Publisher.
+
+### 2.3 Interface Preferences & Legal Acknowledgement (WebView Storage)
+
+- Stored in desktop WebView `localStorage`: display language, dark/light theme, price-color convention, timeframe favorites, drawing toolbar favorites and position, workspace tabs, market-onboarding dismissal state, and update-check preferences (auto-check toggle, skipped version, and last-check timestamp under `locus.updates.prefs.v1`).
+- **Notice Acknowledgement:** When you acknowledge these notices on first launch or after a material version update, Locus records only the **notice version and timestamp** locally (`locus.legal.acknowledgement`) to avoid repeating the prompt. This record never leaves your device and does not constitute blanket consent to any unrelated data processing.
+
+### 2.4 Data-Source, Proxy & Push-Channel Credentials (Local SQLite) — Security Disclosure
+
+- Market API base URLs, optional bearer tokens saved in **Data Sources** (`provider_configs`, `saved_market_endpoints`), optional in-app HTTP/HTTPS proxy URLs (`app_settings`, including any embedded proxy credentials if entered), together with Telegram Bot Tokens, Chat IDs, Webhook URLs (which may embed `access_token` or `key` parameters), and custom Webhook Bearer secrets saved in **Push & Webhooks** (`notification_channels`), are stored in your local SQLite database.
+
+> **Security Limitation & Mandatory Precaution:**
+> **The current build does not encrypt these credentials at the application layer and does not integrate with macOS Keychain, Windows Credential Manager, or Linux Secret Service.** Their protection depends on your device's physical security, OS account isolation, full-disk encryption (such as FileVault or BitLocker), filesystem permissions, and system backup practices.
+> - Configure market data sources using **read-only market-data credentials only**;
+> - **Never enter order-execution or withdrawal API keys, brokerage passwords, wallet private keys, or seed/recovery phrases anywhere in Locus.**
+
+### 2.5 Local Workspace Backup & Restore (`.json`)
+
+- Exporting via **Settings → Backup & Restore** bundles your watchlists, drawings, trade plans, journal entries (optionally including chart snapshots), indicator templates, drawing templates, workspace layouts, and selected frontend layout/watchlist preferences into a local `.json` file.
+- **Credential Exclusion Safeguard:** Backup export **strictly excludes all market data source configurations (including API keys) and all push channel configurations (including Webhook URLs, Bot Tokens, and secrets)**. Restoring a backup merges workspace assets without reading, altering, or overwriting your local credentials or push channels.
+- **Plaintext Notice:** Exported `.json` files are **unencrypted plaintext** and may contain personal watchlists, trading strategy conditions, journal notes, and chart snapshots. If you store backup files in iCloud, Dropbox, Git repositories, or share them externally, protect them appropriately under your chosen storage service's terms.
+
+---
+
+## 3. Direct Outbound Connections & Third-Party Services
+
+Locus does not transmit your research assets without your configuration or action. Your device initiates **direct** outbound network requests (with no Locus relay server) solely in the following scenarios:
+
+### 3.1 Market Data Providers & Localhost Bridges
+
+- **When triggered:** When you enable a preset feed during onboarding or in **Data Sources**, submit a custom API endpoint, or enable a localhost bridge, Locus connects directly to detect compatible formats, refresh instrument directories, fetch historical/live prices and corporate actions, and evaluate active trade plans.
+- **Protocols & Routing:**
+  - Official crypto presets (Binance, OKX, Bitget) use encrypted HTTPS REST and WSS WebSocket streams, including periodic WebSocket health pings (`locus-health`);
+  - Built-in US equity presets support Yahoo Finance (HTTPS REST and WSS streaming), EastMoney US (HTTPS REST), Finnhub (HTTPS REST and WSS streaming using your API key), and Alpaca (HTTPS REST and IEX WSS streaming using your Key ID & Secret); China A-share presets (EastMoney format, spanning its history, search, and quote services) use HTTPS REST;
+  - If you configure an optional in-app HTTP/HTTPS proxy in **Data Sources**, outbound market-data requests, push/webhook alerts, and software update checks route through that proxy while loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) always bypass it;
+  - Remote custom market APIs enforce `https://`; loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) may use `http://`;
+  - When a localhost bridge is enabled, Locus may also request `/studies` on the configured loopback endpoint to fetch custom user-computed chart overlays and markers;
+  - Submitting a new endpoint sends format-detection sample requests carrying the entered bearer token to that endpoint only; switching between saved endpoints isolates each token to its original address; automatic HTTP redirects are disabled.
+- **Information Received by Providers:** Your outbound IP address, requested symbols and intervals, request timing, application User-Agent (`Locus/0.1`, `Locus-Bridge/0.1`, or `Locus-Bridge-Studies/0.1`), and any required authentication token. A local bridge may forward requests further according to its own user-controlled code.
+- **Independent Relationship:** Technical compatibility or disabled default presets do not make any provider a data processor acting on Jason's behalf, nor do they imply endorsement or affiliation. See [Market Data & Third-Party Services](DATA_SOURCES.md) and each provider's privacy policy.
+
+### 3.2 Outbound Push & Webhook Alert Channels
+
+- **When triggered:** Only when you configure and enable a channel in **Settings → Push & Webhooks** and either a trade plan fires or you click **Test**, your device sends a direct HTTP POST request to the configured service (automatic redirects disabled).
+- **Supported Channels:** Telegram Bot API (`https://api.telegram.org`), Feishu / Lark Webhook, DingTalk Webhook, WeCom Webhook, Discord Webhook, Bark (iOS Push), and custom JSON Webhooks.
+- **Information Transmitted:** Your outbound IP address, application User-Agent (`Locus-Alerts/0.1`), channel authentication credentials (Bot Token, Chat ID, Webhook URL, or optional Bearer secret), and alert payload (plan name, direction, symbol, exchange, timeframe, trigger price or threshold, plus the full structured `signal` JSON object for custom JSON Webhooks).
+- **Transport Security Notice:** Push channels accept both `https://` and `http://` to accommodate local or private-network receivers. **Always use `https://` for any non-local webhook endpoint** to prevent interception of alerts or credentials in transit.
+
+### 3.3 Operating-System Notifications & Background Execution
+
+- Triggered trade plans invoke native desktop notifications (requesting notification authorization on macOS). Notifications can display the **symbol, plan name, direction, and trigger price**.
+- Your operating system may display or retain notifications in the notification center or on the lock screen according to your OS settings. Adjust lock-screen visibility in system settings if desired.
+- While active trade plans exist, closing the main window may hide Locus to the system tray to maintain local monitoring until you explicitly quit the application.
+
+### 3.4 Software Update Checks (GitHub Releases)
+
+- **When triggered:** When you click **Settings → Check for Updates**, or on main-window launch if automatic update checks are enabled and at least 24 hours have elapsed since the previous check, Locus sends a standard HTTPS GET request to the public GitHub Releases API (`https://api.github.com/repos/HZXJason/Locus/releases/latest`, automatic redirects disabled; routes through your in-app HTTP proxy if configured).
+- **Zero-Tracking Scope:** This request retrieves only the latest public release tag, release notes, and official download links. **No account ID, device identifier, crash report, or local research asset is transmitted.** GitHub receives standard network request metadata (outbound IP address, timestamp, and User-Agent `Locus/<version>`) governed by GitHub's privacy statement.
+- **User Control:** You can turn off automatic launch checks anytime inside **Settings → Check for Updates**, after which Locus only checks when you click manually.
+
+### 3.5 External Links & Local Diagnostics
+
+- **External Links:** Clicking a GitHub repository, release, provider legal document, or `mailto:` link opens your system's browser or email client. GitHub and your email provider govern data processed on their platforms. **Public GitHub issues are visible to everyone.**
+- **Diagnostics:** Technical errors may write to local process stderr or OS diagnostic logs; Locus never uploads logs automatically. If you voluntarily share logs, screenshots, backup files, or database copies for troubleshooting, **redact all API keys, push/webhook tokens, personal financial holdings, and unrelated sensitive information beforehand**.
+
+---
+
+## 4. Information You Voluntarily Provide When Contacting the Publisher
+
+1. **What We Receive:** When you email [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com) or post in the official repository, Jason receives your sender address, message body, attachments, and any context you choose to include. Do not share personal data of third parties unless you are lawfully authorized to do so.
+2. **Purposes:** Used strictly to respond to your inquiry, investigate and resolve reported bugs, address software licensing questions, fulfill privacy or rights requests, and meet applicable legal obligations.
+3. **Legal Bases:** Where applicable law requires identifying a lawful basis for processing voluntary support correspondence, processing relies on one or more of the following depending on context and jurisdiction:
+   - **Performance of requested assistance or relevant contractual relationship** (e.g., technical support or licensing inquiries);
+   - **Compliance with legal obligations** (e.g., responding to statutory rights or regulatory requests);
+   - **Explicit separate consent**, where specifically required by applicable law;
+   - **Legitimate interests** (where EU/UK GDPR applies, limited to resolving your voluntary inquiry without overriding your fundamental rights and freedoms; you may object at any time).
+   - No single legal basis is claimed to govern every jurisdiction or activity, and first-run acknowledgement does not substitute for separate consent where required by law.
+
+---
+
+## 5. International Data Transfers
+
+1. **User-Initiated Third-Party Connections:** Enabling market data feeds, overseas push/webhook platforms (such as Telegram or Discord), or remote custom gateways outside your country causes your device to communicate directly across borders with those third-party operators. Such transfers are initiated solely by your local configuration and are governed by the chosen provider's location, terms, and privacy policy. The Publisher does not relay these requests and makes no representation regarding a third-party provider's transfer safeguards; accepting these terms is not blanket consent to third-party international transfers.
+2. **Support Communications:** The Publisher is based in the People's Republic of China. If you contact the Publisher from outside mainland China by email or GitHub, the correspondence you voluntarily send will be received and processed in China solely to handle your request.
+
+---
+
+## 6. Retention, Storage Locations & Complete Deletion
+
+### 6.1 Local Device Data
+
+- **Retention:** Local records remain on your device until deleted or overwritten via the app, backup operations, or your operating system. Aside from startup cleanup of unreferenced drawing image blobs and older dated price-basis cache vintages, Locus does not promise fixed automatic expiry for all local caches or records.
+- **Credential Removal Limits:** Clearing an API key in Data Sources or deleting a push channel removes the active SQLite record locally, but **does not revoke the credential or webhook with its issuer** and cannot guarantee secure erasure from filesystem journals, SQLite WAL files, or OS/cloud backups. Always revoke and rotate compromised credentials directly with the issuing service.
+- **Complete Removal Paths:** Uninstalling the application binary may leave user data behind. To erase all local Locus data, **fully quit Locus**, back up anything you wish to keep, and delete the application data directory (`locus.sqlite`, `-wal`, `-shm`) plus associated WebView storage:
+  - **macOS:** `~/Library/Application Support/com.locus.terminal/` (and WebKit/Caches storage for `com.locus.terminal`)
+  - **Windows:** `%APPDATA%\com.locus.terminal\` (and WebView2 user data under `com.locus.terminal`)
+  - **Linux:** `~/.local/share/com.locus.terminal/` (or `$XDG_DATA_HOME/com.locus.terminal/`) and associated WebKitGTK storage
+- Deleting only `locus.sqlite` does not clear WebView preferences or exported `.json` backup files. The Publisher cannot remotely access or delete files on your device or logs held by third-party providers.
+
+### 6.2 Support Correspondence
+
+- Emails and correspondence are retained only for as long as necessary to resolve your request, comply with applicable legal obligations, or address disputes, after which they are manually deleted (no automated scheduled deletion is promised).
+- You may request deletion at [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com). Underlying email hosts and backups may retain copies temporarily under their own policies.
+
+---
+
+## 7. Your Choices & Statutory Rights
+
+1. **In-App Controls:** You may disable or remove market data sources, clear saved API keys, pause or delete push channels, edit or delete watchlists, drawings, trade plans, and journal entries, export local backups, and manage OS notification permissions at any time.
+2. **Statutory Data-Subject Rights:** Regarding personal information actually held by the Publisher (such as support correspondence), and to the extent granted by applicable law (including PRC PIPL, EU/UK GDPR, CCPA/CPRA, or comparable laws), you may request:
+   - Access to, copies of, or portability of your personal information;
+   - Rectification or completion of inaccurate or incomplete information;
+   - Deletion or restriction of processing;
+   - Objection to processing based on legitimate interests, or withdrawal of consent (without affecting prior lawful processing);
+   - Lodging a complaint with your competent data-protection authority.
+3. **Exercising Rights:** Submit requests to [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com). Requests are handled within statutory deadlines where applicable, with identity verification limited to what is reasonably necessary. The Publisher cannot access or erase records held solely on your device or independently by third-party services.
+4. **No Sale or Behavioral Advertising:** Locus does not sell personal information, does not share personal information for cross-context behavioral advertising, and uses no advertising cookies or telemetry opt-ins.
+
+---
+
+## 8. Children & Minors
+
+Locus is a financial-market analysis tool intended for adults and is **not directed at children or minors below the applicable statutory minimum age** (e.g., under 14 under PRC PIPL or under 13/16 under applicable international laws). Do not submit minors' personal information via email or public issues. If you believe such information has been sent without required guardian consent, contact [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com) for prompt review and deletion.
+
+---
+
+## 9. Policy Updates & Contact
+
+1. **Changes:** Material updates to this Policy will receive a new version number and effective date and will trigger an in-app notice upon your next launch. Where new processing legally requires separate consent, such consent will be sought prior to that processing.
+2. **Preservation of Rights:** Nothing in this Policy limits rights granted to you under mandatory applicable law.
+3. **Contact:** For questions, concerns, or privacy requests:
+   - **Publisher & Privacy Contact:** Jason (China)
+   - **Email:** [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)
+   - **Related Legal Documents:** [Terms of Use & Software License](TERMS.md) · [Investment & Alert Risk Disclosure](RISK.md) · [Market Data & Third-Party Services](DATA_SOURCES.md)

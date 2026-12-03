@@ -1,0 +1,38 @@
+name: 📡 Data Source Request / 数据源适配请求
+description: Request a new market, exchange, or API adapter / 申请接入新的市场、交易所或官方行情接口
+title: "[Data Source] "
+labels: ["data-source"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Market / Provider Name (市场或数据提供方)
+      placeholder: "e.g. Bybit Futures / HK Equities / Polygon.io"
+    validations:
+      required: true
+
+  - type: input
+    id: docs_url
+    attributes:
+      label: Official Public API Documentation URL (官方接口文档链接)
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: auth_type
+    attributes:
+      label: Access Model / 接入方式
+      options:
+        - Public market endpoint (公开行情接口)
+        - Free-tier BYOK API key (免费自有 Key)
+        - Paid BYOK API key (付费自有 Key)
+        - Local bridge / broker gateway (本地桥接或券商网关)
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes & Requirements / 补充说明
+      description: Required timeframes, WebSocket support, corporate actions, or regional notes / 周期、WS 推送、复权或地区访问需求

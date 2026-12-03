@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussions / 社区交流与提问
+    url: https://github.com/HZXJason/Locus/discussions
+    about: Ask usage questions, share Python Bridge studies, or vote on roadmap ideas / 使用咨询、分享 Python 指标脚本或参与路线图讨论
+  - name: 🔒 Security & Licensing / 安全漏洞、隐私与授权联系
+    url: mailto:zixuan_hui@foxmail.com
+    about: Report security issues, privacy requests, or licensing inquiries privately / 私下反馈安全问题、隐私或商业授权事宜

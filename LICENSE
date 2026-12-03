@@ -1,0 +1,40 @@
+Locus — Proprietary Software License
+Copyright (c) 2026 Jason. All rights reserved.
+
+Official binaries
+Jason grants you a free, non-exclusive permission to download, install and use
+unmodified official Locus binaries for lawful personal or internal business use.
+You may keep backup copies for your own use. This permission does not grant a
+right to sell, sublicense, distribute or repackage the binaries for others.
+Please share a link to the official project instead of redistributing copies.
+
+Source code
+Publication of the source code does not grant an open-source license. Except for
+rights required by applicable law or granted under the terms of the hosting
+platform (including GitHub's viewing and platform-forking rights), no permission
+is granted to copy, modify, redistribute, sublicense or incorporate the original
+Locus source code into another product without prior written authorization.
+
+Third-party components
+Third-party components remain subject to their respective licenses. Nothing in
+this license restricts rights granted to you under those licenses. See
+THIRD_PARTY_NOTICES.md. Market data is not licensed by this software license.
+
+Warranty and liability
+To the extent permitted by applicable law, the software is provided "AS IS"
+and "AS AVAILABLE", without warranties of merchantability, fitness for a
+particular purpose, accuracy, availability or non-infringement. To that extent,
+Jason is not liable for indirect or consequential loss, including lost profits,
+lost data or investment losses arising from use of or inability to use Locus.
+Nothing here excludes or limits liability for fraud, intentional misconduct,
+gross negligence, or any liability or consumer right that applicable law does
+not allow to be excluded or limited. This paragraph does not guarantee immunity
+from legal responsibility.
+
+The accompanying terms in docs/legal/TERMS.md explain the product's use and
+limitations. Any future change to licensing must be stated expressly; merely
+publishing a repository does not change this license.
+
+Publisher: Jason, China
+Contact: zixuan_hui@foxmail.com
+Official project: https://github.com/HZXJason/Locus

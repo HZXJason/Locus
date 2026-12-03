@@ -1,0 +1,74 @@
+name: 🐛 Bug Report / 缺陷反馈
+description: Report a crash, chart issue, data-feed problem, or alert bug / 报告崩溃、图表显示异常、行情连接或提醒问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **⚠️ 隐私与安全提醒 / Privacy Warning**
+        > Public issues are visible to everyone. **NEVER** paste API keys, Webhook URLs/tokens, proxy passwords, private account records, or unredacted logs/screenshots.
+        > 公开 Issue 全网可见，提交前请务必打码或删除 API 密钥、Webhook Token、代理密码及个人账户信息。
+
+  - type: input
+    id: version
+    attributes:
+      label: Locus Version / 软件版本
+      description: Found in Settings → Check for Updates / 可在「设置 → 检查更新」查看
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System / 操作系统
+      options:
+        - macOS (Apple Silicon / M1-M4)
+        - macOS (Intel)
+        - Windows (Source Build)
+        - Linux (Source Build)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area / 涉及模块
+      options:
+        - Charting / Indicators / Drawings (图表、指标或画线)
+        - Market Data Feed / Proxy (行情数据源或代理)
+        - Trade Plans / Push Alerts (交易计划或推送提醒)
+        - Bar Replay / Trade Journal (K 线回放或复盘日志)
+        - Python Localhost Bridge (本机 Python 桥接)
+        - Backup / Restore / Updates (备份恢复或检查更新)
+        - Other (其他)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 问题描述
+      description: Describe the issue clearly along with expected behavior / 请描述实际现象与预期表现
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      placeholder: |
+        1. Open symbol ...
+        2. Switch timeframe / enable indicator ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: redacted
+    attributes:
+      label: Pre-submit Check / 提交前确认
+      options:
+        - label: I confirmed no API keys, webhook tokens, or private credentials are included / 我已确认不含任何 API 密钥、推送 Token 或隐私凭证
+          required: true
