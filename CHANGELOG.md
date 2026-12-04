@@ -2,6 +2,20 @@
 
 All notable changes to **Locus** are documented in this file.
 
+## [0.1.1] - 2026-12-04
+
+### Fixes / 修复内容
+
+- **US Equities Latest Daily / Weekly / Monthly K-Lines / 美股最新日线、周线与月线修复**
+  - Recovered Yahoo Finance's latest trading-day bar when `indicators.quote[0].close` is temporarily `null` prior to overnight settlement using same-session `meta.regularMarket*` values, and merged duplicate same-day rows cleanly.
+  - Triggered background delta sync for `DailyReference`-backed weekly (`1W`) and monthly (`1M`) caches whenever the underlying daily reference is ≥ 1 day stale.
+- **US Overnight Intraday K-Lines / 美股夜盘分钟级与小时级 K 线支持**
+  - Enabled live US overnight (`20:00–04:00 ET`, Sun–Thu nights) intraday candle rendering across `1m` / `5m` / `15m` / `30m` / `1H` / `4H` in Extended Hours (`ETH`) mode for Yahoo Finance (and Finnhub fallback), including immediate cold-start seeding from `meta.fulldayPrice`, real-time WebSocket tick aggregation across watchlist and chart streams, accurate `Overnight` session classification for `20:00–24:00 ET` ticks, and 20:00 ET bucket anchoring.
+  - Prevented `subscribe_hybrid_us_bars` from rewinding a WebSocket-synthesized newer bar backwards when REST calibration lags.
+- **EastMoney US Direct Adapter / 东方财富美股适配器修复**
+  - Fixed intraday timestamp timezone parsing and pagination cutoff (`Asia/Shanghai` for `klt < 100`, `America/New_York` for daily+) so latest-session US intraday bars are no longer shifted or truncated.
+  - Added weekly-volume holiday verification (`verified_daily_link`) and `candle_close_time` so US daily history seamlessly bridges exchange holidays such as Thanksgiving.
+
 ## [0.1.0] - 2026-12-03
 
 ### Highlights / 核心发布内容
