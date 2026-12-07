@@ -2,6 +2,23 @@
 
 All notable changes to **Locus** are documented in this file.
 
+## [0.2.0] - 2026-12-07
+
+### Highlights / 核心升级
+
+- **Multi-Leg Trade Plans & Pre-Trade Risk Calculator / 多腿交易计划与事前风控计算**
+  - Upgraded trade plans to support initial position sizing, multi-leg conditional **Scale-Ins** (分批加仓), a unified protective **Stop-Loss**, and multi-tier **Take-Profit** targets (`PERCENT` / `SHARES` / `REMAINING`), with native Rust evaluation of weighted average cost, gap-down stop-loss priority, realized PnL, and MFE/MAE (`holdingHigh` / `holdingLow`).
+  - Added a persisted **Account Equity & Max Risk %** benchmark profile and live pre-trade risk calculator comparing Initial vs. Full-Position scenarios, conservative R:R (exposing averaging-down asymmetry), max planned loss, full-position breakeven price, interactive price ladder, and risk warnings.
+  - Added trade thesis and strategy tags directly in trade plans so pre-trade rationale flows seamlessly into the journal.
+- **Leg-Level Trade Journal & AI Review Export / 逐腿执行复盘与 AI 复盘导出**
+  - Rebuilt the Trade Journal with a full execution-leg reconciliation modal (`JournalDetailModal`) tracking planned vs. actual fills per leg, manual add/exit adjustments, automatic deviation detection (slippage, skipped scale-ins, unplanned adds, early exits, SL violations, size mismatches), net PnL, profit factor, R-multiples, and plan adherence rate.
+  - Added **AI Review Export** (`locus.ai-review.v1` structured JSON + bilingual AI coaching prompt bundle for ChatGPT / Claude / Gemini) with time-range, status, and symbol filters plus one-click copy and JSON file download.
+
+### Fixes / 修复内容
+
+- **US Equities Live Feed Stability / 美股实时行情稳定性修复**
+  - Hardened US market feed staleness detection across Yahoo Finance, Finnhub, and Alpaca streams, prevented quiet or disconnected WebSockets from freezing hybrid REST close updates inside forming candles, and added automatic WebSocket silence-timeout reconnection.
+
 ## [0.1.1] - 2026-12-04
 
 ### Fixes / 修复内容
