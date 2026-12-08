@@ -2,6 +2,21 @@
 
 All notable changes to **Locus** are documented in this file.
 
+## [0.2.1] - 2026-12-08
+
+### Highlights / 核心升级
+
+- **Native Rust Custom Formula Indicator Engine & In-App Editor / 原生 Rust 自定义公式指标引擎与内置编辑器**
+  - Added a local Rust formula indicator parser and runtime (`sv-math`) supporting TongDaXin / Pine-style expressions, custom inputs, plotting directives (`DRAWICON`, `DRAWTEXT`, `NODRAW`), overlay & sub-pane rendering, SQLite persistence (auto-migrating to v27), and workspace backup/restore.
+  - Added an in-app **Custom Indicator Editor** inside the Indicators modal for creating, editing, validating, and managing custom formulas directly on live charts.
+- **Per-Indicator Scaling & Free Vertical Pan / 单指标独立缩放与自由垂直拖拽**
+  - Added per-indicator scaling modes (`Follow Price`, `No Scale`, `Own Scale`), free vertical chart panning, decluttered chart overlays, and upgraded legend & indicator customization controls.
+- **Charting & Workspace UX Improvements / 图表与工作区交互细节升级**
+  - **Sticky Drawing Tool Settings / 画线工具样式记忆:** Each drawing tool automatically remembers your last-used style settings (color, stroke width, fill, etc.) for subsequent drawings.
+  - **New-Tab Template Launcher / 新建标签页模板启动页:** Opening a new tab now lets you pick directly from your saved workspace templates or start with a blank layout.
+  - **Optional Overlay Labels / 指标标签可选显示:** Added per-indicator and chart-level toggles to show or hide trailing/on-chart labels (`FVG`, `SMC`, `AVWAP`, `POC`, and markers) to avoid text clutter.
+  - **Toolbar Clarity & Quick Watchlist Toggle / 工具栏文案与搜索快捷加自选:** Added explicit **Indicators / 技术指标** and **New Trade Plan / 新建交易计划** labels in the top toolbar, plus a direct star toggle on the right side of Symbol Search results.
+
 ## [0.2.0] - 2026-12-07
 
 ### Highlights / 核心升级
