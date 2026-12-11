@@ -1,37 +1,5 @@
 # Third-party license texts / 第三方许可文本
 
-## Notice 6334e52844d698f528b9
-
-cpufeatures 0.2.17: LICENSE-MIT
-
-```text
-Copyright (c) 2020-2025 The RustCrypto Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-```
-
 ## Notice 6dc0e068dcf3a5bc8e05
 
 crc32fast 1.5.6: LICENSE-APACHE; ctor 1.0.14: LICENSE-APACHE; dpi 0.1.2: LICENSE; fallible-iterator 0.3.0: LICENSE-APACHE; fallible-streaming-iterator 0.1.9: LICENSE-APACHE; foreign-types-macros 0.2.4: LICENSE-APACHE; foreign-types-shared 0.3.1: LICENSE-APACHE; foreign-types 0.5.0: LICENSE-APACHE; hex 0.4.3: LICENSE-APACHE; jni-sys-macros 0.4.1: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/jni-rs/jni-sys/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/LICENSE-APACHE)); jni-sys 0.3.1: LICENSE-APACHE; jni-sys 0.4.1: LICENSE-APACHE; json-patch 4.2.0: LICENSE-APACHE; link-section 0.19.4: LICENSE-APACHE; mac-notification-sys 0.6.15: LICENSE-Apache ([upstream](https://raw.githubusercontent.com/h4llow3En/mac-notification-sys/deb559683962d314a7693478476bf8d052efa84e/LICENSE-Apache)); notify-rust 4.19.0: LICENSE-Apache; serde_spanned 0.6.9: LICENSE-APACHE; tao 0.37.3: LICENSE; toml_edit 0.19.15: LICENSE-APACHE; toml_edit 0.20.2: LICENSE-APACHE; toml 0.8.2: LICENSE-APACHE; winapi-i686-pc-windows-gnu 0.4.0: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/retep998/winapi-rs/796a8e6c2971dc2ff1bcff166e6671284f9b5b6b/LICENSE-APACHE)); winapi-x86_64-pc-windows-gnu 0.4.0: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/retep998/winapi-rs/796a8e6c2971dc2ff1bcff166e6671284f9b5b6b/LICENSE-APACHE)); winapi 0.3.9: LICENSE-APACHE
@@ -902,6 +870,34 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
+## Notice e35e8f8a37b546c01c7e
+
+crunchy 0.2.4: LICENSE
+
+```text
+The MIT License (MIT)
+
+Copyright 2017-2023 Eira Fransham.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Notice 692b1604961dd580cfcd
 
 crypto-common 0.1.7: LICENSE-MIT
@@ -966,9 +962,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-## Notice c76f740d1521b9bed9ca
+## Notice 4b89d4518bd135ab4ee1
 
-cssparser-macros 0.7.1: LICENSE; cssparser 0.37.0: LICENSE; cssparser 0.38.0: LICENSE
+cssparser-macros 0.7.1: LICENSE; cssparser 0.37.0: LICENSE; cssparser 0.38.0: LICENSE; dtoa-short 0.3.5: LICENSE
 
 ```text
 Mozilla Public License Version 2.0
@@ -1008,7 +1004,7 @@ Mozilla Public License Version 2.0
     means any form of the work other than Source Code Form.
 
 1.7. "Larger Work"
-    means a work that combines Covered Software with other material, in 
+    means a work that combines Covered Software with other material, in
     a separate file or files, that is not Covered Software.
 
 1.8. "License"

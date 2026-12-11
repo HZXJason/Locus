@@ -32,7 +32,7 @@ Unlimited multi-pane layouts · Native Rust custom formula engine · Multi-leg t
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.2.1</a>
+  <a href="#highlights">✨ What's New in v0.2.7</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -49,10 +49,14 @@ Unlimited multi-pane layouts · Native Rust custom formula engine · Multi-leg t
 
 <a id="highlights"></a>
 
-## ✨ What's New in v0.2.1
+## ✨ What's New in v0.2.7
 
 > [!TIP]
-> **Locus v0.2.1 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.2.1)
+> **Locus v0.2.7 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.2.7)
+
+### New in 0.2.7
+
+Live intraday candle updates, more reliable hourly history pagination, an optional countdown below the price label, and paper entry arrows in replay that follow your candle colors. Unknown or partial volume remains distinct from complete volume; history availability depends on the provider.
 
 <table>
   <tr>
@@ -174,7 +178,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.1.0:** macOS Universal release, 3-market direct feeds, 19+ indicators (FVG/SMC), Bar Replay, 7-channel Push, Trade Journal, Python Bridge, and in-app Update Checker.
 - [x] **v0.1.1:** US overnight intraday K-lines, US daily/weekly/monthly bar recovery, and EastMoney US timezone/holiday fixes.
 - [x] **v0.2.0:** **Official Windows x64 installers (NSIS / MSI)**, multi-leg trade plans &amp; pre-trade risk calculator, leg-level journal reconciliation, and one-click **AI Review Export**.
-- [x] **v0.2.1:** **Native Rust custom formula indicator engine &amp; in-app editor**, per-indicator scaling, free vertical pan, sticky drawing styles, new-tab template launcher, optional overlay labels, and quick watchlist star in search.
+- [x] **v0.2.7:** **Native Rust custom formula indicator engine &amp; in-app editor**, per-indicator scaling, free vertical pan, sticky drawing styles, new-tab template launcher, optional overlay labels, and quick watchlist star in search.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] **Next:** OS Keychain / Windows Credential Manager integration for local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.

@@ -70,7 +70,7 @@ Locus 不会在未经您启用或触发的情况下主动向外部发送您的�
 - **触发时机**：当您在首次市场引导或「数据源管理」中启用预设行情源、提交自定义 API 地址或启用本机桥接时，Locus 会发起连接以探测接口格式、同步标的目录、拉取历史与实时行情、获取公司行动/复权数据，并在后台支持您已启用的交易计划监控。
 - **协议与路由**：
   - 加密资产官方预设（Binance、OKX、Bitget）通过加密的 HTTPS REST 与 WSS WebSocket 直连，并在健康检查期间发送 WebSocket 心跳探测（`locus-health`）；
-  - 美股内置预设支持 Yahoo Finance（HTTPS REST 与 WSS 实时流）、东方财富美股（HTTPS REST）、Finnhub（HTTPS REST 与 WSS 实时流，使用您填写的 API Key）及 Alpaca（HTTPS REST 与 IEX WSS 实时流，使用您填写的 Key ID 与 Secret）；A 股（东方财富格式，涵盖历史、搜索、报价三个服务）通过 HTTPS REST 直连；
+  - 美股内置预设支持 Yahoo Finance（HTTPS REST 与 WSS 实时流）、东方财富美股（HTTPS REST）、Finnhub（HTTPS REST 与 WSS 实时流，使用您填写的 API Key）及 Alpaca（HTTPS REST 与 IEX WSS 实时流，使用您填写的 Key ID 与 Secret）；A 股（东方财富格式，涵盖历史、搜索、报价三个服务）通过 HTTPS REST 直连。启用新浪财经时，应用向 quotes.sina.cn 请求 K 线、向 hq.sinajs.cn 请求报价、向 finance.sina.com.cn 请求复权因子，发送所查询的股票代码。启用这两个 A 股官方预设中的任意一个后，打开支持的图表也会向 public-api.baostock.com 的 TCP 10030 端口发送股票代码、周期和日期范围，以在本机缓存历史行情。
   - 若您在「数据源管理」中配置了可选的应用内 HTTP/HTTPS 网络代理，对外行情请求、外部推送通道与更新检查将经由该代理转发；本机回环地址（`127.0.0.1` / `localhost` / `[::1]`）始终绕过代理直连；
   - 自定义远程行情 API 强制要求使用 `https://`；本机回环地址（`127.0.0.1` / `localhost` / `[::1]`）允许使用 `http://`；
   - 若启用了本机桥接，除行情与标的接口外，Locus 还会向回环地址的 `/studies` 接口发起请求以加载您自定义的本地指标与信号标记。

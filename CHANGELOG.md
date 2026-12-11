@@ -1,3 +1,33 @@
+# Locus v0.2.7
+
+## 中文
+
+- 改进美股实时 K 线：当前分钟随实时价格更新，历史校准按数据时间合并，减少迟到数据造成的尾柱回退。
+- 区分未知成交量和已知部分成交量，改进分钟与较大周期的尾柱补齐和切换体验。
+- 修复小时图在缓存分页与后台刷新并发时停止加载更早历史的问题，取消的请求自动重试；移除左下角历史状态提示。
+- 收线倒计时放在实时价格标签下，可在 K 线设置中开关。
+- K 线回放新增模拟入场箭头：做多在柱下、做空在柱上，颜色随涨跌色设置变化；平仓后保留，重置账户或退出回放时清除。
+- 改进 A 股行情、复权参考和图表交互。
+
+数据范围与实时性取决于所选行情源。未知量不等于零量；实时预览不代表已经取得完整开盘、高低和成交量。历史源数据缺口仍可能限制连续回补。
+
+下载：macOS Universal（Apple Silicon / Intel）；Windows x64 NSIS 安装程序及 MSI。Windows 安装程序未做 Authenticode 签名；应用内更新包另附更新签名。校验文件随安装包提供。
+
+## English
+
+- Keep US intraday candles moving with live prices and reconcile late history by data time.
+- Distinguish unavailable volume from known partial volume; improve tail recovery and interval switching.
+- Fix hourly history pagination stopping during concurrent cache and live snapshot updates; retry cancelled pages and remove lower-left history notices.
+- Show the optional candle countdown below the live price label, controlled in candle settings.
+- Add paper entry arrows to bar replay, using the configured up/down colors. Entries remain after closing a position and clear on account reset or replay exit.
+- Improve A-share feeds, adjustment references and chart interactions.
+
+Coverage and freshness depend on the selected provider. Live previews and partial volume do not imply complete OHLCV; provider history gaps can still limit continuous backfill.
+
+Downloads: macOS Universal (Apple Silicon / Intel), Windows x64 NSIS and MSI. Windows installers are not Authenticode-signed; signed in-app updater artifacts and checksums are provided separately.
+
+---
+
 # Changelog / 更新日志
 
 All notable changes to **Locus** are documented in this file.

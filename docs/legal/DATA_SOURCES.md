@@ -12,7 +12,7 @@
 2. **Supported Protocols & Adapters:**
    - **Crypto:** Supports Binance (Spot, USDⓈ-M, and COIN-M futures), OKX (Spot, Perpetual, and Expiry futures), and Bitget (Spot, USDT/USDC/Coin futures) formats. Each venue and contract type can be toggled independently, subject to active exchange listings. Official public presets connect directly over HTTPS REST and WSS WebSocket.
    - **US Equities:** Supports Yahoo Finance (HTTPS REST and WSS streaming), EastMoney US (HTTPS REST), Finnhub (requires your own free/paid API key for official WSS live trades paired with historical bars), and Alpaca (requires your own free/paid Key ID & Secret for official IEX historical bars and WSS streaming), including RTH/ETH/overnight session controls and corporate-action adjustment references.
-   - **China A-Shares:** Supports the EastMoney compatible format (HTTPS REST), using separate history, search, and quote service endpoints under its preset configuration.
+   - **China A-Shares:** Sina Finance is the preferred preset for Shanghai and Shenzhen listings. The EastMoney compatible format (HTTPS REST) is selectable in Data Sources, using separate history, search, and quote service endpoints. Beijing listings default to EastMoney. With either official preset, Locus can cache earlier unadjusted daily and intraday history from BaoStock and verify the overlap before extending a chart.
    - **Localhost Bridge:** Each market independently supports a local loopback bridge (e.g., `http://127.0.0.1:8787`) for market bars (`/bars`), symbol catalogs (`/symbols`), and custom user-computed chart overlays and markers (`/studies`).
    - **Optional In-App Network Proxy:** You may configure an optional HTTP/HTTPS proxy URL (e.g., `http://127.0.0.1:7890`) in **Data Sources**. When set, outbound market requests, push/webhook channels, and release update checks route through that proxy, while loopback targets (`127.0.0.1`, `localhost`, `::1`) always bypass it.
 3. **Zero-Relay Routing & Credential Isolation:** All enabled feeds are queried directly from your device (or via a proxy you configure). **Locus operates no market-data relay or proxy server and grants no market-data redistribution rights.** When switching between saved endpoints, prior addresses and their tokens remain stored locally for reuse, and each token is strictly scoped to its configured address.
@@ -21,7 +21,7 @@
 
 ## 2. Default Presets, Authorization & Geographic Compliance
 
-1. **Disabled by Default:** On a fresh installation, built-in address presets for Binance, OKX, Bitget, Yahoo Finance, EastMoney, Finnhub, and Alpaca are disabled until you explicitly enable them via onboarding or **Data Sources**. Prefilled endpoints are offered solely for convenience; you may skip presets, disable any source at any time, or connect your own licensed API gateway or localhost bridge.
+1. **Disabled by Default:** On a fresh installation, built-in address presets for Binance, OKX, Bitget, Yahoo Finance, EastMoney, Sina Finance, Finnhub, and Alpaca are disabled until you explicitly enable them via onboarding or **Data Sources**. Prefilled endpoints are offered solely for convenience; you may skip presets, disable any source at any time, or connect your own licensed API gateway or localhost bridge.
 2. **Authorization & Licensing Requirements:** **Enable an API preset or bridge only where permitted by law in your jurisdiction and only with all automated-access and market-data permissions required by the service operator and underlying exchange/data rights holders.**
    - A public endpoint, free access tier, direct local connection, your own API key, or the absence of a Locus relay **does not by itself authorize automated access, long-term caching, commercial use, or redistribution**.
    - The Publisher's software license covers Locus only and does not sublicense third-party market data. The Publisher separately remains responsible for obligations applicable to its own software integrations.
@@ -48,7 +48,7 @@ You are responsible for ensuring your bot tokens, webhook URLs, and alert freque
 
 ## 5. Independent Trademarks, No Endorsement & Provider Terms
 
-1. **No Affiliation:** Locus is **not endorsed by, affiliated with, sponsored by, or authorized by** Binance, OKX, Bitget, Yahoo, EastMoney, Finnhub, Alpaca, Telegram, Feishu/Lark, DingTalk, WeCom, Discord, Bark, or any exchange or brokerage. All third-party names and trademarks belong to their respective owners and are used strictly to identify compatible protocols or channels.
+1. **No Affiliation:** Locus is **not endorsed by, affiliated with, sponsored by, or authorized by** Binance, OKX, Bitget, Yahoo, EastMoney, Sina Finance, Finnhub, Alpaca, Telegram, Feishu/Lark, DingTalk, WeCom, Discord, Bark, or any exchange or brokerage. All third-party names and trademarks belong to their respective owners and are used strictly to identify compatible protocols or channels.
 2. **Official Provider Terms:** Review the current terms and privacy policies published by the operator of the exact endpoint you configure. For built-in preset formats, consult:
    - **Binance:** [Binance Terms of Use](https://www.binance.com/en/terms) · [Binance Privacy Notice](https://www.binance.com/en/privacy)
    - **Yahoo Finance:** [Yahoo Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)

@@ -32,7 +32,7 @@
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ 下载 macOS / Windows 正式版</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ v0.2.1 亮点</a>
+  <a href="#highlights">✨ v0.2.7 亮点</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 更新日志</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -49,10 +49,14 @@
 
 <a id="highlights"></a>
 
-## ✨ v0.2.1 最新版本亮点
+## ✨ v0.2.7 最新版本亮点
 
 > [!TIP]
-> **v0.2.1 现已正式发布（macOS Universal 已公证 + Windows x64 NSIS / MSI）** — [立即前往 GitHub Releases 下载](https://github.com/HZXJason/Locus/releases/tag/v0.2.1)
+> **v0.2.7 现已正式发布（macOS Universal 已公证 + Windows x64 NSIS / MSI）** — [立即前往 GitHub Releases 下载](https://github.com/HZXJason/Locus/releases/tag/v0.2.7)
+
+### 0.2.7 本次更新
+
+改进实时分钟 K 线与小时历史续页；收线倒计时可在 K 线设置中开关；回放做多、做空新增随涨跌配色变化的入场箭头。未知成交量、部分成交量与完整数据保持区分，历史覆盖取决于所选行情源。
 
 <table>
   <tr>
@@ -174,7 +178,7 @@
 - [x] **v0.1.0**：macOS Universal 正式版、三市场直连、19+ 内置指标（含 FVG/SMC）、全周期同步回放、7 路直连推送、交易复盘、Python Bridge 与应用内检查更新。
 - [x] **v0.1.1**：美股夜盘分钟/小时级 K 线、美股最新日/周/月线修复与东方财富美股时区/节假日增强。
 - [x] **v0.2.0**：**Windows x64 官方安装包（NSIS / MSI）**、多腿交易计划与事前风控计算器、逐腿复盘对账与一键 **AI 复盘导出**。
-- [x] **v0.2.1**：**原生 Rust 自定义公式指标引擎与内置编辑器**、单指标独立坐标轴、自由垂直拖拽、画线样式记忆、新建标签页模板启动页、叠加标签开关与搜索快捷加自选。
+- [x] **v0.2.7**：**原生 Rust 自定义公式指标引擎与内置编辑器**、单指标独立坐标轴、自由垂直拖拽、画线样式记忆、新建标签页模板启动页、叠加标签开关与搜索快捷加自选。
 - [ ] **近期**：Linux 官方构建与安装包发布。
 - [ ] **近期**：接入操作系统钥匙串 / 凭据管理器（macOS Keychain / Windows Credential Manager）加密存储本地凭证。
 - [ ] **持续**：根据社区反馈持续扩充公式函数库、内置指标、画线工具与数据源适配器。
