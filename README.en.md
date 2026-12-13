@@ -1,32 +1,209 @@
 <div align="center">
 
-<img src="assets/locus-icon.png" alt="Locus" width="80" height="80" />
+<img src="assets/locus-icon.png" alt="Locus Logo" width="88" height="88" />
 
 # Locus
 
-**Chart markets, build indicators and test strategies on your desktop**
+**The local-first desktop charting terminal for Crypto, US Equities, and China A-Shares.**
 
-US equities · China A-shares · Crypto　｜　Free to use, no account required
+Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans & AI review export · Full-timeframe bar replay · 7-channel direct push<br />
+**Free · Native performance · Zero account · Zero ads · Zero relay**
 
 [简体中文](README.md) · **English**
 
-[Download for macOS Universal and Windows x64](https://github.com/HZXJason/Locus/releases/latest) · [v0.2.8 release notes](CHANGELOG.md) · [Website](https://locuschart.com/)
+<p>
+  <a href="https://github.com/HZXJason/Locus/releases/latest">
+    <img src="https://img.shields.io/github/v/release/HZXJason/Locus?style=flat-square&color=10b981&label=Download" alt="Latest Release" />
+  </a>
+  <a href="https://github.com/HZXJason/Locus/releases/latest">
+    <img src="https://img.shields.io/badge/macOS-Universal%20%C2%B7%20Notarized-0f172a?style=flat-square&logo=apple&logoColor=white" alt="macOS Universal" />
+  </a>
+  <a href="https://github.com/HZXJason/Locus/releases/latest">
+    <img src="https://img.shields.io/badge/Windows-x64%20(NSIS%20%2F%20MSI)-1d4ed8?style=flat-square&logo=windows11&logoColor=white" alt="Windows x64" />
+  </a>
+  <a href="docs/legal/PRIVACY.md">
+    <img src="https://img.shields.io/badge/Local--First-Zero%20Account%20%C2%B7%20Zero%20Telemetry-0284c7?style=flat-square" alt="Local-First" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-Free%20Proprietary%20Binary-475569?style=flat-square" alt="License" />
+  </a>
+</p>
+
+<h3>
+  <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#highlights">✨ What's New in v0.2.8</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="CHANGELOG.md">📋 Changelog</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/HZXJason/Locus/discussions">💬 Discussions</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://locuschart.com/">Website</a>
+</h3>
+
+<br />
+
+<img src="assets/hero-workspace.png" alt="Locus demo with simulated data, multi-market 2x2 charting workspace with BTCUSDT SMC/FVG, NVDA, 600519, and SPY" width="100%" />
 
 </div>
 
-## The formula engine in v0.2.8
+<br />
 
-Use one rule for charting, alerts, screening and backtesting. For example, mark every close above the high of the previous 20 bars. Find matching symbols, then compare 20, 30 and 60 bars while keeping the exit rule fixed.
+<a id="highlights"></a>
 
-- **Custom indicators.** Start from a template in the built-in editor and adjust the inputs. The Rust engine compiles and runs formulas locally. Define functions, use loops and carry state across bars. Workspace backups include your formulas.
-- **Live drawings.** Plot trend lines, channels and support zones on the price chart or in a separate pane. Color key bars and display the latest signals in labels and tables that update with the market.
-- **Alerts and screening.** Use a formula signal as a trade plan alert. Screen selected panes in the current tab and rank symbols by your own score.
-- **Backtesting.** Run a draft directly in the editor. A single-symbol test can use confirmed data from other symbols or timeframes. Test a portfolio with shared cash, commissions and slippage. Compare final equity and maximum drawdown across parameter sets, then inspect individual simulated fills.
+## ✨ What's New in v0.2.8
 
-## Page zoom
+> [!TIP]
+> **Locus v0.2.8 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.2.8)
 
-Choose **90%, 100%, 115%, 125% or 150%** in Settings. Fit more charts on a small screen or enlarge text and controls on a high-resolution display. Hold ⌘ or Ctrl and press `+`, `-` or `0` to zoom in, zoom out or reset. Locus remembers your setting.
+- **Formula engine** — Draw dynamic channels, zones and labels. Use the same signal for alerts, screening and backtesting. Compare parameter sets in a portfolio with shared cash.
+- **Page zoom** — Choose 90%, 100%, 115%, 125% or 150% in Settings. Hold ⌘ or Ctrl and press `+`, `-` or `0` to zoom in, zoom out or reset. Locus remembers your setting.
+- **Live alerts** — Last-price alerts follow incoming quotes. Close-confirmed conditions wait for the bar to close.
 
-![Locus showing multiple markets side by side with simulated data](assets/hero-workspace.png)
+[Full changelog and earlier releases](CHANGELOG.md)
 
-[Terms](docs/legal/TERMS.md) · [License](LICENSE) · [Privacy](docs/legal/PRIVACY.md) · [Data sources](docs/legal/DATA_SOURCES.md) · [Risk disclosures](docs/legal/RISK.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Feedback](https://github.com/HZXJason/Locus/issues)
+## Product Highlights
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🧮 Native Rust Custom Formula Engine</h4>
+      Start from a template, adjust inputs and plot the result on the price chart or in a separate pane. The Rust engine runs locally and supports custom functions, loops and state across bars.
+    </td>
+    <td width="50%" valign="top">
+      <h4>📐 Per-Indicator Scaling &amp; Free Vertical Pan</h4>
+      Set each indicator's scale mode independently (Follow Price / No Scale / Own Scale), pan vertically freely across the canvas, and toggle on-chart overlay text labels (<code>FVG</code> / <code>SMC</code> / <code>AVWAP</code> / <code>POC</code>) to stay clutter-free.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🎯 Multi-Leg Trade Plans &amp; AI Review Export</h4>
+      Plan initial sizing, conditional scale-ins, unified stop-loss, and tiered take-profits with live R:R &amp; price-ladder risk checks; reconcile per-leg fills and export ready-to-paste ChatGPT / Claude / Gemini coaching bundles.
+    </td>
+    <td width="50%" valign="top">
+      <h4>⚡️ Everyday Charting &amp; Workspace Polish</h4>
+      Sticky per-tool drawing styles, a TradingView-style New-Tab workspace template launcher, labeled topbar actions for Indicators &amp; New Trade Plan, and a one-click watchlist star inside Symbol Search.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Why Locus?
+
+Most traders juggle four tools at once — paying monthly subscriptions for split panes, extra indicators, intraday bar replay, custom scripts, or webhook alerts. **Locus combines Crypto, US equities, and China A-shares into one fast, native Rust + Tauri desktop terminal with zero artificial paywalls.**
+
+| Capability | TradingView (Free Tier) | Broker / Exchange Web UI | **Locus (Free Desktop)** |
+| :--- | :---: | :---: | :---: |
+| **Desktop Platforms** | Browser / web wrapper | Vendor-locked | **macOS Universal (Notarized) + Windows x64 Native** |
+| **Multi-Pane &amp; Multi-Screen Sync** | 1 chart only (paid splits) | Siloed by venue | **1–8 tiled panes + template tabs + detached window sync** |
+| **Indicators &amp; Independent Scales** | Max 2 | Limited built-ins | **Unlimited (19+ built-ins incl. FVG, SMC + per-indicator scale)** |
+| **Custom Formulas &amp; Backtesting** | Closed Pine Script | Not extensible | **Rust formula editor + screening + portfolio backtests** |
+| **Intraday Bar Replay** | Paid subscription | Rarely supported | **All timeframes + multi-pane sync + paper practice** |
+| **Trade Plans, Push &amp; Journal** | 1–2 alerts; webhooks paid | Proprietary app only | **Multi-leg risk plans + 7 direct push channels + AI review export** |
+| **Cross-Market Coverage** | Delayed/paid equity feeds | Single market | **Crypto + US (extended hours by provider) + CN (Adjustment-safe)** |
+| **Account, Ads &amp; Privacy** | Login required + ad banners | Login + tracking | **Zero account · Zero ads · Zero relay · 100% local SQLite** |
+
+---
+
+## Core Capabilities
+
+### 1. Multi-Market Direct Feeds — Zero Relay, Built-in Proxy
+
+- **Crypto (24/7 WebSocket):** **Binance** (Spot, USDⓈ-M & COIN-M Futures), **OKX** (Spot, Perpetual & Expiry), and **Bitget** (Spot & Futures), independently toggleable per venue.
+- **US equities** — Connect to Yahoo Finance or EastMoney US, or use your own Finnhub or Alpaca credentials for live quotes. View regular and extended sessions side by side. Overnight quotes and historical bars depend on the provider and your data access.
+- **China A-shares** — Choose Sina Finance or EastMoney. Locus can backfill older bars from BaoStock and keep drawings anchored when you switch between adjusted and unadjusted prices.
+- **In-App HTTP/WS Proxy:** One-click presets for Clash (`:7890`), Surge (`:6152`), and v2rayN (`:10809`) shared across feeds, push alerts, and update checks while always bypassing `localhost`.
+
+<div align="center">
+  <img src="assets/data-sources-and-bridge.png" alt="Earlier data source settings in Locus" width="96%" />
+  <br /><sub>Earlier interface. Python Bridge was retired in v0.2.8.</sub>
+</div>
+
+### 2. Native Rust Performance — Custom Formulas, SMC / FVG &amp; Synchronized Replay
+
+- **Built-in formula editor** — Define inputs, use technical functions and collections, and plot signals with `DRAWICON` or `DRAWTEXT`. Keep outputs available for alerts with `NODRAW`. Validate and apply formulas to live charts, then back them up with your workspace.
+- **19+ Built-in Indicators &amp; Flexible Scaling:** SMA, EMA, WMA, Bollinger Bands, VWAP / AVWAP, SuperTrend, EMA Ribbon, Session H/L, Donchian, **Fair Value Gap (FVG)**, **Smart Money Concepts (SMC: BOS/CHoCH, Order Blocks, Swings)**, Volume, MACD, RSI, RS, KDJ, ATR, OBV, and ADX — with independent per-indicator scaling and optional on-chart text labels.
+- **Full-Timeframe Local Bar Replay:** Step or play across synchronized panes from any historical bar, practice with a built-in paper account, and capture crisp snapshots (`⌘⇧S` / `Ctrl+Shift+S`).
+
+<div align="center">
+  <img src="assets/replay-and-journal.gif" alt="Locus synchronized Bar Replay and interactive charting demo" width="96%" />
+</div>
+
+### 3. Multi-Leg Trade Plans, Pre-Trade Risk, 7-Channel Push &amp; AI Review Export
+
+- **Multi-Leg Trade Plans &amp; Risk Calculator:** Combine initial sizing, multiple conditional **Scale-In** legs, a unified protective **Stop-Loss**, and tiered **Take-Profit** targets; benchmark against your persisted **Account Equity &amp; Max Risk %** with conservative R:R, full-position breakeven, and an interactive price ladder before saving.
+- **Background Tray + 7 Direct Push Channels:** Active plans continue monitoring in the system tray after closing the main window, delivering alerts straight from your machine to **Telegram Bot**, **Feishu / Lark**, **DingTalk**, **WeCom**, **Discord**, **Bark (iOS)**, or any **Custom JSON Webhook**.
+- **Leg-Level Trade Journal &amp; AI Review Export:** Reconcile planned vs. actual fills per leg with automatic deviation tracking (slippage, skipped scale-ins, early exits, SL violations, R-multiples), then copy a bilingual coaching prompt bundle for ChatGPT / Claude / Gemini or export structured JSON (`locus.ai-review.v1`).
+
+<div align="center">
+  <img src="assets/alerts-and-push.png" alt="Locus Trade Plans, Push Channels, and Journal" width="96%" />
+</div>
+
+### 4. Formula Screening &amp; Strategy Backtesting
+
+For a breakout study, mark each close above the high of the previous 20 bars. Set a trade plan alert with the same signal, then screen selected panes in the current tab and rank the matches by your own score.
+
+- **Single symbol** — Test a draft with confirmed data from other symbols or timeframes. Inspect each bar’s signal, the resulting order and the simulated fill.
+- **Portfolio** — Share cash across symbols and include commissions and slippage. Keep the exit rule fixed and compare final equity and maximum drawdown over 20, 30 and 60-bar lookbacks.
+
+### 5. Refined Workspace Ergonomics &amp; Dark / Light Themes
+
+- **High-Frequency Details:** Per-tool sticky drawing styles, New-Tab saved workspace template launcher, one-click watchlist star inside Symbol Search, and free vertical chart panning.
+- **Themes &amp; In-App Updates:** Switch effortlessly between Dark/Light themes, Chinese/English UI, and Red-Up/Green-Up color schemes; check official releases anytime via **Settings → Check for Updates** (zero telemetry).
+
+<div align="center">
+  <img src="assets/light-theme.png" alt="Locus Light Theme single-pane workspace" width="96%" />
+</div>
+
+---
+
+<a id="download"></a>
+
+## ⬇️ Download &amp; Installation
+
+Get the latest official installer from [GitHub Releases](https://github.com/HZXJason/Locus/releases/latest):
+
+| Platform | Recommended Installer | System Requirements | Signing &amp; Verification |
+| :--- | :--- | :--- | :--- |
+| **macOS Universal** | `Locus_x.y.z_universal.dmg` | Apple Silicon &amp; Intel Macs | **Apple Developer ID signed &amp; notarized** — drag **Locus.app** to **Applications** and launch directly |
+| **Windows x64** | `Locus_x.y.z_x64-setup.exe` (recommended)<br />`Locus_x.y.z_x64_en-US.msi` | Windows 10 / 11 64-bit (uses system WebView2) | Installers are unsigned. Check the release SHA-256 before installing. In-app updates are signed separately. |
+
+> [!NOTE]
+> **Upgrading** — Locus keeps local drawings, custom formulas, workspace templates, trade plans and journal entries. For panes that used [Python Bridge in v0.2.7](https://github.com/HZXJason/Locus/blob/v0.2.7/README.en.md), select a new symbol after upgrading.
+
+---
+
+## Privacy &amp; Security Principles
+
+- **Local-First by Default:** No Locus account, no publisher cloud sync, no market-data relay server, no ad SDK, no telemetry, and no automatic crash uploads.
+- **Non-Execution Boundary:** Locus **never** executes, routes, or modifies orders and never holds funds. Trade plan alerts are informational only.
+- **Credential Hygiene:** API keys, optional proxy URLs, and push tokens are currently stored in local SQLite (`locus.sqlite`) without application-layer encryption. **Use read-only market data keys only — never enter trading, withdrawal, or wallet private keys.**
+- **Backup Isolation:** Exported workspace `.json` backups automatically exclude all API keys and push webhook tokens.
+
+---
+
+## Roadmap
+
+- [x] **v0.1.0:** macOS Universal release, 3-market direct feeds, 19+ indicators (FVG/SMC), Bar Replay, 7-channel Push, Trade Journal, Python Bridge, and in-app Update Checker.
+- [x] **v0.1.1:** US overnight intraday K-lines, US daily/weekly/monthly bar recovery, and EastMoney US timezone/holiday fixes.
+- [x] **v0.2.0:** **Official Windows x64 installers (NSIS / MSI)**, multi-leg trade plans &amp; pre-trade risk calculator, leg-level journal reconciliation, and one-click **AI Review Export**.
+- [x] **v0.2.1:** **Native Rust custom formula indicator engine &amp; in-app editor**, per-indicator scaling, free vertical pan, sticky drawing styles, new-tab template launcher, optional overlay labels, and quick watchlist star in search.
+- [x] **v0.2.7** — Live candle updates, hourly history pagination, an optional bar countdown and replay entry arrows that follow chart colors.
+- [x] **v0.2.8** — Dynamic formula drawings, screening, single-symbol and portfolio backtests, parameter comparisons and page zoom.
+- [ ] **Next:** Official Linux CI builds and installers.
+- [ ] **Next:** OS Keychain / Windows Credential Manager integration for local secrets.
+- [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.
+
+> Enjoying Locus? Click **⭐ Star** and **Watch → Custom → Releases** to get notified whenever new versions drop!
+
+---
+
+## Legal, License &amp; Support
+
+[Terms of Use &amp; Software License](docs/legal/TERMS.md) · [Proprietary License](LICENSE) · [Investment &amp; Alert Risk Disclosure](docs/legal/RISK.md) · [Privacy Policy](docs/legal/PRIVACY.md) · [Market Data &amp; Third-Party Services](docs/legal/DATA_SOURCES.md) · [Third-Party Software Notices](THIRD_PARTY_NOTICES.md)
+
+Official binaries are free to use under the [proprietary license](LICENSE). Original source code is copyright © 2026 Jason (all rights reserved, not open source). Third-party components retain their own licenses.
+
+Publisher: **Jason** (China) · Email: [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)<br />
+Please do **not** post API keys, webhook tokens, private account records, or unredacted logs in public GitHub issues.
