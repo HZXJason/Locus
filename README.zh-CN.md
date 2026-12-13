@@ -32,7 +32,7 @@
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ 下载 macOS / Windows 正式版</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ v0.2.8 亮点</a>
+  <a href="#highlights">✨ v0.2.9 亮点</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 更新日志</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -51,12 +51,13 @@
 
 <a id="highlights"></a>
 
-## ✨ v0.2.8 更新日志
+## ✨ v0.2.9 更新日志
 
 > [!TIP]
-> **v0.2.8 现已正式发布（macOS Universal 已公证 + Windows x64 NSIS / MSI）** — [立即前往 GitHub Releases 下载](https://github.com/HZXJason/Locus/releases/tag/v0.2.8)
+> **v0.2.9 现已正式发布（macOS Universal 已公证 + Windows x64 NSIS / MSI）** — [立即前往 GitHub Releases 下载](https://github.com/HZXJason/Locus/releases/tag/v0.2.9)
 
-- **公式引擎**　自编公式可以动态绘制通道、区域和标签。同一组信号可用于提醒、分屏选股和回测，还能在共享资金的组合中批量比较不同参数。
+- **自编公式**　从双均线模板开始，设置买卖信号，在主图或副图绘制通道、区域和标签。Rust 引擎在本机运行，每个公式最多支持 128 个输入参数，每条折线最多可绘制 10,000 个点。编辑器会显示参数和输出用量。
+- **选股与回测**　用同一组信号设置提醒、筛选分屏中的标的，或直接回测草稿。单标的回测保留预热期的原始报价，支持修正股票分位报价的浮点误差。组合回测可用同一笔资金比较不同参数的期末权益与最大回撤，再逐笔核对信号和模拟成交。
 - **界面缩放**　在设置中选择 90%、100%、115%、125% 或 150%。按住 ⌘ 或 Ctrl，再按 `+`、`-` 或 `0` 即可放大、缩小或恢复原始大小。下次启动沿用上次的比例。
 - **实时提醒**　最新价提醒随报价更新，收盘确认条件在对应周期收线后判断。
 
@@ -117,7 +118,7 @@
 
 <div align="center">
   <img src="assets/data-sources-and-bridge.png" alt="Locus 旧版数据源管理界面" width="96%" />
-  <br /><sub>旧版数据源界面。图中的 Python Bridge 已于 v0.2.8 移除。</sub>
+  <br /><sub>旧版数据源界面。图中的 Python Bridge 已移除。</sub>
 </div>
 
 ### 2. Rust 原生算力 · 自定义公式、SMC / FVG 与全周期同步回放
@@ -190,7 +191,7 @@
 - [x] **v0.2.0**：**Windows x64 官方安装包（NSIS / MSI）**、多腿交易计划与事前风控计算器、逐腿复盘对账与一键 **AI 复盘导出**。
 - [x] **v0.2.1**：**原生 Rust 自定义公式指标引擎与内置编辑器**、单指标独立坐标轴、自由垂直拖拽、画线样式记忆、新建标签页模板启动页、叠加标签开关与搜索快捷加自选。
 - [x] **v0.2.7**　实时分钟 K 线与小时历史续页改进、可选收线倒计时、随涨跌配色变化的回放入场箭头。
-- [x] **v0.2.8**　公式动态绘图、分屏选股、单标的与组合回测、参数比较和界面缩放。
+- [x] **v0.2.9**　128 个公式输入参数、万点折线、分屏选股、单标的与组合回测、参数比较和界面缩放。
 - [ ] **近期**：Linux 官方构建与安装包发布。
 - [ ] **近期**：接入操作系统钥匙串 / 凭据管理器（macOS Keychain / Windows Credential Manager）加密存储本地凭证。
 - [ ] **持续**：根据社区反馈持续扩充公式函数库、内置指标、画线工具与数据源适配器。

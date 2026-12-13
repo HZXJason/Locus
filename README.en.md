@@ -32,7 +32,7 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.2.8</a>
+  <a href="#highlights">✨ What's New in v0.2.9</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -51,12 +51,13 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 
 <a id="highlights"></a>
 
-## ✨ What's New in v0.2.8
+## ✨ What's New in v0.2.9
 
 > [!TIP]
-> **Locus v0.2.8 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.2.8)
+> **Locus v0.2.9 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.2.9)
 
-- **Formula engine** — Draw dynamic channels, zones and labels. Use the same signal for alerts, screening and backtesting. Compare parameter sets in a portfolio with shared cash.
+- **Custom formulas** — Start with the dual moving average template, mark entries and exits, and draw channels, zones and labels on the chart or in a separate pane. The local Rust engine supports up to 128 inputs per formula and 10,000 points per polyline. The editor shows input and output usage.
+- **Screening and backtesting** — Use the same signals for alerts, screening across panes and testing a draft. Single-symbol backtests keep original prices during warmup and offer optional cent quote correction for stocks. Compare final equity and maximum drawdown across parameter sets in a shared-cash portfolio, then inspect individual signals and simulated fills.
 - **Page zoom** — Choose 90%, 100%, 115%, 125% or 150% in Settings. Hold ⌘ or Ctrl and press `+`, `-` or `0` to zoom in, zoom out or reset. Locus remembers your setting.
 - **Live alerts** — Last-price alerts follow incoming quotes. Close-confirmed conditions wait for the bar to close.
 
@@ -117,7 +118,7 @@ Most traders juggle four tools at once — paying monthly subscriptions for spli
 
 <div align="center">
   <img src="assets/data-sources-and-bridge.png" alt="Earlier data source settings in Locus" width="96%" />
-  <br /><sub>Earlier interface. Python Bridge was retired in v0.2.8.</sub>
+  <br /><sub>Earlier interface. Python Bridge has been removed.</sub>
 </div>
 
 ### 2. Native Rust Performance — Custom Formulas, SMC / FVG &amp; Synchronized Replay
@@ -190,7 +191,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.2.0:** **Official Windows x64 installers (NSIS / MSI)**, multi-leg trade plans &amp; pre-trade risk calculator, leg-level journal reconciliation, and one-click **AI Review Export**.
 - [x] **v0.2.1:** **Native Rust custom formula indicator engine &amp; in-app editor**, per-indicator scaling, free vertical pan, sticky drawing styles, new-tab template launcher, optional overlay labels, and quick watchlist star in search.
 - [x] **v0.2.7** — Live candle updates, hourly history pagination, an optional bar countdown and replay entry arrows that follow chart colors.
-- [x] **v0.2.8** — Dynamic formula drawings, screening, single-symbol and portfolio backtests, parameter comparisons and page zoom.
+- [x] **v0.2.9** — Up to 128 formula inputs, 10,000-point polylines, screening, single-symbol and portfolio backtests, parameter comparisons and page zoom.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] **Next:** OS Keychain / Windows Credential Manager integration for local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.

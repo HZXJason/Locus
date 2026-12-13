@@ -1,3 +1,37 @@
+# Locus v0.2.9
+
+## 中文
+
+### 自编公式与绘图
+
+- 单个公式支持 128 个输入参数、256 KiB 源码和 4,096 条语句。编辑器显示参数和输出用量。将鼠标悬停在编译结果上，可查看优化前指令数和集合容量。
+- 列表、映射和记录池可按需扩容。用 `LIST(FLOAT)` 保存滚动收盘价，再用 `NEWPOLYLINE` 绘制最多 10,000 个点的折线。编辑器内提供示例。
+
+### 单标的回测
+
+- 开始交易前的 K 线用原始报价预热公式。早期报价单位与当前最小价位不同，也能保留这段历史。
+- 最小价位须大于 0，最多 10 位小数。输入不符合要求时，编辑器会标明字段并提供恢复选项。
+- 在支持的美股和沪市主板图表上，最小价位为 `0.01` 时可勾选 **修正分位报价的浮点误差**。只修正本次回测使用的副本。数据与性能页面及导出的 JSON 会列出修正数量和最大偏差。超出容差的报价仍会停止回测。
+
+提供 macOS 通用版（Apple Silicon 和 Intel）和 Windows x64（EXE 和 MSI）。Windows 安装包未签署 Authenticode。应用内更新包另附签名，下载文件附 SHA-256 校验值。回测仅模拟成交。
+
+## English
+
+### Custom formulas and drawings
+
+- A formula can use up to 128 inputs, 256 KiB of source and 4,096 statements. The editor shows input and output usage. Hover over the compilation result to see the instruction count before optimization and the planned collection capacity.
+- Lists, maps and record pools can grow on demand. The editor includes an example that stores rolling closes in `LIST(FLOAT)` and uses `NEWPOLYLINE` to plot up to 10,000 points per line.
+
+### Single-symbol backtests
+
+- Bars before the first eligible decision warm up the formula at their original prices, even if the historical tick size differed from the current one.
+- Tick size must be positive and have at most 10 decimal places. The editor flags invalid entries and offers to restore the default.
+- With a tick size of `0.01`, supported US and Shanghai main-board stocks offer optional cent quote correction. It only affects the copy used for this run. Data & performance and the exported JSON show how many quotes changed and the largest correction. Quotes outside the tolerance still stop the run.
+
+Available for macOS Universal (Apple Silicon and Intel) and Windows x64 (EXE and MSI). Windows installers lack Authenticode signatures. In-app updates are signed separately. SHA-256 checksums accompany the downloads. All backtest fills are simulated.
+
+---
+
 # Locus v0.2.8
 
 ## 中文
