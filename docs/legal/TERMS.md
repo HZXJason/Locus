@@ -33,7 +33,7 @@
 
 ## 3. User Responsibilities, Data Sources & Push Channels
 
-1. **Independent Configuration & Decisions:** You independently choose which market data sources to enable, which local bridge scripts to run, which alert conditions and push channels to configure, and all investment or trading decisions you make.
+1. **Independent Configuration & Decisions:** You independently choose which market data sources to enable, which alert conditions and push channels to configure, and all investment or trading decisions you make.
 2. **Third-Party Compliance:** You are responsible for obtaining any subscriptions, entitlements, or authorizations required by your chosen data providers and underlying data rights holders, and for complying with the terms and rate limits of each market provider and messaging/webhook platform (Telegram, Feishu/Lark, DingTalk, WeCom, Discord, Bark, or custom Webhooks). The Publisher remains responsible for obligations directly imposed on the Publisher by applicable law; this clause does not shift those obligations to you.
 3. **Credential Hygiene:** You are responsible for securing the device, operating-system account, and exported local backup files where Locus is used. **Never enter order-execution or withdrawal API keys, brokerage passwords, wallet private keys, or recovery phrases into Locus.**
 4. **Accompanying Disclosures:** Please also read the [Investment & Alert Risk Disclosure](RISK.md) and [Market Data & Third-Party Services Notice](DATA_SOURCES.md). Entry, stop-loss, and take-profit alerts never submit, modify, or cancel orders; always verify prices and order status directly in your trading platform.

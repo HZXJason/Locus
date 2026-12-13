@@ -1457,7 +1457,7 @@ at your option.
 
 ## Notice 2f213ec6b1355dc841dc
 
-linux-raw-sys 0.12.1: LICENSE-Apache-2.0_WITH_LLVM-exception; rustix 1.1.6: LICENSE-Apache-2.0_WITH_LLVM-exception; target-lexicon 0.12.16: LICENSE; wasi 0.11.1+wasi-snapshot-preview1: LICENSE-Apache-2.0_WITH_LLVM-exception; wasip2 1.0.4+wasi-0.2.12: LICENSE-Apache-2.0_WITH_LLVM-exception; wit-bindgen 0.57.1: LICENSE-Apache-2.0_WITH_LLVM-exception
+linux-raw-sys 0.12.1: LICENSE-Apache-2.0_WITH_LLVM-exception; rustix 1.1.6: LICENSE-Apache-2.0_WITH_LLVM-exception; target-lexicon 0.12.16: LICENSE; wasi 0.11.1+wasi-snapshot-preview1: LICENSE-Apache-2.0_WITH_LLVM-exception; wasip2 1.0.4+wasi-0.2.12: LICENSE-Apache-2.0_WITH_LLVM-exception; wasmparser 0.228.0: LICENSE-Apache-2.0_WITH_LLVM-exception ([upstream](https://raw.githubusercontent.com/bytecodealliance/wasm-tools/e66235859a6ec0502bf6f9dcc358953eda4cafcc/LICENSE-Apache-2.0_WITH_LLVM-exception)); wit-bindgen 0.57.1: LICENSE-Apache-2.0_WITH_LLVM-exception
 
 ```text
 Apache License

@@ -1,3 +1,41 @@
+# Locus v0.2.8
+
+## 中文
+
+### 公式引擎
+
+- **自编指标与绘图**。Rust 引擎在本机运行公式。用自定义函数、循环、集合和跨 K 线状态跟踪走势，在主图或副图绘制通道、区域、标签和表格。
+- **信号与选股**。同一套公式可以标记买卖点、设置交易计划提醒，也可以在当前标签页选定的分屏中筛选标的并按信号强度排序。
+- **策略回测**。草稿可以直接回测。单标的回测可引用其他标的或周期的已确认数据。组合回测支持共享资金、佣金与滑点，可批量比较不同参数的期末权益和最大回撤，并核对信号、委托与模拟成交。
+
+### 界面与行情
+
+- **界面缩放**。在设置中选择 90%、100%、115%、125% 或 150%，下次启动沿用上次的比例。按住 ⌘ 或 Ctrl，再按 `+`、`-` 或 `0` 即可放大、缩小或恢复 100%。窄窗口也能访问周期和画线工具。
+- 最新价提醒随报价更新，收盘确认条件继续等待对应周期结束。改进美股和 A 股实时图表。
+
+**升级提示**　已移除 Python Bridge。原有研究数据保留，旧桥接图表可重新选择标的。策略回测仅模拟成交。
+
+提供 macOS 通用版（Apple Silicon 和 Intel）与 Windows x64（EXE 和 MSI）。Windows 安装包未签署 Authenticode。应用内更新包另附签名，下载文件附 SHA-256 校验值。
+
+## English
+
+### Formula engine
+
+- **Custom indicators and drawings.** Run formulas locally in Rust. Use functions, loops, collections and state across bars to track a trend, then draw channels, zones, labels and tables on the chart or in a separate pane.
+- **Signals and screening.** Use the same formula to mark entries and exits, set trade plan alerts, and rank symbols by signal strength across selected panes in the current tab.
+- **Backtesting.** Test a draft directly in the editor. A single-symbol test can use confirmed data from other symbols or timeframes. Portfolio tests support shared cash, commissions and slippage. Compare final equity and maximum drawdown across parameter sets, then inspect signals, orders and simulated fills.
+
+### Interface and market data
+
+- **Page zoom.** Choose 90%, 100%, 115%, 125% or 150% in Settings. Locus remembers the setting. Hold ⌘ or Ctrl and press `+`, `-` or `0` to zoom in, zoom out or reset. Timeframes and drawing tools stay within reach in narrow windows.
+- Last-price alerts follow incoming quotes. Close-confirmed conditions wait for the bar to close. Live charts for US and Chinese equities have also been updated.
+
+**Upgrade note**　Python Bridge has been removed. Saved research data remains available. Select a new symbol for any former Bridge pane. Backtests simulate trades.
+
+Available for macOS Universal (Apple Silicon and Intel) and Windows x64 (EXE and MSI). Windows installers lack Authenticode signatures. In-app updates are signed separately. SHA-256 checksums accompany the downloads.
+
+---
+
 # Locus v0.2.7
 
 ## 中文

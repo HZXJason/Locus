@@ -39,10 +39,10 @@
 
 ---
 
-## 4. Data Accuracy, Adjustments & Custom Bridge Studies
+## 4. Data Accuracy, Adjustments & Custom Indicators
 
 1. **Calculation Variance:** Corporate-action adjustments (QFQ/HFQ), trading-session filters (RTH / ETH / overnight), time-zone alignment, timeframe resampling, missing historical bars, and provider methodology differences can cause charts, drawing coordinates, or indicator values to differ from your broker or exchange display.
-2. **Local Bridge Custom Studies:** If you load custom indicators or signal markers via a localhost bridge (`/studies`), you and the script author bear sole responsibility for calculation correctness, look-ahead bias, and stability.
+2. **Custom Indicators:** If you use custom formulas or signal markers, you and the script author bear sole responsibility for calculation correctness, look-ahead bias, and stability.
 3. **Cached & Preview Data:** Locally cached bars and synthetic data in browser development previews must never be treated as executable quotes. Verify data source, timestamp, connection status, and live exchange order books before taking action.
 
 ---

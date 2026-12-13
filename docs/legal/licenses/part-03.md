@@ -1333,7 +1333,7 @@ DEALINGS IN THE SOFTWARE.
 
 ## Notice ae9791f02f2bbe0ce17b
 
-const-random-macro 0.1.18: LICENSE-MIT; const-random 0.1.20: LICENSE-MIT; hashbrown 0.12.3: LICENSE-MIT; hashbrown 0.14.5: LICENSE-MIT; hashbrown 0.17.2: LICENSE-MIT
+const-random-macro 0.1.18: LICENSE-MIT; const-random 0.1.20: LICENSE-MIT; hashbrown 0.12.3: LICENSE-MIT; hashbrown 0.14.5: LICENSE-MIT; hashbrown 0.15.5: LICENSE-MIT; hashbrown 0.17.2: LICENSE-MIT
 
 ```text
 Copyright (c) 2016 Amanieu d'Antras

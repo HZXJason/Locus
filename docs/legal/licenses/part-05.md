@@ -1376,7 +1376,7 @@ DEALINGS IN THE SOFTWARE.
 
 ## Notice b1181a40b2a7b25cf66f
 
-foldhash 0.2.0: LICENSE
+foldhash 0.1.5: LICENSE; foldhash 0.2.0: LICENSE
 
 ```text
 Copyright (c) 2024 Orson Peters

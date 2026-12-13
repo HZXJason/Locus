@@ -17,7 +17,7 @@
 ## 1. Scope & Definitions
 
 1. **Scope:** This Privacy Policy governs the official **Locus desktop application** (application identifier: `com.locus.terminal`), its bundled offline legal notices, and voluntary user-support communications sent to the Publisher.
-2. **Exclusions:** This Policy does not govern data processing conducted independently by market data providers you connect to, local bridge scripts you operate, third-party messaging or webhook platforms, cloud storage providers you use for backups, code-hosting platforms, or your operating system. Those services are governed by their own terms and privacy policies.
+2. **Exclusions:** This Policy does not govern data processing conducted independently by market data providers you connect to, third-party messaging or webhook platforms, cloud storage providers you use for backups, code-hosting platforms, or your operating system. Those services are governed by their own terms and privacy policies.
 3. **Browser Development Previews:** Browser-based development previews may use synthetic data and browser storage and do not reflect the connectivity or storage behavior of official desktop releases.
 
 ---
@@ -65,17 +65,16 @@ Locus processes and stores the following categories of data locally on your devi
 
 Locus does not transmit your research assets without your configuration or action. Your device initiates **direct** outbound network requests (with no Locus relay server) solely in the following scenarios:
 
-### 3.1 Market Data Providers & Localhost Bridges
+### 3.1 Market Data Providers
 
-- **When triggered:** When you enable a preset feed during onboarding or in **Data Sources**, submit a custom API endpoint, or enable a localhost bridge, Locus connects directly to detect compatible formats, refresh instrument directories, fetch historical/live prices and corporate actions, and evaluate active trade plans.
+- **When triggered:** When you enable a preset feed during onboarding or in **Data Sources** or submit a custom API endpoint, Locus connects directly to detect compatible formats, refresh instrument directories, fetch historical/live prices and corporate actions, and evaluate active trade plans.
 - **Protocols & Routing:**
   - Official crypto presets (Binance, OKX, Bitget) use encrypted HTTPS REST and WSS WebSocket streams, including periodic WebSocket health pings (`locus-health`);
   - Built-in US equity presets support Yahoo Finance (HTTPS REST and WSS streaming), EastMoney US (HTTPS REST), Finnhub (HTTPS REST and WSS streaming using your API key), and Alpaca (HTTPS REST and IEX WSS streaming using your Key ID & Secret); China A-share presets (EastMoney format, spanning its history, search, and quote services) use HTTPS REST. When enabled, the Sina A-share preset sends requested stock codes to quotes.sina.cn for candles, hq.sinajs.cn for quotes, and finance.sina.com.cn for adjustment factors. When either official A-share preset is enabled, opening a supported chart can also send the equity code, bar interval and date range to public-api.baostock.com over TCP port 10030 for local history caching.
   - If you configure an optional in-app HTTP/HTTPS proxy in **Data Sources**, outbound market-data requests, push/webhook alerts, and software update checks route through that proxy while loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) always bypass it;
   - Remote custom market APIs enforce `https://`; loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) may use `http://`;
-  - When a localhost bridge is enabled, Locus may also request `/studies` on the configured loopback endpoint to fetch custom user-computed chart overlays and markers;
   - Submitting a new endpoint sends format-detection sample requests carrying the entered bearer token to that endpoint only; switching between saved endpoints isolates each token to its original address; automatic HTTP redirects are disabled.
-- **Information Received by Providers:** Your outbound IP address, requested symbols and intervals, request timing, application User-Agent (`Locus/0.1`, `Locus-Bridge/0.1`, or `Locus-Bridge-Studies/0.1`), and any required authentication token. A local bridge may forward requests further according to its own user-controlled code.
+- **Information Received by Providers:** Your outbound IP address, requested symbols and intervals, request timing, application User-Agent (such as `Locus/0.1`), and any required authentication token.
 - **Independent Relationship:** Technical compatibility or disabled default presets do not make any provider a data processor acting on Jason's behalf, nor do they imply endorsement or affiliation. See [Market Data & Third-Party Services](DATA_SOURCES.md) and each provider's privacy policy.
 
 ### 3.2 Outbound Push & Webhook Alert Channels
