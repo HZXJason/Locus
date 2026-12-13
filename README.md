@@ -36,10 +36,18 @@
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 更新日志</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/HZXJason/Locus/discussions">💬 社区交流</a>
+  <a href="https://github.com/HZXJason/Locus/discussions">💬 GitHub 讨论区</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://locuschart.com/">官网</a>
 </h3>
+
+<p>
+  <strong>QQ 群</strong> <code>1140331555</code>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://t.me/+YIHaOd-o5bphNzNl">Telegram</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://discord.gg/uD2xf4rhFG">Discord</a>
+</p>
 
 <br />
 

@@ -41,6 +41,14 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
   <a href="https://locuschart.com/">Website</a>
 </h3>
 
+<p>
+  <strong>QQ group</strong> <code>1140331555</code>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://t.me/+YIHaOd-o5bphNzNl">Telegram</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://discord.gg/uD2xf4rhFG">Discord</a>
+</p>
+
 <br />
 
 <img src="assets/hero-workspace.png" alt="Locus demo with simulated data, multi-market 2x2 charting workspace with BTCUSDT SMC/FVG, NVDA, 600519, and SPY" width="100%" />
