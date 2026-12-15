@@ -1,26 +1,30 @@
 # Locus Market Data & Third-Party Services Notice
 
-**Version:** 2026-12-03.1  
-**Effective Date:** 2026-12-03  
+**Version:** 2026-12-13.1\
+**Effective Date:** 2026-12-13\
 **Publisher:** Jason (China) · [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)
 
 ---
 
 ## 1. Supported Data Sources & Direct Connectivity
 
-1. **Market Configuration & Format Detection:** During first-run onboarding or in **Settings → Data Sources**, you can configure feeds independently for **Crypto**, **US Equities**, and **China A-Shares**, or supply a custom API base URL with an optional Bearer token. When submitting a custom URL, Locus sends sample requests directly to that address to identify a compatible wire format (compatible gateways may use custom domains and base paths).
+1. **Market Configuration & Format Detection:** During first-run onboarding or in **Settings → Data Sources**, you can configure feeds independently for **Crypto**, **US Equities**, **China A-Shares**, **Mainland China futures**, and **US futures**, or supply a custom API base URL with an optional Bearer token. When submitting a custom URL, Locus sends sample requests directly to that address to identify a compatible wire format (compatible gateways may use custom domains and base paths).
 2. **Supported Protocols & Adapters:**
    - **Crypto:** Supports Binance (Spot, USDⓈ-M, and COIN-M futures), OKX (Spot, Perpetual, and Expiry futures), and Bitget (Spot, USDT/USDC/Coin futures) formats. Each venue and contract type can be toggled independently, subject to active exchange listings. Official public presets connect directly over HTTPS REST and WSS WebSocket.
-   - **US Equities:** Supports Yahoo Finance (HTTPS REST and WSS streaming), EastMoney US (HTTPS REST), Finnhub (requires your own free/paid API key for official WSS live trades paired with historical bars), and Alpaca (requires your own free/paid Key ID & Secret for official IEX historical bars and WSS streaming), including RTH/ETH/overnight session controls and corporate-action adjustment references.
-   - **China A-Shares:** Sina Finance is the preferred preset for Shanghai and Shenzhen listings. The EastMoney compatible format (HTTPS REST) is selectable in Data Sources, using separate history, search, and quote service endpoints. Beijing listings default to EastMoney. With either official preset, Locus can cache earlier unadjusted daily and intraday history from BaoStock and verify the overlap before extending a chart.
-   - **Optional In-App Network Proxy:** You may configure an optional HTTP/HTTPS proxy URL (e.g., `http://127.0.0.1:7890`) in **Data Sources**. When set, outbound market requests, push/webhook channels, and release update checks route through that proxy, while loopback targets (`127.0.0.1`, `localhost`, `::1`) always bypass it.
+   - **US equities** use Yahoo Finance for base charts in smart mode. With your enabled credentials, Finnhub and Alpaca IEX can provide backup trades. Alpaca may supply consolidated SIP history at least 15 minutes after bar close and separate BOATS overnight history, subject to account access. IEX is a single venue. Real-time SIP requires its own authorization. Manual Finnhub may use the enabled Yahoo preset for history and adjustment references.
+   - **China A-shares** use Sina Finance or Tushare Pro for Shanghai and Shenzhen. The official Sina preset searches for listed shares, indices and exchange-traded funds on demand and keeps listing details locally for offline search. The Sina preset can cache earlier unadjusted BaoStock history and verify the overlap before extending a chart. Beijing listings have no built-in online provider.
+   - **US futures** share the Yahoo US equities connection for delayed quotes. Series from different providers remain separate and may differ in prices, volume and roll dates.
+   - **Interactive Brokers (IBKR)** is disabled by default. After signing in to local TWS or IB Gateway, you can independently enable US stocks and ETFs or US futures by expiry on one read-only connection. While IBKR is selected for equities, quotes and bars use IBKR exclusively, even during outages or permission errors. Disconnect to restore your previous source settings. Check your [API market data permissions](https://www.interactivebrokers.com/docs/market-data/requirements) and fees. Locus uses the reported data type and trade timestamps for each instrument. A connection alone does not establish live access. Choose a new expiry when a contract expires.
+   - **Mainland China futures** are off by default. A local TqSdk process uses your Shinny account to access the contract directory, trading calendar, live quotes and recent bars. TqSdk continuous series follow the dated contracts it selects each trading day and retain price gaps on rolls. Use authorized market data accounts and review the [TqSdk disclaimer](https://www.shinnytech.com/blog/disclaimer/).
+   - Optional Sina Finance futures charts use the TqSdk contract directory and calendar. They have separate symbols such as `RB0.SINA`. They show closed daily bars and complete weekly and monthly periods. Roll choices, volume and historical prices may differ from TqSdk. Missing dates are omitted.
+   - **Optional In-App Network Proxy:** You may configure an optional HTTP/HTTPS proxy URL (e.g., `http://127.0.0.1:7890`) in **Data Sources**. When set, outbound market requests other than the mainland futures SDKs, push/webhook channels, and release update checks route through that proxy, while loopback targets (`127.0.0.1`, `localhost`, `::1`) always bypass it.
 3. **Zero-Relay Routing & Credential Isolation:** All enabled feeds are queried directly from your device (or via a proxy you configure). **Locus operates no market-data relay or proxy server and grants no market-data redistribution rights.** When switching between saved endpoints, prior addresses and their tokens remain stored locally for reuse, and each token is strictly scoped to its configured address.
 
 ---
 
 ## 2. Default Presets, Authorization & Geographic Compliance
 
-1. **Disabled by Default:** On a fresh installation, built-in address presets for Binance, OKX, Bitget, Yahoo Finance, EastMoney, Sina Finance, Finnhub, and Alpaca are disabled until you explicitly enable them via onboarding or **Data Sources**. Prefilled endpoints are offered solely for convenience; you may skip presets, disable any source at any time, or connect your own licensed API gateway.
+1. **Disabled by Default:** On a fresh installation, built-in address presets for Binance, OKX, Bitget, Yahoo Finance, Sina Finance, Finnhub, and Alpaca are disabled until you explicitly enable them via onboarding or **Data Sources**. Prefilled endpoints are offered solely for convenience; you may skip presets, disable any source at any time, or connect your own licensed API gateway.
 2. **Authorization & Licensing Requirements:** **Enable an API preset or custom gateway only where permitted by law in your jurisdiction and only with all automated-access and market-data permissions required by the service operator and underlying exchange/data rights holders.**
    - A public endpoint, free access tier, direct local connection, your own API key, or the absence of a Locus relay **does not by itself authorize automated access, long-term caching, commercial use, or redistribution**.
    - The Publisher's software license covers Locus only and does not sublicense third-party market data. The Publisher separately remains responsible for obligations applicable to its own software integrations.
@@ -47,13 +51,12 @@ You are responsible for ensuring your bot tokens, webhook URLs, and alert freque
 
 ## 5. Independent Trademarks, No Endorsement & Provider Terms
 
-1. **No Affiliation:** Locus is **not endorsed by, affiliated with, sponsored by, or authorized by** Binance, OKX, Bitget, Yahoo, EastMoney, Sina Finance, Finnhub, Alpaca, Telegram, Feishu/Lark, DingTalk, WeCom, Discord, Bark, or any exchange or brokerage. All third-party names and trademarks belong to their respective owners and are used strictly to identify compatible protocols or channels.
+1. **No Affiliation:** Locus is **not endorsed by, affiliated with, sponsored by, or authorized by** Binance, OKX, Bitget, Yahoo, Sina Finance, Finnhub, Alpaca, Telegram, Feishu/Lark, DingTalk, WeCom, Discord, Bark, or any exchange or brokerage. All third-party names and trademarks belong to their respective owners and are used strictly to identify compatible protocols or channels.
 2. **Official Provider Terms:** Review the current terms and privacy policies published by the operator of the exact endpoint you configure. For built-in preset formats, consult:
    - **Binance:** [Binance Terms of Use](https://www.binance.com/en/terms) · [Binance Privacy Notice](https://www.binance.com/en/privacy)
    - **Yahoo Finance:** [Yahoo Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
    - **OKX:** [OKX API Agreement (Section 9.4)](https://www.okx.com/help/okx-api-agreement)
    - **Bitget:** [Bitget API Terms (Section 3)](https://www.bitget.com/support/articles/12560603797947)
-   - **EastMoney:** [EastMoney Legal Notice (Section 10)](https://about.eastmoney.com/home/legal)
    - **Finnhub:** [Finnhub Terms of Service](https://finnhub.io/terms-of-service)
    - **Alpaca:** [Alpaca Market Data FAQ](https://docs.alpaca.markets/docs/market-data-faq)
 

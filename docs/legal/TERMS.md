@@ -1,7 +1,7 @@
 # Locus Terms of Use & Software License Agreement
 
-**Version:** 2026-12-03.1  
-**Effective Date:** 2026-12-03  
+**Version:** 2026-12-13.1\
+**Effective Date:** 2026-12-13\
 **Publisher:** Jason (Individual Developer, China)  
 **Email:** [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)  
 **Official Repository:** [https://github.com/HZXJason/Locus](https://github.com/HZXJason/Locus)

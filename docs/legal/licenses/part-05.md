@@ -656,9 +656,41 @@ have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 ```
 
+## Notice fdd1c2117bcf8157d1d0
+
+either 1.19.0: LICENSE-MIT; itertools 0.15.0: LICENSE-MIT; serde_with_macros 3.25.0: LICENSE-MIT; serde_with 3.25.0: LICENSE-MIT
+
+```text
+Copyright (c) 2015
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
 ## Notice 283ea6cc2997a1a70da0
 
-embed_plist 1.2.2: LICENSE-APACHE; lru-slab 0.1.3: LICENSE-APACHE; ndk-context 0.1.1: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/rust-windowing/android-ndk-rs/10f2ba388fca20f7349996ebae26ccda7a6fda5c/LICENSE-APACHE)); ndk-sys 0.6.0+11769913: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/rust-mobile/ndk/49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25/LICENSE-APACHE)); ndk 0.9.0: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/rust-mobile/ndk/49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25/LICENSE-APACHE)); quinn-proto 0.11.19: LICENSE-APACHE; quinn-udp 0.5.16: LICENSE-APACHE; quinn 0.11.12: LICENSE-APACHE; rustls-platform-verifier-android 0.2.0: LICENSE-APACHE ([upstream](https://github.com/rustls/rustls-platform-verifier/blob/main/LICENSE-APACHE)); rustls-platform-verifier 0.7.1: LICENSE-APACHE; serialize-to-javascript-impl 0.1.2: LICENSE-APACHE; serialize-to-javascript 0.1.2: LICENSE-APACHE; siphasher 1.0.4: LICENSE-APACHE; tinyvec 1.13.3: LICENSE-APACHE.md; utf_types 1.0.0: LICENSE-APACHE; utf8_iter 1.1.0: LICENSE-APACHE; zeroize_derive 1.5.0: LICENSE-APACHE; zeroize 1.9.2: LICENSE-APACHE
+embed_plist 1.2.2: LICENSE-APACHE; encoding_rs 0.8.35: LICENSE-APACHE; lru-slab 0.1.3: LICENSE-APACHE; ndk-context 0.1.1: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/rust-windowing/android-ndk-rs/10f2ba388fca20f7349996ebae26ccda7a6fda5c/LICENSE-APACHE)); ndk-sys 0.6.0+11769913: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/rust-mobile/ndk/49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25/LICENSE-APACHE)); ndk 0.9.0: LICENSE-APACHE ([upstream](https://raw.githubusercontent.com/rust-mobile/ndk/49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25/LICENSE-APACHE)); quinn-proto 0.11.19: LICENSE-APACHE; quinn-udp 0.5.16: LICENSE-APACHE; quinn 0.11.12: LICENSE-APACHE; rustls-platform-verifier-android 0.2.0: LICENSE-APACHE ([upstream](https://github.com/rustls/rustls-platform-verifier/blob/main/LICENSE-APACHE)); rustls-platform-verifier 0.7.1: LICENSE-APACHE; serialize-to-javascript-impl 0.1.2: LICENSE-APACHE; serialize-to-javascript 0.1.2: LICENSE-APACHE; siphasher 1.0.4: LICENSE-APACHE; tinyvec 1.13.3: LICENSE-APACHE.md; utf_types 1.0.0: LICENSE-APACHE; utf8_iter 1.1.0: LICENSE-APACHE; zeroize_derive 1.5.0: LICENSE-APACHE; zeroize 1.9.2: LICENSE-APACHE
 
 ```text
 Apache License
@@ -918,6 +950,95 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+## Notice 1961703c278284db0ba3
+
+encoding_rs 0.8.35: COPYRIGHT
+
+```text
+encoding_rs is copyright Mozilla Foundation.
+
+Licensed under the Apache License, Version 2.0
+<LICENSE-APACHE or
+https://www.apache.org/licenses/LICENSE-2.0> or the MIT
+license <LICENSE-MIT or https://opensource.org/licenses/MIT>,
+at your option. All files in the project carrying such
+notice may not be copied, modified, or distributed except
+according to those terms.
+
+This crate includes data derived from the data files supplied
+with the WHATWG Encoding Standard, which, when incorporated into
+source code, are licensed under the BSD 3-Clause License
+<LICENSE-WHATWG>.
+
+Test code within encoding_rs is dedicated to the Public Domain when so
+designated (see the individual files for PD/CC0-dedicated sections).
+```
+
+## Notice 7dc2f64024477c92b147
+
+encoding_rs 0.8.35: LICENSE-MIT; utf_types 1.0.0: LICENSE-MIT; utf8_iter 1.1.0: LICENSE-MIT
+
+```text
+Copyright Mozilla Foundation
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+## Notice b1d6d97b0476a8286231
+
+encoding_rs 0.8.35: LICENSE-WHATWG
+
+```text
+Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 ## Notice e3efb29e494211a0a6f4

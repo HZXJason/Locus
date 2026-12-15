@@ -4,7 +4,7 @@
 
 # Locus
 
-**The local-first desktop charting terminal for Crypto, US Equities, and China A-Shares.**
+**The local-first desktop charting terminal for crypto, US equities, China A-shares and futures.**
 
 Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans & AI review export · Full-timeframe bar replay · 7-channel direct push<br />
 **Free · Native performance · Zero account · Zero ads · Zero relay**
@@ -32,7 +32,7 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.2.9</a>
+  <a href="#highlights">✨ What's New in v0.3.0</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,15 +59,33 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 
 <a id="highlights"></a>
 
-## ✨ What's New in v0.2.9
+## ✨ What's New in v0.3.0
 
 > [!TIP]
-> **Locus v0.2.9 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.2.9)
+> **Locus v0.3.0 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.3.0)
+
+- **Market heatmaps** — Open a heatmap for US stocks, Shanghai and Shenzhen A-shares, crypto or Chinese futures in a new tab. Compare US sessions or size Chinese futures tiles by volume or open interest. Select a tile to open its chart.
+- **Futures and IBKR** — View delayed Yahoo futures quotes or connect to TWS or IB Gateway for individual contract months, US stocks and ETFs. Chinese futures support continuous and dated contracts through TqSdk, with longer Sina history in separate charts.
+- **US stock prices** — The price line on daily, weekly and monthly charts follows available pre-market, after-hours and overnight quotes. Bars retain regular-session OHLC. The intraday price line also updates when Yahoo overnight quotes arrive ahead of bars.
+- **Custom formulas** — Plot another symbol’s five-minute moving average on a one-minute chart with `REQUEST`, or read available intrabars with `REQUEST_LOWER`. Quotes keep updating if a formula encounters a runtime error.
+- **Position drawings** — A dashed diagonal and shading trace long and short positions from entry to the current price or the first target or stop reached. The label shows profit or loss in multiples of initial risk (R). When both levels are touched on one bar and their order is unclear, it reads “TP & SL”.
+- **Trade review** — Review plan changes after entry and distinguish adjustments, violations and pending reviews. Futures plans calculate amounts using contract counts and multipliers.
+
+**Upgrading** — The EastMoney feed has been removed. Choose Sina or Tushare Pro for Shanghai and Shenzhen A-shares. Existing Beijing Stock Exchange symbols and drawings are retained. No built-in online feed currently covers Beijing.
+
+[US smart feeds](docs/us-smart-quotes.md) · [US futures and IBKR](docs/us-futures.md) · [Chinese futures](docs/cn-futures.md) · [Formula examples](docs/formula-engine-capabilities.md) (guides in Chinese)
+
+<details>
+<summary>v0.2.9 · Formulas, backtesting and page zoom</summary>
 
 - **Custom formulas** — Start with the dual moving average template, mark entries and exits, and draw channels, zones and labels on the chart or in a separate pane. The local Rust engine supports up to 128 inputs per formula and 10,000 points per polyline. The editor shows input and output usage.
 - **Screening and backtesting** — Use the same signals for alerts, screening across panes and testing a draft. Single-symbol backtests keep original prices during warmup and offer optional cent quote correction for stocks. Compare final equity and maximum drawdown across parameter sets in a shared-cash portfolio, then inspect individual signals and simulated fills.
 - **Page zoom** — Choose 90%, 100%, 115%, 125% or 150% in Settings. Hold ⌘ or Ctrl and press `+`, `-` or `0` to zoom in, zoom out or reset. Locus remembers your setting.
 - **Live alerts** — Last-price alerts follow incoming quotes. Close-confirmed conditions wait for the bar to close.
+
+[v0.2.9 release notes](https://github.com/HZXJason/Locus/releases/tag/v0.2.9)
+
+</details>
 
 [Full changelog and earlier releases](CHANGELOG.md)
 
@@ -100,7 +118,7 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 
 ## Why Locus?
 
-Most traders juggle four tools at once — paying monthly subscriptions for split panes, extra indicators, intraday bar replay, custom scripts, or webhook alerts. **Locus combines Crypto, US equities, and China A-shares into one fast, native Rust + Tauri desktop terminal with zero artificial paywalls.**
+Most traders juggle four tools at once — paying monthly subscriptions for split panes, extra indicators, intraday bar replay, custom scripts, or webhook alerts. **Locus combines crypto, US equities, China A-shares and futures into one fast, native Rust + Tauri desktop terminal with zero artificial paywalls.**
 
 | Capability | TradingView (Free Tier) | Broker / Exchange Web UI | **Locus (Free Desktop)** |
 | :--- | :---: | :---: | :---: |
@@ -110,7 +128,7 @@ Most traders juggle four tools at once — paying monthly subscriptions for spli
 | **Custom Formulas &amp; Backtesting** | Closed Pine Script | Not extensible | **Rust formula editor + screening + portfolio backtests** |
 | **Intraday Bar Replay** | Paid subscription | Rarely supported | **All timeframes + multi-pane sync + paper practice** |
 | **Trade Plans, Push &amp; Journal** | 1–2 alerts; webhooks paid | Proprietary app only | **Multi-leg risk plans + 7 direct push channels + AI review export** |
-| **Cross-Market Coverage** | Delayed/paid equity feeds | Single market | **Crypto + US (extended hours by provider) + CN (Adjustment-safe)** |
+| **Cross-Market Coverage** | Delayed/paid equity feeds | Single market | **Crypto + US (extended hours by provider) + CN (Adjustment-safe) + futures** |
 | **Account, Ads &amp; Privacy** | Login required + ad banners | Login + tracking | **Zero account · Zero ads · Zero relay · 100% local SQLite** |
 
 ---
@@ -120,13 +138,14 @@ Most traders juggle four tools at once — paying monthly subscriptions for spli
 ### 1. Multi-Market Direct Feeds — Zero Relay, Built-in Proxy
 
 - **Crypto (24/7 WebSocket):** **Binance** (Spot, USDⓈ-M & COIN-M Futures), **OKX** (Spot, Perpetual & Expiry), and **Bitget** (Spot & Futures), independently toggleable per venue.
-- **US equities** — Connect to Yahoo Finance or EastMoney US, or use your own Finnhub or Alpaca credentials for live quotes. View regular and extended sessions side by side. Overnight quotes and historical bars depend on the provider and your data access.
-- **China A-shares** — Choose Sina Finance or EastMoney. Locus can backfill older bars from BaoStock and keep drawings anchored when you switch between adjusted and unadjusted prices.
-- **In-App HTTP/WS Proxy:** One-click presets for Clash (`:7890`), Surge (`:6152`), and v2rayN (`:10809`) shared across feeds, push alerts, and update checks while always bypassing `localhost`.
+- **[US smart feeds](docs/us-smart-quotes.md)** start with Yahoo live bars and adjustment history. Optionally add Finnhub or Alpaca IEX for backup trades and eligible Alpaca accounts for delayed SIP intraday corrections. Manual selection, a separate live SIP subscription and local IBKR stock sessions are supported. View regular and extended sessions side by side. Overnight quotes and historical bars depend on the provider and your data access.
+- **Shanghai and Shenzhen A-shares** support Sina raw and adjusted prices with adjustment-safe drawing anchors, optional Tushare Pro raw prices and verified BaoStock history extensions.
+- **[US futures](docs/us-futures.md) and [Chinese futures](docs/cn-futures.md)** — Yahoo and IBKR instruments stay separate. Data delays depend on the provider and subscription. Chinese futures require a local TqSdk installation and a Shinny account. TqSdk credentials last for the current session only.
+- **In-App HTTP/WS Proxy:** One-click presets for Clash (`:7890`), Surge (`:6152`), and v2rayN (`:10809`) cover supported feeds, push alerts and update checks. TqSdk and local IBKR connections bypass the in-app proxy.
 
 <div align="center">
   <img src="assets/data-sources-and-bridge.png" alt="Earlier data source settings in Locus" width="96%" />
-  <br /><sub>Earlier interface. Python Bridge has been removed.</sub>
+  <br /><sub>Earlier interface. Python Bridge and the EastMoney feed have been removed.</sub>
 </div>
 
 ### 2. Native Rust Performance — Custom Formulas, SMC / FVG &amp; Synchronized Replay
@@ -155,6 +174,8 @@ For a breakout study, mark each close above the high of the previous 20 bars. Se
 
 - **Single symbol** — Test a draft with confirmed data from other symbols or timeframes. Inspect each bar’s signal, the resulting order and the simulated fill.
 - **Portfolio** — Share cash across symbols and include commissions and slippage. Keep the exit rule fixed and compare final equity and maximum drawdown over 20, 30 and 60-bar lookbacks.
+
+[Backtesting guide (Chinese)](docs/formula-backtest.md) · [Pine Script conversion guide](docs/CUSTOM_FORMULA_AI_GUIDE.md)
 
 ### 5. Refined Workspace Ergonomics &amp; Dark / Light Themes
 
@@ -200,6 +221,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.2.1:** **Native Rust custom formula indicator engine &amp; in-app editor**, per-indicator scaling, free vertical pan, sticky drawing styles, new-tab template launcher, optional overlay labels, and quick watchlist star in search.
 - [x] **v0.2.7** — Live candle updates, hourly history pagination, an optional bar countdown and replay entry arrows that follow chart colors.
 - [x] **v0.2.9** — Up to 128 formula inputs, 10,000-point polylines, screening, single-symbol and portfolio backtests, parameter comparisons and page zoom.
+- [x] **v0.3.0** — Heatmaps, Chinese and US futures, IBKR equities, smart US feeds, cross-symbol and multi-timeframe formulas, and plan change history.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] **Next:** OS Keychain / Windows Credential Manager integration for local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.

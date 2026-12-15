@@ -1,7 +1,7 @@
 # Locus 使用条款与软件许可协议
 
-**版本**：2026-12-03.1  
-**生效日期**：2026-12-03  
+**版本**：2026-12-13.1\
+**生效日期**：2026-12-13\
 **发布者**：Jason（位于中国的个人开发者）  
 **联系邮箱**：[zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)  
 **官方项目主页**：[https://github.com/HZXJason/Locus](https://github.com/HZXJason/Locus)

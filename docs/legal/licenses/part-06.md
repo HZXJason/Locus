@@ -2,7 +2,7 @@
 
 ## Notice 27480f391bd92f66f026
 
-futures-channel 0.3.34: LICENSE-APACHE; futures-core 0.3.34: LICENSE-APACHE; futures-executor 0.3.34: LICENSE-APACHE; futures-io 0.3.34: LICENSE-APACHE; futures-macro 0.3.34: LICENSE-APACHE; futures-sink 0.3.34: LICENSE-APACHE; futures-task 0.3.34: LICENSE-APACHE; futures-util 0.3.34: LICENSE-APACHE
+futures-channel 0.3.34: LICENSE-APACHE; futures-core 0.3.34: LICENSE-APACHE; futures-executor 0.3.34: LICENSE-APACHE; futures-io 0.3.34: LICENSE-APACHE; futures-macro 0.3.34: LICENSE-APACHE; futures-sink 0.3.34: LICENSE-APACHE; futures-task 0.3.34: LICENSE-APACHE; futures-util 0.3.34: LICENSE-APACHE; futures 0.3.34: LICENSE-APACHE
 
 ```text
 Apache License
@@ -211,7 +211,7 @@ limitations under the License.
 
 ## Notice b420d8add23b5cf7663f
 
-futures-channel 0.3.34: LICENSE-MIT; futures-core 0.3.34: LICENSE-MIT; futures-executor 0.3.34: LICENSE-MIT; futures-io 0.3.34: LICENSE-MIT; futures-macro 0.3.34: LICENSE-MIT; futures-sink 0.3.34: LICENSE-MIT; futures-task 0.3.34: LICENSE-MIT; futures-util 0.3.34: LICENSE-MIT
+futures-channel 0.3.34: LICENSE-MIT; futures-core 0.3.34: LICENSE-MIT; futures-executor 0.3.34: LICENSE-MIT; futures-io 0.3.34: LICENSE-MIT; futures-macro 0.3.34: LICENSE-MIT; futures-sink 0.3.34: LICENSE-MIT; futures-task 0.3.34: LICENSE-MIT; futures-util 0.3.34: LICENSE-MIT; futures 0.3.34: LICENSE-MIT
 
 ```text
 Copyright (c) 2016 Alex Crichton
@@ -1403,6 +1403,34 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
+## Notice fd648b53c573e3aabeb9
+
+ibapi 6.2.0: LICENSE
+
+```text
+MIT License
+
+Copyright (c) 2022 Wil Boayue
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Notice 95573f040b56af53b368
 
 ico 0.6.0: LICENSE
@@ -1828,33 +1856,5 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-```
-
-## Notice d9da1a97dd07b64f1850
-
-is-docker 0.2.0: LICENSE; is-wsl 0.4.0: LICENSE
-
-```text
-MIT License
-
-Copyright (c) 2023 Sean Larkin
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 ```
 

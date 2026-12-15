@@ -1,7 +1,7 @@
 # Locus Investment & Trade Alert Risk Disclosure
 
-**Version:** 2026-12-03.1  
-**Effective Date:** 2026-12-03  
+**Version:** 2026-12-13.1\
+**Effective Date:** 2026-12-13\
 **Publisher:** Jason (China) · [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)
 
 > **Key Risk Warning**

@@ -1,7 +1,7 @@
 # Locus 隐私政策
 
-**版本**：2026-12-03.1  
-**生效日期**：2026-12-03  
+**版本**：2026-12-13.1\
+**生效日期**：2026-12-13\
 **发布者及隐私联系人**：Jason（位于中国的个人开发者）  
 **联系邮箱**：[zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)  
 **官方项目主页**：[https://github.com/HZXJason/Locus](https://github.com/HZXJason/Locus)
@@ -70,8 +70,12 @@ Locus 不会在未经您启用或触发的情况下主动向外部发送您的�
 - **触发时机**：当您在首次市场引导或「数据源管理」中启用预设行情源或提交自定义 API 地址时，Locus 会发起连接以探测接口格式、同步标的目录、拉取历史与实时行情、获取公司行动/复权数据，并在后台支持您已启用的交易计划监控。
 - **协议与路由**：
   - 加密资产官方预设（Binance、OKX、Bitget）通过加密的 HTTPS REST 与 WSS WebSocket 直连，并在健康检查期间发送 WebSocket 心跳探测（`locus-health`）；
-  - 美股内置预设支持 Yahoo Finance（HTTPS REST 与 WSS 实时流）、东方财富美股（HTTPS REST）、Finnhub（HTTPS REST 与 WSS 实时流，使用您填写的 API Key）及 Alpaca（HTTPS REST 与 IEX WSS 实时流，使用您填写的 Key ID 与 Secret）；A 股（东方财富格式，涵盖历史、搜索、报价三个服务）通过 HTTPS REST 直连。启用新浪财经时，应用向 quotes.sina.cn 请求 K 线、向 hq.sinajs.cn 请求报价、向 finance.sina.com.cn 请求复权因子，发送所查询的股票代码。启用这两个 A 股官方预设中的任意一个后，打开支持的图表也会向 public-api.baostock.com 的 TCP 10030 端口发送股票代码、周期和日期范围，以在本机缓存历史行情。
-  - 若您在「数据源管理」中配置了可选的应用内 HTTP/HTTPS 网络代理，对外行情请求、外部推送通道与更新检查将经由该代理转发；本机回环地址（`127.0.0.1` / `localhost` / `[::1]`）始终绕过代理直连；
+  - 美股预设通过 HTTPS 和 WebSocket 连接 Yahoo Finance、Finnhub 与 Alpaca。智能模式可向已启用的 Finnhub 和 Alpaca IEX 发送所查询的标的代码，用于备用最新价。启用 Alpaca IEX 后，应用还可使用您的 Alpaca 密钥向其发送代码、周期及时间范围，请求延迟 SIP 或 BOATS 夜盘历史。手动选择 Finnhub 时，只有开启 Yahoo 官方预设才会向 Yahoo 请求日线参考、公司行动和历史行情。
+  - 启用新浪财经 A 股官方预设后，在全部市场或 A 股搜索时，Locus 会将非空搜索词发送至 `suggest3.sinajs.cn` 获取联想结果。沪深标的的名称、代码、交易所和市场元数据保存在本机，停用预设后仍可离线检索。新浪财经预设向 quotes.sina.cn 请求 K 线、向 hq.sinajs.cn 请求报价、向 finance.sina.com.cn 请求复权因子，发送所查询的股票代码。开启新浪预设后，支持的图表也可向 public-api.baostock.com 的 TCP 10030 端口发送股票代码、周期和日期范围，用于补充历史。
+  - 启用盈透 IBKR 后，Locus 通过本机 127.0.0.1 的指定端口与 TWS 或 IB Gateway 通信，发送 Client ID、标的搜索词、合约条件及行情请求。登录由盈透客户端处理。握手时客户端可能返回账户标识，Locus 不将其保存到应用数据库或发送给发布者。端口、Client ID、市场与品种选择仅在当前会话使用。自选、图表和行情缓存可保留在本机。
+  - 连接国内期货时，Locus 通过本机独立进程将快期账号密码交给天勤 TqSdk。天勤直接连接服务商，发送认证信息、合约及时间范围等请求，不经过应用内代理。Locus 不将这些登录凭证写入 SQLite 或备份。断开或退出后需要重新登录。已缓存的行情保留在本机。
+  - 启用并打开新浪财经期货历史时，Locus 按应用网络设置，通过 HTTPS 向 `stock2.finance.sina.com.cn` 请求对应主连代码的日线。请求不携带快期账号或密码。
+  - 若您在「数据源管理」中配置了可选的应用内 HTTP/HTTPS 网络代理，除国内期货 SDK 之外的对外行情请求、外部推送通道与更新检查将经由该代理转发；本机回环地址（`127.0.0.1` / `localhost` / `[::1]`）始终绕过代理直连；
   - 自定义远程行情 API 强制要求使用 `https://`；本机回环地址（`127.0.0.1` / `localhost` / `[::1]`）允许使用 `http://`；
   - 提交新地址进行格式识别时，Locus 会向该地址发送样本探测请求及您本次输入的访问令牌；在已保存的多个地址间切换时，各访问令牌严格绑定原地址，不会跨地址发送；HTTP 自动重定向已禁用。
 - **对方可能接收到的信息**：您的出口 IP 地址、查询的标的与时间周期、请求时间戳、客户端 User-Agent（如 `Locus/0.1`），以及该接口所需的认证令牌。

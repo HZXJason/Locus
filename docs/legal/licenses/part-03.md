@@ -780,7 +780,7 @@ DEALINGS IN THE SOFTWARE.
 
 ## Notice 2b0e9fb215bb20fe0f1d
 
-chrono-tz 0.10.4: LICENSE
+chrono-tz 0.10.4: LICENSE; parse-zoneinfo 0.3.1: LICENSE
 
 ```text
 Chrono-TZ is dual-licensed under the MIT License and Apache 2.0 Licence.
@@ -1015,7 +1015,7 @@ limitations under the License.
 
 ## Notice 9393adf7bfad704d4b84
 
-chrono-tz 0.10.4: tz/LICENSE
+chrono-tz 0.10.4: tz/LICENSE; time-tz 2.0.0: tz/LICENSE
 
 ```text
 Unless specified below, all files in the tz code and data (including

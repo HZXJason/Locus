@@ -1,3 +1,63 @@
+# Locus v0.3.0
+
+## 中文
+
+### 市场热图与期货
+
+- 从新标签页打开美股、沪深 A 股、加密资产或国内期货热图。美股可切换常规盘、盘前、盘后和夜盘。国内期货主连可按成交量或持仓量调整色块面积。点击色块即可打开图表。
+- 外盘期货可分别查看 Yahoo 延迟行情和 IBKR 交割月合约。通过本机 TWS 或 IB Gateway 还可连接美股和 ETF。启用 IBKR 美股后，报价、K 线和提醒只使用盈透行情，断开后恢复原选源设置。
+- 国内期货通过本机天勤 TqSdk 连接，需自行安装 SDK 并使用快期账号。可另开新浪主连长历史图表。交易计划按手数和合约乘数计算金额。
+
+### 报价、K 线与交易计划
+
+- 美股智能行情可单独使用 Yahoo。选配 Finnhub 后按成交时间更新最新价，Alpaca IEX 可在主源停顿时补价。分时历史可按权限使用延迟 SIP 校正。
+- 美股日线、周线和月线的右轴价格线跟随有效盘前、盘后和夜盘报价，K 线保留常规交易时段的开高低收。修复 Yahoo 夜盘报价先于分时 K 线到达时价格线停滞的问题。
+- 多空仓位用斜虚线和深浅底色标出从入场到当前价格或首次触及止盈、止损的区间，并显示盈亏的 R 倍数。若同一根 K 线触及止盈和止损且无法判断先后，则标记为「同柱双触」。
+- 持仓后调整计划可在复盘日志查看变更记录，区分合理调整、违反计划和待评估记录。改进旧版持仓升级恢复、分批成交统计和提醒订阅优先级。
+
+### 自编公式
+
+- 在分钟图用 `REQUEST` 读取另一标的或周期的均线，用 `REQUEST_LOWER` 获取一根 K 线内可用的子周期数据。编辑器新增跨周期、Renko、Kagi 等示例。
+- 支持合并表格单元格、按参数调整绘图样式。单个公式运行出错时，图表继续接收行情。
+
+### 升级提示
+
+东方财富行情源已移除。沪深 A 股可在「设置 → 数据源管理」启用新浪财经或 Tushare Pro。旧北交所标的和画线保留，当前没有内置北交所在线行情。缺少合约乘数的旧期货交易计划需要复核后再启用。
+
+[美股智能行情](docs/us-smart-quotes.md) · [外盘期货与 IBKR](docs/us-futures.md) · [国内期货](docs/cn-futures.md) · [公式示例](docs/formula-engine-capabilities.md)
+
+提供 macOS 通用版（Apple Silicon 和 Intel）和 Windows x64（EXE 和 MSI）。Windows 安装包未签署 Authenticode。应用内更新包另附签名，下载文件附 SHA-256 校验值。行情时效与覆盖范围取决于来源和授权。Locus 不执行交易。
+
+## English
+
+### Market heatmaps and futures
+
+- Open a heatmap for US stocks, Shanghai and Shenzhen A-shares, crypto or Chinese futures in a new tab. Compare US sessions or size Chinese futures tiles by volume or open interest. Select a tile to open its chart.
+- View delayed Yahoo futures quotes and individual IBKR contract months separately. Connect to TWS or IB Gateway for US stocks and ETFs. While connected for equities, IBKR supplies their quotes, bars and alerts exclusively. Disconnect to restore your preferred feed.
+- Chinese futures require a local TqSdk installation and a Shinny account. Optional Sina continuous-contract history opens in separate charts. Futures plans use contract counts and multipliers to calculate amounts.
+
+### Quotes, charts and trade plans
+
+- US smart feeds work with Yahoo alone. Add Finnhub to compare trades by exchange time or Alpaca IEX for backup prices. Eligible subscriptions can use delayed SIP data to correct intraday history.
+- The price line on daily, weekly and monthly US equity charts follows available pre-market, after-hours and overnight quotes. Bars retain regular-session OHLC. Fixed a stalled price line when Yahoo overnight quotes arrived ahead of intraday bars.
+- Long and short drawings use a dashed diagonal and shading to show progress from entry to the current price or the first target or stop reached. Profit and loss appear in multiples of initial risk (R). When both levels are touched on one bar and their order is unclear, the label reads “TP & SL”.
+- Review plan changes after entry and distinguish adjustments, violations and pending reviews. Improved recovery of older open positions, partial-fill accounting and subscription priority for alerts.
+
+### Custom formulas
+
+- Use `REQUEST` to calculate a moving average on another symbol or timeframe and `REQUEST_LOWER` to read available intrabars. The editor includes examples for multiple timeframes, Renko and Kagi.
+- Merge table cells and adjust plot styles through inputs. Charts keep receiving quotes if an individual formula encounters a runtime error.
+
+### Upgrading
+
+The EastMoney feed has been removed. Select Sina or Tushare Pro in data source settings for Shanghai and Shenzhen A-shares. Existing Beijing Stock Exchange symbols and drawings are retained. No built-in online feed currently covers Beijing. Review older futures trade plans with missing contract multipliers before reactivating them.
+
+[US smart feeds](docs/us-smart-quotes.md) · [US futures and IBKR](docs/us-futures.md) · [Chinese futures](docs/cn-futures.md) · [Formula examples](docs/formula-engine-capabilities.md) (guides in Chinese)
+
+Available for macOS Universal (Apple Silicon and Intel) and Windows x64 (EXE and MSI). Windows installers lack Authenticode signatures. In-app updates are signed separately. SHA-256 checksums accompany the downloads. Market data coverage and delays depend on the provider and your subscriptions. Locus does not place orders.
+
+---
+
 # Locus v0.2.9
 
 ## 中文
