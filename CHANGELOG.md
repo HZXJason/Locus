@@ -1,60 +1,156 @@
 # Locus v0.3.0
 
+[English](#english)
+
 ## 中文
 
-### 市场热图与期货
+### 美股智能路由，只有 Yahoo 也能用
 
-- 从新标签页打开美股、沪深 A 股、加密资产或国内期货热图。美股可切换常规盘、盘前、盘后和夜盘。国内期货主连可按成交量或持仓量调整色块面积。点击色块即可打开图表。
-- 外盘期货可分别查看 Yahoo 延迟行情和 IBKR 交割月合约。通过本机 TWS 或 IB Gateway 还可连接美股和 ETF。启用 IBKR 美股后，报价、K 线和提醒只使用盈透行情，断开后恢复原选源设置。
-- 国内期货通过本机天勤 TqSdk 连接，需自行安装 SDK 并使用快期账号。可另开新浪主连长历史图表。交易计划按手数和合约乘数计算金额。
+以 Yahoo 报价为例。假设 NVDA 常规盘收在 **123.62**，夜盘最新成交到了 **123.87**。打开日线，右轴价格线、自选列表和图表顶部的最新价都能看到 **123.87**。当天的日线仍收在 **123.62**，夜盘涨幅单列为 **+0.20%**。这样，盯盘时能跟上夜盘，复盘时也能读到当天真实的常规收盘价。
 
-### 报价、K 线与交易计划
+进入 **设置 → 数据源管理 → 美股**，选中 **智能行情**。Locus 会根据你已启用的官方预设，分别选择最新价、实时 K 线和历史数据的来源。只开 Yahoo 就可以开始，无需 API 密钥。加上其他来源后，各自负责什么？
 
-- 美股智能行情可单独使用 Yahoo。选配 Finnhub 后按成交时间更新最新价，Alpaca IEX 可在主源停顿时补价。分时历史可按权限使用延迟 SIP 校正。
-- 美股日线、周线和月线的右轴价格线跟随有效盘前、盘后和夜盘报价，K 线保留常规交易时段的开高低收。修复 Yahoo 夜盘报价先于分时 K 线到达时价格线停滞的问题。
-- 多空仓位用斜虚线和深浅底色标出从入场到当前价格或首次触及止盈、止损的区间，并显示盈亏的 R 倍数。若同一根 K 线触及止盈和止损且无法判断先后，则标记为「同柱双触」。
-- 持仓后调整计划可在复盘日志查看变更记录，区分合理调整、违反计划和待评估记录。改进旧版持仓升级恢复、分批成交统计和提醒订阅优先级。
+| 你启用的行情源 | 看盘时会发生什么 |
+| --- | --- |
+| 只有 Yahoo | 提供最新价、基础 K 线、历史和复权参考。夜盘报价先于下一根分时 K 线到达时，右轴可以先更新。 |
+| Yahoo + Finnhub | 盘前、常规盘和盘后按每只股票的成交时间选价。比如 10:00:03 的成交先到，随后收到的 10:00:01 旧报价不会把价格拉回去。两路成交更新当前 1 分钟 K 线，Yahoo 确认开盘价、成交量和收线结果。 |
+| 选配 Alpaca IEX | 主源暂时没有新成交时，IEX 可以补价。IEX 只覆盖一家交易所，其成交量不会叠加到 Yahoo 上。 |
+| Yahoo + Alpaca IEX，且有延迟 SIP 权限 | 用全市场综合行情核对已收盘至少 15 分钟的分时 K 线。最近 15 分钟和未覆盖区间保留主源数据。校正历史不会补发过去的交易提醒。 |
+| 独立启用 Alpaca 实时 SIP | 有相应授权时，智能模式优先使用实时 SIP 提供报价和 K 线。 |
+| 连接 IBKR 并启用美股 | 美股和 ETF 的报价、K 线和盘中价格提醒只使用盈透行情。暂不支持盈透夜盘。临时掉线或权限不足时不会切换来源，手动断开或重启后恢复原偏好。 |
 
-### 自编公式
+**怎么知道现在用的是哪一路？** 点图表顶部的「智能」标签，查看最新价来源。用 SIP 核对过分时历史后，还会显示已校正的根数和最近校正到的美东时间。再把十字光标移到一根分时 K 线上，查看那一根的数据来源。想固定使用一家时，切到「手动选源」。升级会保留已有手动偏好。
 
-- 在分钟图用 `REQUEST` 读取另一标的或周期的均线，用 `REQUEST_LOWER` 获取一根 K 线内可用的子周期数据。编辑器新增跨周期、Renko、Kagi 等示例。
-- 支持合并表格单元格、按参数调整绘图样式。单个公式运行出错时，图表继续接收行情。
+**推送名额有限，谁优先？** 同一标的在多个窗格、自选和热图中共用订阅。Finnhub 推送名额有限时，优先保留交易计划，其次是活动图表、自选和热图。超出名额的标的仍可按可用来源轮询。
+
+[查看智能行情搭配、时段和历史校正规则](docs/us-smart-quotes.md)
+
+### 从热图找到异动，点开就是 K 线
+
+从新标签页打开热图。可以同时开两张美股热图，一张看常规盘，一张看夜盘。点一只股票会另开图表，回来时原来的筛选还在。
+
+- **美股**可分开看盘前、常规盘、盘后和夜盘。日、周、月线的价格线跟随可用的盘外报价，K 线保留常规时段的开高低收。分时图只选常规时段时会过滤盘外报价。
+- **沪深 A 股**可按成交量调整色块大小。启用新浪财经官方预设后，输入中文名、拼音首字母或部分代码就能搜索股票、指数和场内 ETF。
+- **加密资产**可用同一报价币下的 24 小时成交额比较活跃度。股票和加密资产热图都可以只看自己的自选组。
+- **国内期货**可按交易所筛选天勤主连，在成交量和持仓量之间切换。对比两张图，就能分开看哪些合约今天成交活跃、哪些合约持仓量大。
+
+### 看期货时，先分清主连、交割月和交易日
+
+**外盘黄金**　启用 Yahoo，在盈透连接设置里勾选「外盘期货」和 `GC`，再连接本机 TWS 或 IB Gateway。到「外盘期货」搜黄金，把 Yahoo 的 `GC=F` 和盈透指定交割月合约一起放入自选。Yahoo 标注为延迟行情，盈透显示实际行情状态。两者的图表和历史各自独立，交割月到期需手动切换。
+
+**国内螺纹钢**　安装本机 TqSdk 并用快期账号连接后，搜 `RB0` 看主连、对应月份、昨结算和持仓量。周五夜盘可能和周一日盘属于同一交易日，日内 VWAP 按交易日累计，休市空档不补平盘 K 线。启用新浪财经长历史后，另搜 `RB0.SINA` 可看日、周、月线长历史，天勤实时图保持独立。
+
+**计划金额**　按价差 × 手数 × 合约乘数计算。比如做多 2 手，每手每点 10 元，价格上涨 5 点，对应 100 元，未计费用、汇率和保证金。旧期货计划缺少乘数时，请先复核。
+
+[外盘期货与 IBKR 连接指南](docs/us-futures.md) · [国内期货安装与交易时段](docs/cn-futures.md)
+
+### 一张图同时看个股、指数 ETF 和不同周期
+
+在 **技术指标 → 自编公式** 中打开编辑器，右侧 **函数速查 → 均线与平滑** 新增 **77 个 `REQUEST` 示例**。新建空白公式，点示例即可插入代码。可以先试这三个。
+
+| 想看什么 | 选择示例 | 图上会出现什么 |
+| --- | --- | --- |
+| 5 分钟均线在收线前变了多少？ | 1 分钟图用 `REQUEST / Live` | 对照最近确认的均线和盘中预览。预览会变化，重载后可能不同。只想按收线提醒时，引用 `Stable`。 |
+| 看 NVDA 时，QQQ 同期怎么走？ | 3 分钟图用 `REQUEST / Symbol` | 在副图查看 QQQ 已收盘的 1 分钟均线和前一根分钟收盘价。需要 QQQ 行情权限，无需额外打开 QQQ 图表。 |
+| 一根 3 分钟 K 线内部发生了什么？ | 3 分钟图用 `REQUEST / Lower` | `REQUEST_LOWER` 取回已收到的 1 分钟数据，画出首尾收盘价及最后的均值。回放只看到当时已有的子周期数据。 |
+
+还可以在公式里嵌套请求、指定交易时段或复权方式，试用 Renko、Kagi 和点数图计算示例。`TABLES / 320-bar heatmap` 把单个标的最近 320 根 K 线排成 20 × 16 的涨跌热图。表格支持合并单元格，绘图样式可以绑定到参数。单个公式运行出错时，其他公式、图表报价和独立价格条件继续工作。
+
+[公式示例与计算边界](docs/formula-engine-capabilities.md#request) · [Pine 脚本迁移指南](docs/CUSTOM_FORMULA_AI_GUIDE.md)
+
+### 仓位走到哪里，图上就画到哪里
+
+多头、空头工具在价格触及入场位后，用斜虚线连接入场点与当前进度，底色深浅区分已经走过的部分。首次确认触及止盈或止损后，虚线停在那里。盈亏按初始风险的倍数 R 显示。若同一根 K 线触及两端、无法判断先后，图上标记「同柱双触」。
+
+### 盈利也可能是止损离场
+
+例如以 100 买入 4 股，最初止损设在 90，股价涨过 102 后将止损上移至 102。随后股价回落触发止损，4 股均按 102 记入日志。日志会同时保留 **盈利 8**、**退出原因「止损」**、原止损 90 和调整记录。导出 AI 复盘时，变更与成交明细也会一并带上。
+
+- **持仓中调整计划**会保留已经发生的成交和原始计划。重新布防时可继续管理当前持仓、平仓后重新布防，或保留持仓另建计划。
+- **复盘评分**区分合理调整、违反计划和待评估。合理调整计入遵守，待评估暂不进入遵守率分母。
+- **图表与回放**支持按窗格设置标的水印、右侧留白和高低价图。倒计时在没有新报价时仍会推进，回放与实时行情分开。
 
 ### 升级提示
 
-东方财富行情源已移除。沪深 A 股可在「设置 → 数据源管理」启用新浪财经或 Tushare Pro。旧北交所标的和画线保留，当前没有内置北交所在线行情。缺少合约乘数的旧期货交易计划需要复核后再启用。
+东方财富行情源已移除。沪深 A 股请在数据源管理中启用新浪财经或 Tushare Pro。已保存的北交所标的、画线和离线数据保留，当前没有内置北交所在线行情。
 
-[美股智能行情](docs/us-smart-quotes.md) · [外盘期货与 IBKR](docs/us-futures.md) · [国内期货](docs/cn-futures.md) · [公式示例](docs/formula-engine-capabilities.md)
+提供 macOS 通用版（Apple Silicon 和 Intel）以及 Windows x64 的 EXE 和 MSI。Windows 安装包未签署 Authenticode。应用内更新另附签名，下载文件提供 SHA-256。行情时效和覆盖取决于数据源及账户授权。Locus 仅在本机跟踪计划和记录成交，不代为下单。
 
-提供 macOS 通用版（Apple Silicon 和 Intel）和 Windows x64（EXE 和 MSI）。Windows 安装包未签署 Authenticode。应用内更新包另附签名，下载文件附 SHA-256 校验值。行情时效与覆盖范围取决于来源和授权。Locus 不执行交易。
+---
 
 ## English
 
-### Market heatmaps and futures
+### Smart routing for US stocks, starting with Yahoo
 
-- Open a heatmap for US stocks, Shanghai and Shenzhen A-shares, crypto or Chinese futures in a new tab. Compare US sessions or size Chinese futures tiles by volume or open interest. Select a tile to open its chart.
-- View delayed Yahoo futures quotes and individual IBKR contract months separately. Connect to TWS or IB Gateway for US stocks and ETFs. While connected for equities, IBKR supplies their quotes, bars and alerts exclusively. Disconnect to restore your preferred feed.
-- Chinese futures require a local TqSdk installation and a Shinny account. Optional Sina continuous-contract history opens in separate charts. Futures plans use contract counts and multipliers to calculate amounts.
+Suppose Yahoo shows NVDA closing the regular session at **123.62** and trades at **123.87** overnight. The price line on the daily chart, the chart header and the watchlist can all show **123.87**. The daily candle still closes at **123.62**, with the overnight move shown separately as **+0.20%**. You can follow the overnight session and still read the regular close from the chart.
 
-### Quotes, charts and trade plans
+In **Settings → Data Sources**, select **Smart feeds** for US equities. Yahoo alone works without an API key. If you enable additional built-in feeds, Locus can use different sources for the latest trade, the current bar and historical checks.
 
-- US smart feeds work with Yahoo alone. Add Finnhub to compare trades by exchange time or Alpaca IEX for backup prices. Eligible subscriptions can use delayed SIP data to correct intraday history.
-- The price line on daily, weekly and monthly US equity charts follows available pre-market, after-hours and overnight quotes. Bars retain regular-session OHLC. Fixed a stalled price line when Yahoo overnight quotes arrived ahead of intraday bars.
-- Long and short drawings use a dashed diagonal and shading to show progress from entry to the current price or the first target or stop reached. Profit and loss appear in multiples of initial risk (R). When both levels are touched on one bar and their order is unclear, the label reads “TP & SL”.
-- Review plan changes after entry and distinguish adjustments, violations and pending reviews. Improved recovery of older open positions, partial-fill accounting and subscription priority for alerts.
+| Enabled feed | What changes on the chart |
+| --- | --- |
+| Yahoo alone | Supplies quotes, bars, history and adjustment data. An overnight quote can move the price line before the next intraday bar arrives. |
+| Yahoo + Finnhub | During pre-market, regular and after-hours trading, each symbol follows trade timestamps. If a 10:00:03 trade arrives before a 10:00:01 trade, the older quote cannot move the price back. Both feeds update the current one-minute bar. Yahoo confirms the open, volume and completed bar. |
+| Optional Alpaca IEX | IEX can supply a fallback price when the primary feeds go quiet. It covers one exchange. Its volume stays separate from Yahoo volume. |
+| Yahoo + Alpaca IEX with delayed SIP access | Locus checks intraday bars that closed at least 15 minutes ago against the consolidated tape. The most recent 15 minutes and gaps in coverage retain primary data. Historical corrections do not reissue old alerts. |
+| Separate real-time Alpaca SIP feed | With the required entitlement, Locus prioritizes the enabled live SIP subscription for quotes and bars. |
+| IBKR connected for US equities | IBKR exclusively supplies US stock and ETF quotes, bars and intraday price alerts. IBKR overnight trading hours are not supported. A dropped connection or missing permission does not trigger a switch. Disconnect manually or restart to restore your preferences. |
 
-### Custom formulas
+**Where did that price come from?** Click the Smart badge to see the latest price source. After a SIP check, it also shows how many bars were verified and through what time in New York. Move the crosshair to an intraday candle to check its individual source. Choose **Manual** to pin a provider. Existing manual preferences survive the upgrade.
 
-- Use `REQUEST` to calculate a moving average on another symbol or timeframe and `REQUEST_LOWER` to read available intrabars. The editor includes examples for multiple timeframes, Renko and Kagi.
-- Merge table cells and adjust plot styles through inputs. Charts keep receiving quotes if an individual formula encounters a runtime error.
+**What happens when you open a large heatmap?** Charts, plans, watchlists and heatmaps share subscriptions for the same symbol. When Finnhub streaming slots are limited, trade plans take priority, followed by active charts, watchlists and heatmaps. Remaining symbols may still update through polling or other enabled feeds.
+
+[Smart feeds, trading sessions and historical checks](docs/us-smart-quotes.md) (Chinese)
+
+### From a market heatmap to an individual chart
+
+Open two US heatmaps in separate tabs. Set one to the regular session and the other to overnight trading. Click a tile to open its chart in a new tab. Return to the heatmap with its filters intact.
+
+- **US stocks** can be viewed by pre-market, regular, after-hours or overnight session. Daily, weekly and monthly price lines follow eligible extended-hours quotes while candles retain regular-session OHLC. Regular-only intraday views filter out extended-hours quotes.
+- **Shanghai and Shenzhen A-shares** can be sized by volume. Enable the built-in Sina preset to search stocks, indices and exchange-traded ETFs by Chinese name, pinyin initials or partial code.
+- **Crypto** tiles can be sized by 24-hour turnover within a common quote currency. Stock and crypto heatmaps also support your watchlist groups.
+- **Chinese futures** can be filtered by exchange. Switch continuous contracts between trading volume and open interest to compare today's activity with outstanding positions.
+
+### Futures by contract and trading day
+
+**Gold** — Enable Yahoo and select US futures and `GC` in the IBKR settings before connecting to local TWS or IB Gateway. In the futures tab, search for gold and add both Yahoo's delayed `GC=F` and a specific IBKR contract month. Each instrument keeps its own chart and history. Switch IBKR contracts manually at expiry.
+
+**Chinese rebar** — Install TqSdk locally and sign in with a Shinny account. Search for `RB0` to see the underlying contract month, previous settlement and open interest. Friday night and Monday's day session can share a trading day. Intraday VWAP follows that trading day, and session breaks stay empty. Enable Sina history and open `RB0.SINA` for a separate daily, weekly or monthly chart alongside the live TqSdk chart.
+
+**Plan amounts** — Multiply the price change by the contract count and multiplier. Two long contracts gaining five points at 10 per point each show a gain of 100 before fees. This calculation excludes currency conversion and margin. Review older futures plans that lack a multiplier.
+
+[US futures and IBKR](docs/us-futures.md) · [Chinese futures setup and sessions](docs/cn-futures.md) (Chinese)
+
+### Compare stocks, ETFs and timeframes in one formula
+
+Open the custom formula editor and choose **Functions → Moving Averages**. The reference panel adds **77 clickable `REQUEST` examples**. Start with a blank formula and try one of these.
+
+| Question | Example | What to look for |
+| --- | --- | --- |
+| How much does the five-minute average move before the bar closes? | `REQUEST / Live` on a one-minute chart | Compare the confirmed average with the developing preview. The preview can change after reload. Use `Stable` for alerts based on confirmed values. |
+| What was QQQ doing while I watched NVDA? | `REQUEST / Symbol` on a three-minute chart | Plot QQQ's confirmed one-minute average and previous one-minute close in a separate pane. You need QQQ data access, but no additional chart. |
+| What happened inside each three-minute bar? | `REQUEST / Lower` on a three-minute chart | `REQUEST_LOWER` retrieves available one-minute data. Plot the first and last closes and the final average. Replay includes only the intrabars available at that point. |
+
+Formulas can nest requests and specify sessions and price adjustments. Explore Renko, Kagi and Point & Figure calculations, or try `TABLES / 320-bar heatmap` to lay out one symbol's last 320 bars in a 20 × 16 grid. Tables support merged cells and plot styles can follow inputs. If one formula fails at runtime, other formulas, quotes and independent price conditions keep working.
+
+[Formula examples and limits](docs/formula-engine-capabilities.md#request) (Chinese) · [Pine Script conversion guide](docs/CUSTOM_FORMULA_AI_GUIDE.md)
+
+### Follow a position from entry to exit
+
+Once price touches entry, long and short drawings track progress with a dashed diagonal and shaded background. The line stops at the first confirmed target or stop. P&L is measured in multiples of initial risk (R). If one candle touches both levels and the order is unknown, the label reads **TP & SL**.
+
+### A stop can close a profitable trade
+
+Suppose you buy four shares at 100. Once the price rises above 102, you raise the stop from 90 to 102. A pullback triggers the stop and you record all four shares exiting at 102. The journal records **a gain of 8**, **a stop-loss exit**, the original stop at 90 and the amendment. AI review exports include the changes and execution details.
+
+- **Amending an open plan** preserves the original plan and existing fills. When rearming, keep managing the current position, record a close and rearm, or retain the position and create a separate plan.
+- **Plan adherence** distinguishes justified adjustments, violations and pending reviews. Justified adjustments count toward adherence. Pending reviews stay out of the denominator.
+- **Charts and replay** support per-pane symbol watermarks, right margins and high-low charts. The countdown keeps running between quotes. Live updates stay separate from replay.
 
 ### Upgrading
 
-The EastMoney feed has been removed. Select Sina or Tushare Pro in data source settings for Shanghai and Shenzhen A-shares. Existing Beijing Stock Exchange symbols and drawings are retained. No built-in online feed currently covers Beijing. Review older futures trade plans with missing contract multipliers before reactivating them.
+EastMoney has been removed. Choose Sina or Tushare Pro for Shanghai and Shenzhen A-shares. Saved Beijing Stock Exchange symbols, drawings and offline data remain available. There is currently no built-in online Beijing feed.
 
-[US smart feeds](docs/us-smart-quotes.md) · [US futures and IBKR](docs/us-futures.md) · [Chinese futures](docs/cn-futures.md) · [Formula examples](docs/formula-engine-capabilities.md) (guides in Chinese)
-
-Available for macOS Universal (Apple Silicon and Intel) and Windows x64 (EXE and MSI). Windows installers lack Authenticode signatures. In-app updates are signed separately. SHA-256 checksums accompany the downloads. Market data coverage and delays depend on the provider and your subscriptions. Locus does not place orders.
+Available for macOS Universal (Apple Silicon and Intel) and Windows x64 (EXE and MSI). Windows installers lack Authenticode signatures. In-app updates are signed separately and downloads include SHA-256 checksums. Data coverage and delays depend on your providers and entitlements. Locus tracks plans and records fills locally. It does not place orders.
 
 ---
 

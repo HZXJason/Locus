@@ -64,16 +64,35 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 > [!TIP]
 > **Locus v0.3.0 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.3.0)
 
-- **Market heatmaps** — Open a heatmap for US stocks, Shanghai and Shenzhen A-shares, crypto or Chinese futures in a new tab. Compare US sessions or size Chinese futures tiles by volume or open interest. Select a tile to open its chart.
-- **Futures and IBKR** — View delayed Yahoo futures quotes or connect to TWS or IB Gateway for individual contract months, US stocks and ETFs. Chinese futures support continuous and dated contracts through TqSdk, with longer Sina history in separate charts.
-- **US stock prices** — The price line on daily, weekly and monthly charts follows available pre-market, after-hours and overnight quotes. Bars retain regular-session OHLC. The intraday price line also updates when Yahoo overnight quotes arrive ahead of bars.
-- **Custom formulas** — Plot another symbol’s five-minute moving average on a one-minute chart with `REQUEST`, or read available intrabars with `REQUEST_LOWER`. Quotes keep updating if a formula encounters a runtime error.
-- **Position drawings** — A dashed diagonal and shading trace long and short positions from entry to the current price or the first target or stop reached. The label shows profit or loss in multiples of initial risk (R). When both levels are touched on one bar and their order is unclear, it reads “TP & SL”.
-- **Trade review** — Review plan changes after entry and distinguish adjustments, violations and pending reviews. Futures plans calculate amounts using contract counts and multipliers.
+### Smart routing for US stocks works with Yahoo alone
 
-**Upgrading** — The EastMoney feed has been removed. Choose Sina or Tushare Pro for Shanghai and Shenzhen A-shares. Existing Beijing Stock Exchange symbols and drawings are retained. No built-in online feed currently covers Beijing.
+Suppose NVDA closes at **123.62** and trades at **123.87** overnight. The watchlist, chart header and daily price line follow **123.87**, with the overnight move shown separately as **+0.20%**. The daily candle retains its regular-session close of **123.62**.
 
-[US smart feeds](docs/us-smart-quotes.md) · [US futures and IBKR](docs/us-futures.md) · [Chinese futures](docs/cn-futures.md) · [Formula examples](docs/formula-engine-capabilities.md) (guides in Chinese)
+In **Settings → Data Sources**, select **Smart feeds** for US equities. Start with the built-in Yahoo preset and add feeds as needed.
+
+| What you need | How to set it up |
+| --- | --- |
+| Quotes, bars and adjustment history | Enable **Yahoo** without an API key. An overnight quote can move the price line before a bar arrives. |
+| Keep older trades from moving the price back | **Add Finnhub**. Trades are compared by timestamp. Both feeds update the current one-minute bar. Yahoo confirms the open, volume and final bar. |
+| Backup quotes during a pause | **Add Alpaca IEX**. This single-venue feed can supply a fallback price. Its volume stays separate. |
+| Check earlier intraday bars | With **Yahoo and Alpaca IEX** enabled and delayed SIP access, Locus can verify bars closed at least 15 minutes ago. Corrections do not reissue alerts. |
+
+Click the **Smart** badge to see the price source and any SIP checks. Move the crosshair to inspect a specific bar. A separate live SIP subscription takes priority when enabled. An active IBKR equity connection supplies all US stock and ETF data until you manually disconnect or restart.
+
+[Smart feeds and manual selection](docs/us-smart-quotes.md) (Chinese)
+
+### What to try in v0.3.0
+
+- **Compare two heatmaps.** Open regular and overnight sessions for the same US watchlist. A tile opens its chart in a new tab, preserving your filters. Heatmaps also cover Shanghai and Shenzhen A-shares, crypto and Chinese futures.
+- **Compare futures contracts.** Enable `GC` in IBKR, then search for gold to see [delayed Yahoo quotes and individual IBKR expiries](docs/us-futures.md). [Chinese futures](docs/cn-futures.md) include TqSdk continuous and dated contracts with separate Sina history. Plans use contract counts and multipliers.
+- **View QQQ alongside NVDA.** The formula reference adds 77 `REQUEST` examples. Try [`REQUEST / Symbol`](docs/formula-engine-capabilities.md#request-symbol) for QQQ's one-minute moving average on a three-minute NVDA chart, or `REQUEST / Live` to compare developing and confirmed averages.
+- **Follow position progress.** Long and short drawings show a dashed line and shading from entry to the latest price or first confirmed exit level. P&L appears in multiples of risk (R). An ambiguous bar touching both levels is marked **TP & SL**.
+- **Review a stop adjustment.** The journal retains original plans, amendments and partial fills. A stop can close a profitable trade. Justified adjustments, violations and pending reviews are tracked separately.
+- **Customize each pane.** Set a symbol watermark, right margin or high-low chart. Other formulas and quotes stay live when one formula fails.
+
+**Upgrading** — EastMoney has been removed. Choose Sina or Tushare Pro for Shanghai and Shenzhen. Sina supports Chinese names, pinyin initials and codes. Existing Beijing symbols and drawings are retained without a built-in online Beijing feed. Review older futures plans that lack multipliers.
+
+[Full release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.3.0) · [Formula examples](docs/formula-engine-capabilities.md) (Chinese)
 
 <details>
 <summary>v0.2.9 · Formulas, backtesting and page zoom</summary>
