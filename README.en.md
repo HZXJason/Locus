@@ -32,7 +32,7 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.3.0</a>
+  <a href="#highlights">✨ What's New in v0.3.1</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,10 +59,19 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 
 <a id="highlights"></a>
 
-## ✨ What's New in v0.3.0
+## ✨ What's new in v0.3.1
 
-> [!TIP]
-> **Locus v0.3.0 is out now for macOS Universal (Apple-notarized) and Windows x64 (NSIS / MSI)** — [Download from GitHub Releases](https://github.com/HZXJason/Locus/releases/tag/v0.3.0)
+- **Watchlists** — Drag the left edge to resize, or double-click to reset. Click a flag to pick one of seven colors and filter symbols by color.
+- **Charts** — Browse the six existing styles with icons and descriptions, and star favorites. Right-click the slimmer price scale to add a price alert.
+- **Indicators** — Browse Favorites, Built-in and Custom. Open **Custom → New Formula** to write a formula, then click the star to save it to Favorites.
+- **Gann tools** — Style levels, fans and arcs independently in new Gann squares. Existing drawings keep their linked settings and ratios.
+- **Trade plans** — Use quick editing for fixed prices and advanced editing for indicators, drawings or combined conditions. Switching editors keeps your rules.
+- **Replay** — Switch timeframes without losing the replay time or paper trades. An unfinished bar shows only the portion played so far.
+
+[Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.3.1) · [Formula examples](docs/formula-engine-capabilities.md) (Chinese)
+
+<details>
+<summary>v0.3.0 · Smart US feeds, heatmaps, futures and multi-timeframe formulas</summary>
 
 ### Smart routing for US stocks works with Yahoo alone
 
@@ -93,6 +102,8 @@ Click the **Smart** badge to see the price source and any SIP checks. Move the c
 **Upgrading** — EastMoney has been removed. Choose Sina or Tushare Pro for Shanghai and Shenzhen. Sina supports Chinese names, pinyin initials and codes. Existing Beijing symbols and drawings are retained without a built-in online Beijing feed. Review older futures plans that lack multipliers.
 
 [Full release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.3.0) · [Formula examples](docs/formula-engine-capabilities.md) (Chinese)
+
+</details>
 
 <details>
 <summary>v0.2.9 · Formulas, backtesting and page zoom</summary>
@@ -241,6 +252,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.2.7** — Live candle updates, hourly history pagination, an optional bar countdown and replay entry arrows that follow chart colors.
 - [x] **v0.2.9** — Up to 128 formula inputs, 10,000-point polylines, screening, single-symbol and portfolio backtests, parameter comparisons and page zoom.
 - [x] **v0.3.0** — Heatmaps, Chinese and US futures, IBKR equities, smart US feeds, cross-symbol and multi-timeframe formulas, and plan change history.
+- [x] **v0.3.1** — Watchlist resizing and flag colors, indicator favorites, Gann settings, clearer trade plan editors and replay across timeframes.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] **Next:** OS Keychain / Windows Credential Manager integration for local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.

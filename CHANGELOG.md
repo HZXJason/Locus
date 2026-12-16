@@ -1,6 +1,74 @@
-# Locus v0.3.0
+# Locus v0.3.1
 
 [English](#english)
+
+## 中文
+
+### 自选与图表
+
+- 拖动自选列表左边缘调整宽度。Locus 会记住上次的宽度，双击边缘可恢复默认值。
+- 点击股票旁的旗标，在七种颜色中直接选色或清除标记。给同一组股票标上相同颜色，就可以按颜色筛选。
+- 价格轴更窄，移除了悬浮加号。在价格轴上右键，选择 **添加价格警报**，即可带入所点的价位。
+- K 线形态菜单新增分组、图标和说明。点星号收藏常用形态。保留原有六种形态和计算方式，包括蜡烛图、空心蜡烛、平均 K 线、线形图、面积图和高低价。
+
+### 技术指标与江恩工具
+
+**技术指标** 左栏分为 **收藏、内置、自定义**。搜索指标或公式，点名称旁的星号即可收藏。要自己写公式，打开 **技术指标 → 自定义 → 新建自编公式**。
+
+新画的江恩方形可以分别设置分级、扇线和弧线。比如只想突出 1×1 扇线，可以单独调粗这条线，隐藏其余扇线。江恩箱的价格分级和时间分级也能分开调。已有图形保留原来的比例和联动方式，包括超出 0 到 1 范围的自定义比例。
+
+### 交易计划的两种编辑方式
+
+- **快速 · 固定价位** 适合直接填价格，例如「上穿 100」。
+- **高级 · 指标、画线与组合** 可以写「上穿 20 周期均线」，也能比较画线或组合多个条件。
+
+两种方式编辑同一套规则。切换时保留原条件，实时触发或收盘确认仍由计划单独控制。已有条件无法用单个固定价位表示时，界面会说明原因并保留高级编辑。删除前一个止盈目标后，后续目标也会保留各自的编号。
+
+### 回放中切换周期
+
+从 5 分钟切到 1 小时再切回来，回放会保留当前时点和模拟交易记录。尚未走完的 1 小时 K 线只显示已回放的部分，多图同步时也按同一时点显示。
+
+### 下载与更新
+
+[下载 Locus v0.3.1](https://github.com/HZXJason/Locus/releases/tag/v0.3.1) 或使用应用内更新。macOS 通用版支持 Apple 芯片和 Intel，应用已通过 Apple 公证。Windows x64 提供 EXE 和 MSI，安装程序未使用 Authenticode 签名。两个平台的应用内更新包均有独立签名，手动下载可用同名 `.sha256` 文件校验。
+
+---
+
+## English
+
+### Watchlists and charts
+
+- Drag the left edge of the watchlist to resize it. Locus remembers the width. Double-click the edge to reset it.
+- Click the flag beside a symbol to pick one of seven colors or clear the flag. Assign the same color to related symbols and filter the list by that color.
+- The price scale takes up less space. The floating plus button is gone. Right-click the scale and choose **Add price alert** to start at the price you clicked.
+- The chart style menu groups the original six styles with icons and descriptions. Star the ones you use most. Candles, Hollow candles, Heikin Ashi, Line, Area and High-low keep their existing calculations.
+
+### Indicators and Gann drawings
+
+The **Indicators** sidebar has three tabs, **Favorites**, **Built-in** and **Custom**. Search for an indicator or formula and click the star beside its name. To write a formula, open **Indicators → Custom → New Formula**.
+
+New Gann squares have separate controls for levels, fans and arcs. For example, make the 1×1 fan line thicker and hide the other fan lines. Gann boxes have separate price and time levels. Existing drawings keep their linked settings and custom ratios, including values outside the 0 to 1 range.
+
+### Two ways to edit a trade plan
+
+- Use **Quick · Fixed price** for a condition such as “crosses above 100.”
+- Use **Advanced · Indicators & drawings** for “crosses above the 20-period moving average,” comparisons with a drawing or a combination of conditions.
+
+Both editors work on the same rules. Switching editors preserves the conditions and leaves the choice of live or bar-close confirmation unchanged. If a condition needs more than a fixed price, Locus explains why it needs the advanced editor. Removing an earlier profit target also preserves the numbers of the remaining targets.
+
+### Switching timeframes during replay
+
+Switch from a 5-minute chart to an hourly chart and back without losing the replay time or paper trades. The unfinished hourly candle shows only the portion played so far. Synchronized charts follow the same point in time.
+
+### Downloads and updates
+
+[Download Locus v0.3.1](https://github.com/HZXJason/Locus/releases/tag/v0.3.1) or use the in-app updater. The Apple-notarized macOS app supports Apple silicon and Intel. Windows x64 installers are available in EXE and MSI formats without Authenticode signatures. In-app updates are signed on both platforms. For manual downloads, verify the installer against its matching `.sha256` file.
+
+---
+
+# Locus v0.3.0
+
+[English](#english-1)
 
 ## 中文
 

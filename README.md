@@ -32,7 +32,7 @@
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ 下载 macOS / Windows 正式版</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ v0.3.0 亮点</a>
+  <a href="#highlights">✨ v0.3.1 亮点</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 更新日志</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,10 +59,19 @@
 
 <a id="highlights"></a>
 
-## ✨ v0.3.0 更新日志
+## ✨ v0.3.1 自选、图表与回放
 
-> [!TIP]
-> **v0.3.0 现已正式发布（macOS Universal 已公证 + Windows x64 NSIS / MSI）** — [立即前往 GitHub Releases 下载](https://github.com/HZXJason/Locus/releases/tag/v0.3.0)
+- **自选列表**　拖动左边缘调整宽度，双击恢复默认。点击旗标即可从七种颜色中选一种，再按颜色筛选股票。
+- **图表**　K 线菜单用图标和说明展示原有六种形态，可收藏常用形态。价格轴更窄，在轴上右键即可添加价格警报。
+- **技术指标**　左栏分为收藏、内置和自定义。进入 **自定义 → 新建自编公式** 编写公式，点星号加入收藏。
+- **江恩工具**　新画的江恩方形可以分别设置分级、扇线与弧线。旧图保留原来的比例与联动方式。
+- **交易计划**　固定价位用快速编辑，均线、画线或组合条件用高级编辑。切换时保留原规则。
+- **回放**　切换周期时保留回放时点和模拟交易记录。未走完的 K 线只显示已回放的部分。
+
+[版本说明与下载](https://github.com/HZXJason/Locus/releases/tag/v0.3.1) · [公式示例](docs/formula-engine-capabilities.md)
+
+<details>
+<summary>v0.3.0 · 美股智能路由、市场热图、期货与跨周期公式</summary>
 
 ### 美股智能路由，只有 Yahoo 也能用
 
@@ -93,6 +102,8 @@
 **升级提示**　东方财富行情源已移除。沪深 A 股可用新浪财经或 Tushare Pro。新浪支持中文名、拼音首字母和代码搜索。旧北交所标的和画线保留，暂无内置北交所在线行情。缺少合约乘数的旧期货计划需先复核。
 
 [完整版本说明与下载](https://github.com/HZXJason/Locus/releases/tag/v0.3.0) · [公式示例](docs/formula-engine-capabilities.md)
+
+</details>
 
 <details>
 <summary>v0.2.9 · 公式引擎、策略回测与界面缩放</summary>
@@ -241,6 +252,7 @@
 - [x] **v0.2.7**　实时分钟 K 线与小时历史续页改进、可选收线倒计时、随涨跌配色变化的回放入场箭头。
 - [x] **v0.2.9**　128 个公式输入参数、万点折线、分屏选股、单标的与组合回测、参数比较和界面缩放。
 - [x] **v0.3.0**　市场热图、国内与外盘期货、IBKR 美股与 ETF、美股智能行情、跨标的与跨周期公式、持仓后计划变更记录。
+- [x] **v0.3.1**　自选栏调宽和选色、指标收藏、江恩线条设置、交易计划编辑与跨周期回放。
 - [ ] **近期**：Linux 官方构建与安装包发布。
 - [ ] **近期**：接入操作系统钥匙串 / 凭据管理器（macOS Keychain / Windows Credential Manager）加密存储本地凭证。
 - [ ] **持续**：根据社区反馈持续扩充公式函数库、内置指标、画线工具与数据源适配器。
