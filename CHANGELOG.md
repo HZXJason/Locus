@@ -1,6 +1,120 @@
-# Locus v0.3.1
+# Locus v0.4.0
 
 [English](#english)
+
+## 中文
+
+订单流、行情连接与 387 个内置公式
+
+### 这根 K 线里，成交集中在哪个价位？
+
+在 **设置 → 行情连接** 启用可用的 Binance 现货行情，打开 `BTCUSDT` 1 分钟图。在 **K 线设置** 中打开 **足迹图** 和 **成交量气泡**，先用自动价档和 Top 20，再放大一根 K 线查看细节。
+
+| 想看什么 | 怎么看 |
+| --- | --- |
+| 哪个价位成交最多 | 足迹图的橙框标出成交量最大的价档（POC）。在 **订单流设置** 里切换卖量与买量、净量 Δ 或总成交量，悬停查看明细。 |
+| 有没有单笔达到 5 BTC 的成交 | 把 **数据粒度** 改成 **原始逐笔**，按 **成交数量** 筛选，最小成交量填 `5`，显示范围选 **全部达标**。同价聚合的 5 BTC 可能来自多笔小额成交。 |
+| 哪些价位挂单密集，挂单量如何变化 | 打开 **深度梯 DOM** 查看当前挂单，用 **流动性热力图** 追踪挂单量的变化。热力图只记录开启期间观察到的盘口，最多在本机保留 24 小时。挂单减少也可能是撤单。 |
+| 一段走势中，成交最密集的区域有没有移动 | 在 **技术指标** 搜索 `VRVP`，平移图表观察可视范围的成交量分布。换成 `SVP` 可按交易日比较。也可以用画线工具框选固定区间，或从突破那一根开始锚定。 |
+
+成交量分布按 K 线估算各价档的量。足迹和气泡使用行情源提供的成交记录，天勤使用快照增量估算。橙色短线提示数据不完整，缺口不能按零成交解读。回放时只展示已经走过的区间。
+
+### 查清图上这笔报价来自哪里
+
+点图表左上角的来源标签，进入 **当前标的**，分别查看图表来源和最新报价。点 **重新核对报价** 看上游时间。更换主源前，可以先查看受影响的提醒和交易计划，包括盘中触发、收盘确认和复权要求。
+
+- **长桥与富途**　在 **设置 → 行情连接 → 添加连接** 中授权长桥，或连接本机富途 OpenD。可以分别给美股和沪深选择主源。比如用长桥看原有的 MSFT 自选，画线和计划仍跟随原代码。看盘外行情时，在长桥美股分钟图选 **ETH**，日线仍保留常规盘收盘价。获港股权限后可搜索 `00700`。
+- **国内期货**　安装包内置天勤 TqSdk，用快期账号登录即可，无需另装 Python。登录时默认勾选保存到系统凭据库，临时使用可取消勾选。足迹按相邻快照的成交量差估算，一次增量可能包含多笔成交。
+- **IBKR、MT5 和 Rithmic**　盈透需运行 TWS 或 IB Gateway。MT5 需在 MetaEditor 编译并挂载 LocusQuotes 2.00，再与 Locus 配对。Rithmic 仅接入 **Test** 环境，合约到期换月后需重新选择。
+
+券商连接默认关闭，仅用于查看行情。报价、逐笔和盘口可能分别需要授权。长桥美股与 IBKR 的涨跌方向不能确定成交主动方。Locus 不会代你下单。
+
+### 从内置指标开始研究自己的规则
+
+**技术指标 → 内置** 新增 383 个从 Pine 移植的指标和 4 个缠论指标。可以搜 `ICT`、`Squeeze` 或「中枢」。点 **源码** 复制一份修改，原指标会保留。点 **研究** 则可挑选适合的输出，做分屏选股或本地回测。
+
+例如，在连续交易的 1 分钟图上比较收盘价与最近三根完整 5 分钟 K 线的均价。在 **技术指标 → 自定义 → 新建自编公式** 中试试这段公式。
+
+```text
+基准: REQUEST("", "5", MA(C, 3));
+上穿: CROSS(C, 基准), NODRAW;
+下穿: CROSSDOWN(C, 基准), NODRAW;
+```
+
+用「上穿」和「下穿」作为回测的买入和卖出信号。五分钟柱收完才更新均线。研究时可选用本机实际收到收盘确认的时间，核对延迟对信号的影响。历史下载无法补出过去的实收时间。
+
+编辑器支持右侧分屏和浮窗预览，每个公式最多 256 个输入参数。已有 Pine 脚本需先改写为 Locus 语法。
+
+**核对模拟成交**　在 **组合与参数** 中，可为支持的股票设置交收、拆股和分红假设。对 Binance 现货，选择 **成交依据 → 逐笔成交**，用已结束的 UTC 日期下载并校验成交日包，比较同一个信号分几笔成交。所有标的合计最多 31 个日包，按整数基础币数量模拟撮合。
+
+**自选列表** 支持拖动排序、单行显示和名称在前，导入时会列出未识别的标的或来源。
+
+### 安装与升级
+
+[下载 Locus v0.4.0](https://github.com/HZXJason/Locus/releases/tag/v0.4.0) 或在设置里检查更新。macOS 通用版支持 Apple 芯片和 Intel。Windows x64 提供 EXE 和 MSI，安装程序未使用 Authenticode 签名。两个平台的应用内更新包均有独立签名。手动下载可用同名 `.sha256` 文件核对。
+
+[订单流](https://github.com/HZXJason/Locus/blob/v0.4.0/docs/crypto-orderflow.md) · [券商设置](https://github.com/HZXJason/Locus/blob/v0.4.0/docs/BROKER_QUOTES.md) · [函数速查](https://github.com/HZXJason/Locus/blob/v0.4.0/docs/formula-reference.md) · [策略回测](https://github.com/HZXJason/Locus/blob/v0.4.0/docs/formula-backtest.md)
+
+---
+
+## English
+
+Order flow, market connections and 387 built-in formulas
+
+### Where did volume trade inside a candle?
+
+Enable the Binance spot feed in **Settings → Market Connections** where available. Open a one-minute `BTCUSDT` chart. In **Candlestick settings**, turn on **Footprint** and **Volume bubbles**. Start with automatic row sizing and Top 20, then zoom in on one candle.
+
+| Question | What to try |
+| --- | --- |
+| Which price traded the most volume? | The orange outline marks the highest-volume row, or point of control (POC). In **Order flow settings**, switch between Bid × Ask, Delta and Volume. Hover for details. |
+| Did any single fill reach 5 BTC? | Set **Stream** to **Individual fills**, size by **Quantity**, set **Min quantity** to `5` and choose **All matches**. A 5 BTC price aggregate can contain several smaller trades. |
+| Where is liquidity building or disappearing? | Use the **DOM ladder** for current resting orders and the **Liquidity heatmap** for changes over time. The heatmap samples depth while enabled and keeps up to 24 hours of observations locally. A decrease can also reflect cancellations. |
+| How did the busiest price area move? | Search **Indicators** for `VRVP` and pan to compare visible ranges. Use `SVP` to compare trading days, draw a fixed range around a move, or anchor a profile at the breakout candle. |
+
+Profiles estimate volume by price from bars. Footprints and bubbles use trade records where available. TqSdk estimates volume changes from snapshots. Orange marks flag incomplete coverage. Treat gaps as missing data. Replay reveals only the interval played so far.
+
+### Check the source and time of a quote
+
+Click the source badge on the chart to open **Current symbol**. Compare the chart feed with the latest quote and click **Check quote** to see the provider timestamp. Before switching feeds, review the alerts and trade plans that depend on the current feed, including live triggers, close confirmation and price adjustments.
+
+- **Longbridge and Futu** — Open **Settings → Market Connections → Add connection**. Authorize Longbridge or connect to a local Futu OpenD instance. Choose separate providers for US and mainland Chinese equities. For example, use Longbridge for MSFT in your existing watchlist and keep your drawings and plans. Choose **ETH** on an intraday US chart to include extended hours. Daily bars keep the regular-session close. With Hong Kong data access, search for `00700`.
+- **Chinese futures** — The installer includes TqSdk. Sign in with your Shinny account. No separate Python installation is needed. Saving the login in the system credential store is selected by default. Clear it for a one-time session. A single volume change between snapshots can include multiple fills.
+- **IBKR, MT5 and Rithmic** — Run TWS or IB Gateway for IBKR. For MT5, compile LocusQuotes 2.00 in MetaEditor, attach it to a chart and pair it with Locus. Only **Rithmic Test** is available. Select the next expiry when rolling contracts.
+
+Broker connections are opt-in and read-only. Quotes, trades and depth can require separate permissions. Price direction on Longbridge US and IBKR feeds cannot identify the aggressor. Locus never places orders.
+
+### Turn a built-in study into a rule you can test
+
+Open **Indicators → Built-in** to browse 383 studies adapted from Pine and four Chanlun studies. Search for `ICT`, `Squeeze` or `Chanlun`. Choose **Source** to edit a copy while keeping the original. Choose **Research** to select suitable outputs for a screen or local backtest.
+
+On a one-minute chart in a continuous market, compare the close with the average of the last three completed five-minute bars. Try this in **Indicators → Custom → New Formula**.
+
+```text
+Baseline: REQUEST("", "5", MA(C, 3));
+Enter: CROSS(C, Baseline), NODRAW;
+Leave: CROSSDOWN(C, Baseline), NODRAW;
+```
+
+Choose Enter and Leave as the buy and sell signals in a backtest. The average updates only after a five-minute bar closes. To see how delays affect the results, use the times your computer actually received bar confirmations. Historical downloads cannot reconstruct past receipt times.
+
+Preview edits in a side pane or floating window. Each formula supports up to 256 inputs. Translate existing Pine scripts into Locus syntax before running them.
+
+**Check simulated fills.** In **Portfolio & grid**, configure settlement, splits and dividends for supported equities. For Binance spot, select individual trades as the fill source and choose completed UTC dates. Locus downloads and verifies the daily archives so you can inspect partial fills. The model uses whole units of the base asset and a maximum of 31 daily archives across all symbols.
+
+**Watchlists** now support drag reordering, single-row and name-first layouts, and a list of unrecognized symbols or venues during import.
+
+### Installation and updates
+
+[Download Locus v0.4.0](https://github.com/HZXJason/Locus/releases/tag/v0.4.0) or check for updates in Settings. The universal macOS app supports Apple silicon and Intel. Windows x64 installers are available as EXE and MSI files without Authenticode signatures. Both platforms have separately signed in-app updates. For manual downloads, check the matching `.sha256` file.
+
+[Order flow guide](https://github.com/HZXJason/Locus/blob/v0.4.0/docs/crypto-orderflow.md#crypto-footprints-and-volume-bubbles) · [Pine migration](https://github.com/HZXJason/Locus/blob/v0.4.0/docs/CUSTOM_FORMULA_AI_GUIDE.md)
+
+---
+
+# Locus v0.3.1
+
+[English](#english-1)
 
 ## 中文
 
@@ -68,7 +182,7 @@ Switch from a 5-minute chart to an hourly chart and back without losing the repl
 
 # Locus v0.3.0
 
-[English](#english-1)
+[English](#english-2)
 
 ## 中文
 

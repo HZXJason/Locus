@@ -6,8 +6,8 @@
 
 **The local-first desktop charting terminal for crypto, US equities, China A-shares and futures.**
 
-Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans & AI review export · Full-timeframe bar replay · 7-channel direct push<br />
-**Free · Native performance · Zero account · Zero ads · Zero relay**
+Multi-pane charts · Order flow & volume profiles · Native Rust formula engine · Multi-leg trade plans & AI review export · Full-timeframe bar replay · 7-channel direct push<br />
+**Free · Native performance · No Locus account · Zero ads · Zero relay**
 
 [简体中文](README.md) · **English**
 
@@ -32,7 +32,7 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.3.1</a>
+  <a href="#highlights">✨ What's New in v0.4.0</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,55 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 
 <a id="highlights"></a>
 
-## ✨ What's new in v0.3.1
+## ✨ v0.4.0 · Order flow, market connections and 387 built-in formulas
+
+### Where did volume trade inside a candle?
+
+Enable the Binance spot feed in **Settings → Market Connections** where available. Open a one-minute `BTCUSDT` chart. In **Candlestick settings**, turn on **Footprint** and **Volume bubbles**. Start with automatic row sizing and Top 20, then zoom in on one candle.
+
+| Question | What to try |
+| --- | --- |
+| Which price traded the most volume? | The orange outline marks the highest-volume row, or point of control (POC). In **Order flow settings**, switch between Bid × Ask, Delta and Volume. Hover for details. |
+| Did any single fill reach 5 BTC? | Set **Stream** to **Individual fills**, size by **Quantity**, set **Min quantity** to `5` and choose **All matches**. A 5 BTC price aggregate can contain several smaller trades. |
+| Where is liquidity building or disappearing? | Use the **DOM ladder** for current resting orders and the **Liquidity heatmap** for changes over time. The heatmap samples depth while enabled and keeps up to 24 hours of observations locally. A decrease can also reflect cancellations. |
+| How did the busiest price area move? | Search **Indicators** for `VRVP` and pan to compare visible ranges. Use `SVP` to compare trading days, draw a fixed range around a move, or anchor a profile at the breakout candle. |
+
+Profiles estimate volume by price from bars. Footprints and bubbles use trade records where available. TqSdk estimates volume changes from snapshots. Orange marks flag incomplete coverage. Treat gaps as missing data. Replay reveals only the interval played so far.
+
+### Check the source and time of a quote
+
+Click the source badge on the chart to open **Current symbol**. Compare the chart feed with the latest quote and click **Check quote** to see the provider timestamp. Before switching feeds, review the alerts and trade plans that depend on the current feed, including live triggers, close confirmation and price adjustments.
+
+- **Longbridge and Futu** — Open **Settings → Market Connections → Add connection**. Authorize Longbridge or connect to a local Futu OpenD instance. Choose separate providers for US and mainland Chinese equities. For example, use Longbridge for MSFT in your existing watchlist and keep your drawings and plans. Choose **ETH** on an intraday US chart to include extended hours. Daily bars keep the regular-session close. With Hong Kong data access, search for `00700`.
+- **Chinese futures** — The installer includes TqSdk. Sign in with your Shinny account. No separate Python installation is needed. Saving the login in the system credential store is selected by default. Clear it for a one-time session. A single volume change between snapshots can include multiple fills.
+- **IBKR, MT5 and Rithmic** — Run TWS or IB Gateway for IBKR. For MT5, compile LocusQuotes 2.00 in MetaEditor, attach it to a chart and pair it with Locus. Only **Rithmic Test** is available. Select the next expiry when rolling contracts.
+
+Broker connections are opt-in and read-only. Quotes, trades and depth can require separate permissions. Price direction on Longbridge US and IBKR feeds cannot identify the aggressor. Locus never places orders.
+
+### Turn a built-in study into a rule you can test
+
+Open **Indicators → Built-in** to browse 383 studies adapted from Pine and four Chanlun studies. Search for `ICT`, `Squeeze` or `Chanlun`. Choose **Source** to edit a copy while keeping the original. Choose **Research** to select suitable outputs for a screen or local backtest.
+
+On a one-minute chart in a continuous market, compare the close with the average of the last three completed five-minute bars. Try this in **Indicators → Custom → New Formula**.
+
+```text
+Baseline: REQUEST("", "5", MA(C, 3));
+Enter: CROSS(C, Baseline), NODRAW;
+Leave: CROSSDOWN(C, Baseline), NODRAW;
+```
+
+Choose Enter and Leave as the buy and sell signals in a backtest. The average updates only after a five-minute bar closes. To see how delays affect the results, use the times your computer actually received bar confirmations. Historical downloads cannot reconstruct past receipt times.
+
+Preview edits in a side pane or floating window. Each formula supports up to 256 inputs. Translate existing Pine scripts into Locus syntax before running them.
+
+**Check simulated fills.** In **Portfolio & grid**, configure settlement, splits and dividends for supported equities. For Binance spot, select individual trades as the fill source and choose completed UTC dates. Locus downloads and verifies the daily archives so you can inspect partial fills. The model uses whole units of the base asset and a maximum of 31 daily archives across all symbols.
+
+**Watchlists** now support drag reordering, single-row and name-first layouts, and a list of unrecognized symbols or venues during import.
+
+[Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.0) · [Order flow guide](docs/crypto-orderflow.md#crypto-footprints-and-volume-bubbles) · [Broker setup](docs/BROKER_QUOTES.md) (Chinese) · [Pine migration](docs/CUSTOM_FORMULA_AI_GUIDE.md) · [Formula reference](docs/formula-reference.md) (Chinese) · [Backtesting](docs/formula-backtest.md) (Chinese)
+
+<details>
+<summary>What's new in v0.3.1</summary>
 
 - **Watchlists** — Drag the left edge to resize, or double-click to reset. Click a flag to pick one of seven colors and filter symbols by color.
 - **Charts** — Browse the six existing styles with icons and descriptions, and star favorites. Right-click the slimmer price scale to add a price alert.
@@ -70,6 +118,8 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 
 [Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.3.1) · [Formula examples](docs/formula-engine-capabilities.md) (Chinese)
 
+</details>
+
 <details>
 <summary>v0.3.0 · Smart US feeds, heatmaps, futures and multi-timeframe formulas</summary>
 
@@ -77,7 +127,7 @@ Multi-pane layouts · Native Rust custom formula engine · Multi-leg trade plans
 
 Suppose NVDA closes at **123.62** and trades at **123.87** overnight. The watchlist, chart header and daily price line follow **123.87**, with the overnight move shown separately as **+0.20%**. The daily candle retains its regular-session close of **123.62**.
 
-In **Settings → Data Sources**, select **Smart feeds** for US equities. Start with the built-in Yahoo preset and add feeds as needed.
+In **Settings → Market Connections**, select **Smart feeds** for US equities. Start with the built-in Yahoo preset and add feeds as needed.
 
 | What you need | How to set it up |
 | --- | --- |
@@ -154,12 +204,12 @@ Most traders juggle four tools at once — paying monthly subscriptions for spli
 | :--- | :---: | :---: | :---: |
 | **Desktop Platforms** | Browser / web wrapper | Vendor-locked | **macOS Universal (Notarized) + Windows x64 Native** |
 | **Multi-Pane &amp; Multi-Screen Sync** | 1 chart only (paid splits) | Siloed by venue | **1–8 tiled panes + template tabs + detached window sync** |
-| **Indicators &amp; Independent Scales** | Max 2 | Limited built-ins | **Unlimited (19+ built-ins incl. FVG, SMC + per-indicator scale)** |
+| **Indicators &amp; Independent Scales** | Max 2 | Limited built-ins | **Native indicators, 387 bundled formulas and independent scales** |
 | **Custom Formulas &amp; Backtesting** | Closed Pine Script | Not extensible | **Rust formula editor + screening + portfolio backtests** |
 | **Intraday Bar Replay** | Paid subscription | Rarely supported | **All timeframes + multi-pane sync + paper practice** |
 | **Trade Plans, Push &amp; Journal** | 1–2 alerts; webhooks paid | Proprietary app only | **Multi-leg risk plans + 7 direct push channels + AI review export** |
 | **Cross-Market Coverage** | Delayed/paid equity feeds | Single market | **Crypto + US (extended hours by provider) + CN (Adjustment-safe) + futures** |
-| **Account, Ads &amp; Privacy** | Login required + ad banners | Login + tracking | **Zero account · Zero ads · Zero relay · 100% local SQLite** |
+| **Account, Ads &amp; Privacy** | Login required + ad banners | Login + tracking | **No Locus account · No ads · Direct feeds · Local storage** |
 
 ---
 
@@ -170,7 +220,7 @@ Most traders juggle four tools at once — paying monthly subscriptions for spli
 - **Crypto (24/7 WebSocket):** **Binance** (Spot, USDⓈ-M & COIN-M Futures), **OKX** (Spot, Perpetual & Expiry), and **Bitget** (Spot & Futures), independently toggleable per venue.
 - **[US smart feeds](docs/us-smart-quotes.md)** start with Yahoo live bars and adjustment history. Optionally add Finnhub or Alpaca IEX for backup trades and eligible Alpaca accounts for delayed SIP intraday corrections. Manual selection, a separate live SIP subscription and local IBKR stock sessions are supported. View regular and extended sessions side by side. Overnight quotes and historical bars depend on the provider and your data access.
 - **Shanghai and Shenzhen A-shares** support Sina raw and adjusted prices with adjustment-safe drawing anchors, optional Tushare Pro raw prices and verified BaoStock history extensions.
-- **[US futures](docs/us-futures.md) and [Chinese futures](docs/cn-futures.md)** — Yahoo and IBKR instruments stay separate. Data delays depend on the provider and subscription. Chinese futures require a local TqSdk installation and a Shinny account. TqSdk credentials last for the current session only.
+- **[US futures](docs/us-futures.md) and [Chinese futures](docs/cn-futures.md)** — Yahoo and IBKR instruments stay separate. Data delays depend on the provider and subscription. Chinese futures use the bundled TqSdk. Sign in with your Shinny account. Save the login in the system credential store to reconnect at startup.
 - **In-App HTTP/WS Proxy:** One-click presets for Clash (`:7890`), Surge (`:6152`), and v2rayN (`:10809`) cover supported feeds, push alerts and update checks. TqSdk and local IBKR connections bypass the in-app proxy.
 
 <div align="center">
@@ -181,7 +231,7 @@ Most traders juggle four tools at once — paying monthly subscriptions for spli
 ### 2. Native Rust Performance — Custom Formulas, SMC / FVG &amp; Synchronized Replay
 
 - **Built-in formula editor** — Define inputs, use technical functions and collections, and plot signals with `DRAWICON` or `DRAWTEXT`. Keep outputs available for alerts with `NODRAW`. Validate and apply formulas to live charts, then back them up with your workspace.
-- **19+ Built-in Indicators &amp; Flexible Scaling:** SMA, EMA, WMA, Bollinger Bands, VWAP / AVWAP, SuperTrend, EMA Ribbon, Session H/L, Donchian, **Fair Value Gap (FVG)**, **Smart Money Concepts (SMC: BOS/CHoCH, Order Blocks, Swings)**, Volume, MACD, RSI, RS, KDJ, ATR, OBV, and ADX — with independent per-indicator scaling and optional on-chart text labels.
+- **Native Indicators &amp; Flexible Scaling** — SMA, EMA, WMA, Bollinger Bands, VWAP / AVWAP, SuperTrend, EMA Ribbon, Session H/L, Donchian, **Fair Value Gap (FVG)**, **Smart Money Concepts (SMC: BOS/CHoCH, Order Blocks, Swings)**, Volume, MACD, RSI, RS, KDJ, ATR, OBV, and ADX — with independent per-indicator scaling and optional on-chart text labels.
 - **Full-Timeframe Local Bar Replay:** Step or play across synchronized panes from any historical bar, practice with a built-in paper account, and capture crisp snapshots (`⌘⇧S` / `Ctrl+Shift+S`).
 
 <div align="center">
@@ -253,8 +303,9 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.2.9** — Up to 128 formula inputs, 10,000-point polylines, screening, single-symbol and portfolio backtests, parameter comparisons and page zoom.
 - [x] **v0.3.0** — Heatmaps, Chinese and US futures, IBKR equities, smart US feeds, cross-symbol and multi-timeframe formulas, and plan change history.
 - [x] **v0.3.1** — Watchlist resizing and flag colors, indicator favorites, Gann settings, clearer trade plan editors and replay across timeframes.
+- [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [ ] **Next:** Official Linux CI builds and installers.
-- [ ] **Next:** OS Keychain / Windows Credential Manager integration for local secrets.
+- [ ] Extend system credential storage to more local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.
 
 > Enjoying Locus? Click **⭐ Star** and **Watch → Custom → Releases** to get notified whenever new versions drop!
