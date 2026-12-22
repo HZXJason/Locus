@@ -1,3 +1,73 @@
+# Locus v0.4.1
+
+[English](#english)
+
+## 中文
+
+应用内更新与自定义代理分流
+
+### 盘中下载，收盘后再重启
+
+在 **设置 → 软件更新** 中点击 **下载更新**。下载时可以继续看盘，关闭更新面板也能看到进度。Locus 验证更新包后会提示 **重启更新**，由你决定何时安装。重启前会保存工作区，重新打开后恢复标签页和图表布局。
+
+- 已有用户可以手动开启 **在后台下载更新**。新安装默认开启。自动下载只在系统确认网络不计费时进行。
+- 有交易计划正在监控时，重启前会提醒你确认。重启期间本地监控会暂停，可能错过价格提醒。若不方便中断，可以稍后再更新。
+- 安装 0.4.1 后即可使用这套流程。升级到本版时，旧客户端仍显示原有的更新界面。
+
+### 让 A 股直连，美股和加密行情走代理
+
+打开 **行情连接 → 接口与代理**，填写 HTTP、HTTPS 或 SOCKS5 节点的域名或 IP、端口和可选登录信息。SOCKS5 默认由节点解析目标域名（SOCKS5h）。用 **测试连接** 分别查看更新服务和 Yahoo 实时连接的结果。
+
+点 **A 股直连** 并保存，新浪 A 股、Tushare 和 BaoStock 会一起改为直连。新浪期货有单独的开关。原有代理默认沿用 **全部代理**，切换到 **自定义分流** 后还可以这样设置。
+
+| 想怎么连接 | 在哪里设置 |
+| --- | --- |
+| 用代理获取 Yahoo 历史行情，直连 Finnhub 实时报价 | 在「海外行情」将 Yahoo 财经设为代理、Finnhub 设为直连。智能选源按实际使用的源分流。 |
+| OKX 现货和永续使用不同线路 | 在「加密行情」分别设置。每个市场的历史、实时、订单流和盘口深度共用对应线路。 |
+| 飞书直连、Telegram 走代理，更新单独选择 | 在「通知推送」按通道类型设置，在「更新与其他」选择更新检查与下载的线路。 |
+
+本机回环接口始终直连，天勤和长桥行情 SDK 使用各自的连接。测试连接始终使用当前填写的代理节点。更改 Rithmic 线路后需要重新连接。
+
+### 下载与安装
+
+[macOS 通用版、Windows x64 EXE 和 MSI](https://github.com/HZXJason/Locus/releases/tag/v0.4.1) · [中文使用说明](https://github.com/HZXJason/Locus/blob/v0.4.1/README.md)
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows 用户请沿用现有的安装格式。Windows 安装包未签署 Authenticode，手动安装前请核对 SHA-256。应用内更新包另有签名。
+
+## English
+
+In-app updates and custom proxy routing
+
+### Download during the session and restart when you're ready
+
+Open **Settings → Software Updates** and select **Download update**. Keep watching your charts while the download runs. You can close the panel and still follow progress. Once Locus verifies the package, choose **Restart to update** when it suits you. Locus saves your workspace before restarting and restores your tabs and layouts afterward.
+
+- Existing users can enable **Download in the background**. New installations enable it by default. Automatic downloads run only when the system confirms an unmetered connection.
+- If Locus is monitoring trade plans, it asks for confirmation before restarting. Local monitoring pauses during the restart and you may miss alerts. You can defer the update.
+- The new workflow becomes available after installing 0.4.1. Older versions still show their existing interface for this upgrade.
+
+### Connect directly to A-shares and proxy US and crypto feeds
+
+In **Market Connections → APIs & proxy**, enter your HTTP, HTTPS or SOCKS5 server, port and optional credentials. SOCKS5 uses remote DNS (SOCKS5h) by default. **Test connection** reports separate results for the update service and Yahoo WebSocket.
+
+Select **Direct A-shares** and save to route Sina A-shares, Tushare and BaoStock directly. Sina futures has a separate rule. Existing proxy configurations keep **Proxy all** until you select **Custom**.
+
+| Example | Setup |
+| --- | --- |
+| Proxy Yahoo history and connect directly to Finnhub | Under Global, set Yahoo Finance to Proxy and Finnhub to Direct. Smart routing follows the provider serving each request. |
+| Use different routes for OKX spot and perpetuals | Configure each market under Crypto. History, live data, order flow and depth use that market's route. |
+| Connect directly to Feishu, proxy Telegram and choose a separate route for updates | Set each service under Push and choose the App updates route under Updates & more. |
+
+Loopback APIs stay direct. TqSdk and the Longbridge market data SDK manage their own connections. Test connection always uses the entered proxy. Reconnect Rithmic after changing its route.
+
+### Downloads
+
+[Universal macOS, Windows x64 EXE and MSI](https://github.com/HZXJason/Locus/releases/tag/v0.4.1) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.1/README.en.md)
+
+The universal macOS build supports Apple silicon and Intel. On Windows, keep your existing installer format. Windows installers do not carry Authenticode signatures. Check SHA-256 before a manual installation. In-app update packages are signed separately.
+
+---
+
 # Locus v0.4.0
 
 [English](#english)

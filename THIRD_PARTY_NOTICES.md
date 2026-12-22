@@ -6,7 +6,7 @@ Generated from the locked npm production dependency graph and the Rust workspace
 
 License expressions are upstream metadata, not a new license election. The index links to the collected upstream license, copyright and notice texts. For MPL-covered components, the exact upstream source archive is linked with each entry; original upstream code has not been modified by this notice generator. Review the actual release, modifications and applicable obligations before redistribution.
 
-Dependency lock fingerprint: `050233f7db9e27b7f369b48076e17abd6716b25177a56eca003cf19da3c51590`
+Dependency lock fingerprint: `76396ae673aeb9f790b596c167a9e64e2c5e3efb7bbc8b3d8f1dc45d48ecc0d9`
 
 ## Dependency index
 

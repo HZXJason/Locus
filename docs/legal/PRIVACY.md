@@ -10,7 +10,7 @@
 >
 > Official Locus desktop builds follow a **local-first architecture**. Locus has **no user account system, no publisher-operated cloud sync or market-data relay server, no advertising SDK, no usage analytics or telemetry upload, and no automatic crash-report submission**. Your research assets and settings remain on your device by default.
 >
-> **Important Notice:** Local-first does not mean completely offline. Whenever you enable a market data source, configure an outbound push/webhook channel, check for software updates (via public GitHub Releases metadata; automatic launch checks can be disabled in Settings), or open an external link, your device communicates directly with the selected third-party service. Additionally, **API keys, optional proxy URLs, and push-channel credentials saved in the local SQLite database are not encrypted at the application layer and are not stored in an OS credential vault in the current build**. Please review this Policy carefully before using Locus.
+> **Important Notice:** Local-first does not mean completely offline. Whenever you enable a market data source, configure an outbound push/webhook channel, test a proxy, check for or download updates, or open an external link, your device communicates with the selected services using your configured route. Additionally, **API keys, optional proxy URLs, and push-channel credentials saved in the local SQLite database are not encrypted at the application layer**. Please review this Policy carefully before using Locus.
 
 ---
 
@@ -46,10 +46,12 @@ Locus processes and stores the following categories of data locally on your devi
 
 ### 2.4 Data-Source, Proxy & Push-Channel Credentials (Local SQLite) — Security Disclosure
 
-- Market API base URLs, optional bearer tokens saved in **Data Sources** (`provider_configs`, `saved_market_endpoints`), optional in-app HTTP/HTTPS proxy URLs (`app_settings`, including any embedded proxy credentials if entered), together with Telegram Bot Tokens, Chat IDs, Webhook URLs (which may embed `access_token` or `key` parameters), and custom Webhook Bearer secrets saved in **Push & Webhooks** (`notification_channels`), are stored in your local SQLite database.
+- Market API base URLs, optional bearer tokens saved in **Data Sources** (`provider_configs`, `saved_market_endpoints`), optional proxy type, host, port and routing rules (`app_settings`), together with Telegram Bot Tokens, Chat IDs, Webhook URLs (which may embed `access_token` or `key` parameters), and custom Webhook Bearer secrets saved in **Push & Webhooks** (`notification_channels`), are stored in your local SQLite database.
+
+- Newly saved proxy usernames and passwords use the system credential store. At startup, Locus tries to migrate older proxy URLs containing credentials. An unavailable credential store leaves the old record in place. Migration does not change copies in existing backups. Clearing the proxy deletes its saved credentials.
 
 > **Security Limitation & Mandatory Precaution:**
-> **The current build does not encrypt these credentials at the application layer and does not integrate with macOS Keychain, Windows Credential Manager, or Linux Secret Service.** Their protection depends on your device's physical security, OS account isolation, full-disk encryption (such as FileVault or BitLocker), filesystem permissions, and system backup practices.
+> **The current build does not apply application-layer encryption to the above SQLite records.** Their protection depends on your device's physical security, OS account isolation, full-disk encryption (such as FileVault or BitLocker), filesystem permissions, and system backup practices.
 > - Configure market data sources using **read-only market-data credentials only**;
 > - **Never enter order-execution or withdrawal API keys, brokerage passwords, wallet private keys, or seed/recovery phrases anywhere in Locus.**
 
@@ -78,7 +80,8 @@ Locus does not transmit your research assets without your configuration or actio
   - When you enable IBKR, Locus sends the client ID, symbol search terms, contract descriptions and market data requests to TWS or IB Gateway on the specified port at 127.0.0.1. The IBKR client handles sign-in and may return account identifiers during the handshake. Locus does not store these identifiers in its application database or send them to the publisher. The port, client ID, market and product selections apply only to the session. Watchlists, charts and cached market data may remain on your device.
   - When you connect mainland futures, Locus passes your Shinny login to TqSdk in a local process. TqSdk connects directly to its provider for authentication and requests such as symbols and date ranges. This connection bypasses the in-app proxy. Locus excludes these credentials from SQLite and backups. You can save your login in the system credential store to reconnect on startup. Switching TqSdk off removes the saved login. Cached market data stays on your device.
   - When you enable and open Sina Finance futures history, Locus requests the continuous contract code over HTTPS from `stock2.finance.sina.com.cn` using the app’s network settings. These requests do not contain your Shinny credentials.
-  - If you configure an optional in-app HTTP/HTTPS proxy in **Data Sources**, outbound market-data requests other than those made by the mainland futures SDKs, the Longbridge SDK or local broker terminals, push/webhook alerts, and software update checks route through that proxy while loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) always bypass it;
+  - If you configure an HTTP, HTTPS, SOCKS5 or SOCKS5h proxy in **Data Sources**, supported market-data requests, push/webhook alerts, update checks and downloads use it by default. Custom routing can send selected feeds and services directly to their destinations, which then see your direct outbound IP. Mainland futures SDKs, the Longbridge SDK and local broker terminals retain their own network settings. Loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) always bypass it.
+  - **Test connection** ignores routing rules and always uses the draft proxy for the update manifest at `dl.locuschart.com` and a WebSocket handshake with `streamer.finance.yahoo.com`. It does not save the draft or send market account tokens. SOCKS5 resolves target names locally and SOCKS5h resolves them at the proxy. The proxy sees the destination. Use a trusted connection because HTTP and SOCKS5 proxy authentication is unencrypted.
   - Remote custom market APIs enforce `https://`; loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) may use `http://`;
   - Submitting a new endpoint sends format-detection sample requests carrying the entered bearer token to that endpoint only; switching between saved endpoints isolates each token to its original address; automatic HTTP redirects are disabled.
 - **Information Received by Providers:** Your outbound IP address, requested symbols and intervals, request timing, application User-Agent (such as `Locus/0.1`), and any required authentication token.
@@ -97,11 +100,11 @@ Locus does not transmit your research assets without your configuration or actio
 - Your operating system may display or retain notifications in the notification center or on the lock screen according to your OS settings. Adjust lock-screen visibility in system settings if desired.
 - While active trade plans exist, closing the main window may hide Locus to the system tray to maintain local monitoring until you explicitly quit the application.
 
-### 3.4 Software Update Checks (GitHub Releases)
+### 3.4 Software updates
 
-- **When triggered:** When you click **Settings → Check for Updates**, or on main-window launch if automatic update checks are enabled and at least 24 hours have elapsed since the previous check, Locus sends a standard HTTPS GET request to the public GitHub Releases API (`https://api.github.com/repos/HZXJason/Locus/releases/latest`, automatic redirects disabled; routes through your in-app HTTP proxy if configured).
-- **Zero-Tracking Scope:** This request retrieves only the latest public release tag, release notes, and official download links. **No account ID, device identifier, crash report, or local research asset is transmitted.** GitHub receives standard network request metadata (outbound IP address, timestamp, and User-Agent `Locus/<version>`) governed by GitHub's privacy statement.
-- **User Control:** You can turn off automatic launch checks anytime inside **Settings → Check for Updates**, after which Locus only checks when you click manually.
+- **Settings → Software Updates** offers manual checks and controls for automatic checks and background downloads. When enabled, the main window checks at launch, on resume and during extended sessions. Successful checks are spaced 24 hours apart. Failed requests may be retried with a delay.
+- Locus requests release metadata and matching update files from `dl.locuschart.com` over HTTPS. Fallbacks include GitHub Releases, its API and asset hosting services. Update checks and downloads share the App updates routing rule. Hosts may receive the outbound IP, time, request headers and requested version and platform filename. Locus sends no account, unique device ID, trading plans, workspace or usage analytics.
+- New installations default to background downloads only on connections the system identifies as unmetered and unrestricted. Existing users can opt in. When network cost is unknown, downloads require user action. Release metadata, update packages, preferences, reminder times and temporary session and monitoring recovery records stay on the device. Installation and restart require user action.
 
 ### 3.5 External Links & Local Diagnostics
 

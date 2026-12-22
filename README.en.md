@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.0</a>
+  <a href="#highlights">✨ What's New in v0.4.1</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,33 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.0 · Order flow, market connections and 387 built-in formulas
+## ✨ v0.4.1 · In-app updates and custom proxy routing
+
+### Download during the session and restart when you're ready
+
+Open **Settings → Software Updates** and select **Download update**. Keep watching your charts while the download runs. You can close the panel and still follow progress. Once Locus verifies the package, choose **Restart to update** when it suits you. Locus saves your workspace before restarting and restores your tabs and layouts afterward.
+
+- Existing users can enable **Download in the background**. New installations enable it by default. Automatic downloads run only when the system confirms an unmetered connection.
+- If Locus is monitoring trade plans, it asks for confirmation before restarting. Local monitoring pauses during the restart and you may miss alerts. You can defer the update.
+- The new workflow becomes available after installing 0.4.1. Older versions still show their existing interface for this upgrade.
+
+### Connect directly to A-shares and proxy US and crypto feeds
+
+In **Market Connections → APIs & proxy**, enter your HTTP, HTTPS or SOCKS5 server, port and optional credentials. SOCKS5 uses remote DNS (SOCKS5h) by default. **Test connection** reports separate results for the update service and Yahoo WebSocket.
+
+Select **Direct A-shares** and save to route Sina A-shares, Tushare and BaoStock directly. Sina futures has a separate rule. Existing proxy configurations keep **Proxy all** until you select **Custom**.
+
+| Example | Setup |
+| --- | --- |
+| Proxy Yahoo history and connect directly to Finnhub | Under Global, set Yahoo Finance to Proxy and Finnhub to Direct. Smart routing follows the provider serving each request. |
+| Use different routes for OKX spot and perpetuals | Configure each market under Crypto. History, live data, order flow and depth use that market's route. |
+| Connect directly to Feishu, proxy Telegram and choose a separate route for updates | Set each service under Push and choose the App updates route under Updates & more. |
+
+Loopback APIs stay direct. TqSdk and the Longbridge market data SDK manage their own connections. Test connection always uses the entered proxy. Reconnect Rithmic after changing its route.
+
+[Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.1)
+
+## v0.4.0 · Order flow, market connections and 387 built-in formulas
 
 ### Where did volume trade inside a candle?
 
@@ -221,7 +247,7 @@ Most traders juggle four tools at once — paying monthly subscriptions for spli
 - **[US smart feeds](docs/us-smart-quotes.md)** start with Yahoo live bars and adjustment history. Optionally add Finnhub or Alpaca IEX for backup trades and eligible Alpaca accounts for delayed SIP intraday corrections. Manual selection, a separate live SIP subscription and local IBKR stock sessions are supported. View regular and extended sessions side by side. Overnight quotes and historical bars depend on the provider and your data access.
 - **Shanghai and Shenzhen A-shares** support Sina raw and adjusted prices with adjustment-safe drawing anchors, optional Tushare Pro raw prices and verified BaoStock history extensions.
 - **[US futures](docs/us-futures.md) and [Chinese futures](docs/cn-futures.md)** — Yahoo and IBKR instruments stay separate. Data delays depend on the provider and subscription. Chinese futures use the bundled TqSdk. Sign in with your Shinny account. Save the login in the system credential store to reconnect at startup.
-- **In-App HTTP/WS Proxy:** One-click presets for Clash (`:7890`), Surge (`:6152`), and v2rayN (`:10809`) cover supported feeds, push alerts and update checks. TqSdk and local IBKR connections bypass the in-app proxy.
+- **In-app proxy**　In **Market Connections → APIs & proxy**, choose HTTP, HTTPS or SOCKS5. Enter a hostname or IP, a port and optional credentials. SOCKS5 uses remote DNS (SOCKS5h) by default. Test connection always probes the update service and Yahoo WebSocket through the entered proxy. **Proxy all** is the default. Choose **Custom** to set individual routes for feeds, push services and updates. Select **Direct A-shares** and save to bypass the proxy for Sina A-shares, Tushare and BaoStock. Sina futures has a separate rule. Local APIs, TqSdk and the Longbridge SDK keep their own routes. Local presets include Clash (`:7890`), Surge (`:6152`) and v2rayN (`:10809`).
 
 <div align="center">
   <img src="assets/data-sources-and-bridge.png" alt="Earlier data source settings in Locus" width="96%" />
@@ -260,7 +286,7 @@ For a breakout study, mark each close above the high of the previous 20 bars. Se
 ### 5. Refined Workspace Ergonomics &amp; Dark / Light Themes
 
 - **High-Frequency Details:** Per-tool sticky drawing styles, New-Tab saved workspace template launcher, one-click watchlist star inside Symbol Search, and free vertical chart panning.
-- **Themes &amp; In-App Updates:** Switch effortlessly between Dark/Light themes, Chinese/English UI, and Red-Up/Green-Up color schemes; check official releases anytime via **Settings → Check for Updates** (zero telemetry).
+- **Themes &amp; In-App Updates:** Switch effortlessly between Dark/Light themes, Chinese/English UI, and Red-Up/Green-Up color schemes; manage checks and background downloads in **Settings → Software Updates**. Existing users can opt in. Once the package has been verified, choose **Restart to update** to reopen your workspace. Local monitoring pauses during restart and alerts may be missed.
 
 <div align="center">
   <img src="assets/light-theme.png" alt="Locus Light Theme single-pane workspace" width="96%" />
@@ -288,7 +314,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 
 - **Local-First by Default:** No Locus account, no publisher cloud sync, no market-data relay server, no ad SDK, no telemetry, and no automatic crash uploads.
 - **Non-Execution Boundary:** Locus **never** executes, routes, or modifies orders and never holds funds. Trade plan alerts are informational only.
-- **Credential Hygiene:** API keys, optional proxy URLs, and push tokens are currently stored in local SQLite (`locus.sqlite`) without application-layer encryption. **Use read-only market data keys only — never enter trading, withdrawal, or wallet private keys.**
+- **Credential Hygiene:** Proxy credentials use the system credential store. Market API keys, proxy server addresses and push tokens are stored in local SQLite (`locus.sqlite`) without application-layer encryption. **Use read-only market data keys only — never enter trading, withdrawal, or wallet private keys.**
 - **Backup Isolation:** Exported workspace `.json` backups automatically exclude all API keys and push webhook tokens.
 
 ---
@@ -304,6 +330,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.3.0** — Heatmaps, Chinese and US futures, IBKR equities, smart US feeds, cross-symbol and multi-timeframe formulas, and plan change history.
 - [x] **v0.3.1** — Watchlist resizing and flag colors, indicator favorites, Gann settings, clearer trade plan editors and replay across timeframes.
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
+- [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] Extend system credential storage to more local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.
