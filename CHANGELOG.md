@@ -12,6 +12,8 @@
 - **看历史细节**　把光标移到目标 K 线上，按住 Windows 的 **Ctrl** 或 Mac 的 **⌘** 再滚动，缩放时就能盯住同一个时间点。
 - **减少动态效果**　开启系统的“减少动态效果”后，滚轮缩放会直接到位。
 
+**自选分组过多时**，按住任一分组标签或标签间的空隙，左右拖动整行即可查看被遮住的分组。松手后再点选，拖动不会切换分组或改变排序。
+
 支持高刷新率的 Mac 默认启用高刷，主窗口和分离窗口都生效，无需设置。Windows 继续由 WebView2 调度图表刷新。实际帧率取决于屏幕、系统电源策略和图表负载。
 
 在一台配备 120 Hz 内屏的 M1 Pro Mac 上，用 5,000 根 K 线、12 个指标和 50 次模拟滚轮输入进行对照测试。5 秒内图表重绘次数从 300 次提高到 600 次。该结果仅统计这台 Mac 的图表重绘，Windows 高刷屏尚未实测。
@@ -29,6 +31,8 @@ Each scroll of the mouse wheel zooms the chart over about 150 milliseconds. Keep
 - **Follow the latest bars.** Scroll normally to keep the right edge in place.
 - **Inspect a past move.** Point at a candle and hold **Ctrl** on Windows or **⌘** on Mac while scrolling to keep that time under the pointer.
 - **Skip the transition.** Enable reduced motion in your system settings for instant wheel zoom.
+
+**More watchlist groups than space?** Hold and drag any group tab or the gap between tabs to slide the row left or right. Release, then click the group you want. Dragging keeps your selection and sort order intact.
 
 On supported Macs, the main window and detached charts use higher refresh rates automatically. Windows continues to use WebView2 for frame scheduling. Actual frame rates depend on the display, system power settings and chart workload.
 

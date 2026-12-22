@@ -67,6 +67,8 @@ Each scroll of the mouse wheel zooms the chart over about 150 milliseconds. Keep
 - **Inspect a past move.** Point at a candle and hold **Ctrl** on Windows or **⌘** on Mac while scrolling to keep that time under the pointer.
 - **Skip the transition.** Enable reduced motion in your system settings for instant wheel zoom.
 
+**More watchlist groups than space?** Hold and drag any group tab or the gap between tabs to slide the row left or right. Release, then click the group you want. Dragging keeps your selection and sort order intact.
+
 On supported Macs, the main window and detached charts use higher refresh rates automatically. Windows continues to use WebView2 for frame scheduling. Actual frame rates depend on the display, system power settings and chart workload.
 
 [Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.2)
@@ -343,7 +345,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.3.1** — Watchlist resizing and flag colors, indicator favorites, Gann settings, clearer trade plan editors and replay across timeframes.
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
-- [x] **v0.4.2** — Smooth wheel zoom and automatic high refresh rates for main and detached windows on Mac.
+- [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] Extend system credential storage to more local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.
