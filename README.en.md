@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.1</a>
+  <a href="#highlights">✨ What's New in v0.4.2</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,19 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.1 · In-app updates and custom proxy routing
+## ✨ v0.4.2 · Smoother chart zoom and higher refresh rates on Mac
+
+Each scroll of the mouse wheel zooms the chart over about 150 milliseconds. Keep scrolling to zoom further, or reverse the wheel to change direction immediately.
+
+- **Follow the latest bars.** Scroll normally to keep the right edge in place.
+- **Inspect a past move.** Point at a candle and hold **Ctrl** on Windows or **⌘** on Mac while scrolling to keep that time under the pointer.
+- **Skip the transition.** Enable reduced motion in your system settings for instant wheel zoom.
+
+On supported Macs, the main window and detached charts use higher refresh rates automatically. Windows continues to use WebView2 for frame scheduling. Actual frame rates depend on the display, system power settings and chart workload.
+
+[Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.2)
+
+## v0.4.1 · In-app updates and custom proxy routing
 
 ### Download during the session and restart when you're ready
 
@@ -331,6 +343,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.3.1** — Watchlist resizing and flag colors, indicator favorites, Gann settings, clearer trade plan editors and replay across timeframes.
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
+- [x] **v0.4.2** — Smooth wheel zoom and automatic high refresh rates for main and detached windows on Mac.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] Extend system credential storage to more local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.

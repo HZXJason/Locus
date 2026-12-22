@@ -1,3 +1,45 @@
+# Locus v0.4.2
+
+[English](#english)
+
+## 中文
+
+### 平滑缩放与 Mac 高刷新率
+
+滚动鼠标滚轮时，K 线会在约 150 毫秒内平滑放大或缩小。连续滚动可以接着缩放，反向滚动会立即改变方向。
+
+- **看最新行情**　直接滚动，图表右端保持固定，方便对照最新几根 K 线。
+- **看历史细节**　把光标移到目标 K 线上，按住 Windows 的 **Ctrl** 或 Mac 的 **⌘** 再滚动，缩放时就能盯住同一个时间点。
+- **减少动态效果**　开启系统的“减少动态效果”后，滚轮缩放会直接到位。
+
+支持高刷新率的 Mac 默认启用高刷，主窗口和分离窗口都生效，无需设置。Windows 继续由 WebView2 调度图表刷新。实际帧率取决于屏幕、系统电源策略和图表负载。
+
+在一台配备 120 Hz 内屏的 M1 Pro Mac 上，用 5,000 根 K 线、12 个指标和 50 次模拟滚轮输入进行对照测试。5 秒内图表重绘次数从 300 次提高到 600 次。该结果仅统计这台 Mac 的图表重绘，Windows 高刷屏尚未实测。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.2) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.2/README.zh-CN.md)
+
+## English
+
+### Smoother chart zoom and higher refresh rates on Mac
+
+Each scroll of the mouse wheel zooms the chart over about 150 milliseconds. Keep scrolling to zoom further, or reverse the wheel to change direction immediately.
+
+- **Follow the latest bars.** Scroll normally to keep the right edge in place.
+- **Inspect a past move.** Point at a candle and hold **Ctrl** on Windows or **⌘** on Mac while scrolling to keep that time under the pointer.
+- **Skip the transition.** Enable reduced motion in your system settings for instant wheel zoom.
+
+On supported Macs, the main window and detached charts use higher refresh rates automatically. Windows continues to use WebView2 for frame scheduling. Actual frame rates depend on the display, system power settings and chart workload.
+
+On an M1 Pro Mac with a 120 Hz built-in display, a five-second test with 5,000 bars, 12 indicators and 50 simulated wheel events counted 600 chart redraws, up from 300 with the default WebKit settings. This measurement covers chart redraws on that Mac. We have not measured frame rates on a high-refresh Windows display.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.4.2) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.2/README.en.md)
+
+---
+
 # Locus v0.4.1
 
 [English](#english)
