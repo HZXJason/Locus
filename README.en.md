@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.2</a>
+  <a href="#highlights">✨ What's New in v0.4.3</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,16 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.2 · Smoother chart zoom and higher refresh rates on Mac
+## ✨ v0.4.3 · Multi-chart data, indicator loading and trade plans
+
+- **Multiple charts.** Charts on different timeframes can share identical data requests. Locus retries temporary timeouts and waits for memory when several charts load together. If adding a study runs into memory pressure, existing indicators such as MACD can keep updating.
+- **Volume controls.** In a split layout, choose **Candlestick settings → Hide main chart volume in all panes**. New panes inherit the active chart’s setting. Separate volume indicators stay visible.
+- **Weekly and monthly A-share history.** For supported Shanghai and Shenzhen stocks on the Sina feed, Locus checks overlapping candles before extending the chart with older daily data. For adjusted charts, it adjusts each trading day before grouping the candles.
+- **Trade plans.** In the advanced editor, the comparison and target lists stay inside the dialog. Long formula names leave room for the output name. Hover for the full label or press Esc to close the list and keep editing.
+
+[Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.3)
+
+## v0.4.2 · Smoother chart zoom and higher refresh rates on Mac
 
 Each scroll of the mouse wheel zooms the chart over about 150 milliseconds. Keep scrolling to zoom further, or reverse the wheel to change direction immediately.
 
@@ -346,6 +355,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.4.3** — Multi-chart loading, volume controls across panes, longer A-share history and trade plan menus.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] Extend system credential storage to more local secrets.
 - [ ] **Ongoing:** Community-driven formula functions, indicators, drawing tools, and market adapters.

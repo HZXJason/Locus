@@ -1,6 +1,42 @@
-# Locus v0.4.2
+# Locus v0.4.3
 
 [English](#english)
+
+## 中文
+
+### 多屏行情、指标加载与交易计划
+
+- **多屏加载**　同时打开多个周期时，部分周期可以共用同一次行情请求。临时超时或内存紧张时，图表会自动重试。添加指标遇到内存不足时，已加载的 MACD 等指标可以继续更新。
+- **隐藏成交量**　在多屏布局里打开 **K 线设置 → 隐藏所有分屏的主图成交量**。新分屏会沿用当前图表的设置。独立添加的成交量副图保持原样。
+- **A 股周线和月线**　使用新浪行情查看沪深个股时，图表会用日线补齐较早的历史。拼接前先核对重叠区间，复权图表按交易日调整价格后再合成周线和月线。
+- **交易计划**　高级模式下，比较对象和目标的选项列表会留在窗口内。公式名较长时依然能看到输出名，悬停可查看全名。按 Esc 可以收起列表并继续编辑。
+
+启动时，Locus 根据内存和处理器核心数设置计算上限。在配备 8 至 31 GiB 内存的 64 位电脑上，行情数据共享额度为 1 GiB，其中图表临时计算最多使用 512 MiB。内存按需使用。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.3) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.3/README.zh-CN.md)
+
+## English
+
+### Multi-chart data, indicator loading and trade plans
+
+- **Multiple charts.** Charts on different timeframes can share identical data requests. Locus retries temporary timeouts and waits for memory when several charts load together. If adding a study runs into memory pressure, existing indicators such as MACD can keep updating.
+- **Volume controls.** In a split layout, choose **Candlestick settings → Hide main chart volume in all panes**. New panes inherit the active chart’s setting. Separate volume indicators stay visible.
+- **Weekly and monthly A-share history.** For supported Shanghai and Shenzhen stocks on the Sina feed, Locus checks overlapping candles before extending the chart with older daily data. For adjusted charts, it adjusts each trading day before grouping the candles.
+- **Trade plans.** In the advanced editor, the comparison and target lists stay inside the dialog. Long formula names leave room for the output name. Hover for the full label or press Esc to close the list and keep editing.
+
+Locus sets calculation limits at startup based on RAM and CPU cores. On a 64-bit computer with 8 to 31 GiB of RAM, charts can use up to 512 MiB for temporary calculations within a shared 1 GiB market data budget. Memory is allocated as needed.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.4.3) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.3/README.en.md)
+
+---
+
+# Locus v0.4.2
+
+[English](#english-1)
 
 ## 中文
 
@@ -46,7 +82,7 @@ The universal macOS build supports Apple silicon and Intel. On Windows x64, keep
 
 # Locus v0.4.1
 
-[English](#english)
+[English](#english-2)
 
 ## 中文
 
@@ -116,7 +152,7 @@ The universal macOS build supports Apple silicon and Intel. On Windows, keep you
 
 # Locus v0.4.0
 
-[English](#english)
+[English](#english-3)
 
 ## 中文
 
@@ -230,7 +266,7 @@ Preview edits in a side pane or floating window. Each formula supports up to 256
 
 # Locus v0.3.1
 
-[English](#english-1)
+[English](#english-4)
 
 ## 中文
 
@@ -298,7 +334,7 @@ Switch from a 5-minute chart to an hourly chart and back without losing the repl
 
 # Locus v0.3.0
 
-[English](#english-2)
+[English](#english-5)
 
 ## 中文
 
