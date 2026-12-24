@@ -11,6 +11,8 @@
 - **Pine 指标**　在「技术指标 → 自定义 → 新建自编公式」粘贴带版本声明的 Pine v5 或 v6 指标，例如双均线。可预览、查看译文并保留原文。支持部分语法，跨周期计算请核对数据范围和交易时段。
 - **本地凭据**　行情 API 密钥和推送配置在本机加密保存，密钥由系统凭据库保管。请保持系统凭据库可用。另改进了指标回放、跨周期加载及 Windows 字体显示。
 
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.4.4/Locus_0.4.4_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.4.4/Locus_0.4.4_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.4.4_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.4.4_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
 macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
 
 [下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.4) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.4/README.zh-CN.md)
@@ -23,6 +25,8 @@ macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装�
 - **Quote updates.** Charts and trade plans sample local MT5 quotes about every 80 ms. Watchlist-only rows use 240 ms. The price line can move before the next candle arrives. Snapshots may skip intermediate changes. Trade prints and depth depend on broker and instrument permissions.
 - **Pine indicators.** Paste a supported Pine v5 or v6 indicator, such as a moving average crossover, into the custom formula editor. Include the version directive. Preview the result and inspect the translation while keeping the original. Check history coverage and sessions when comparing timeframes.
 - **Local credentials.** Feed API keys and notification settings are encrypted locally with a key held in the system credential store. Keep that store available. This release also improves indicator replay, cross-timeframe loading and Windows typography.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.4/Locus_0.4.4_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.4/Locus_0.4.4_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.4_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.4_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
 
 The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
 

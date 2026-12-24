@@ -30,7 +30,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 </p>
 
 <h3>
-  <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
+  <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#highlights">✨ What's New in v0.4.4</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -65,6 +65,8 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 - **Quote updates.** Charts and trade plans sample local MT5 quotes about every 80 ms. Watchlist-only rows use 240 ms. The price line can move before the next candle arrives. Snapshots may skip intermediate changes. Trade prints and depth depend on broker and instrument permissions.
 - **[Pine indicators](docs/pine-input.md)** Paste a supported Pine v5 or v6 indicator, such as a moving average crossover, into the custom formula editor. Include the version directive. Preview the result and inspect the translation while keeping the original. Check history coverage and sessions when comparing timeframes.
 - **Local credentials.** Feed API keys and notification settings are encrypted locally with a key held in the system credential store. Keep that store available. This release also improves indicator replay, cross-timeframe loading and Windows typography.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.4/Locus_0.4.4_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.4/Locus_0.4.4_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.4_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.4_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
 
 [Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.4)
 
@@ -336,6 +338,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 | :--- | :--- | :--- | :--- |
 | **macOS Universal** | `Locus_x.y.z_universal.dmg` | Apple Silicon &amp; Intel Macs | **Apple Developer ID signed &amp; notarized** — drag **Locus.app** to **Applications** and launch directly |
 | **Windows x64** | `Locus_x.y.z_x64-setup.exe` (recommended)<br />`Locus_x.y.z_x64_en-US.msi` | Windows 10 / 11 64-bit (uses system WebView2) | Installers are unsigned. Check the release SHA-256 before installing. In-app updates are signed separately. |
+| **Linux preview** | `Locus_x.y.z_amd64.deb` | Ubuntu 24.04 x86_64 desktop | Check SHA-256 and install manually. MT5 is unavailable. |
 
 > [!NOTE]
 > **Upgrading** — Locus keeps local drawings, custom formulas, workspace templates, trade plans and journal entries. For panes that used [Python Bridge in v0.2.7](https://github.com/HZXJason/Locus/blob/v0.2.7/README.en.md), select a new symbol after upgrading.

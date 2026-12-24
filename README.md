@@ -30,7 +30,7 @@
 </p>
 
 <h3>
-  <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ 下载 macOS / Windows 正式版</a>
+  <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ 下载 macOS / Windows 正式版及 Linux 预览版</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#highlights">✨ v0.4.4 亮点</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -65,6 +65,8 @@
 - **报价刷新**　图表和交易计划约每 80 毫秒读取一次本机报价，仅在自选中可见的品种约每 240 毫秒读取一次。价格线可以先于新 K 线更新。快照可能跳过中间变化，逐笔成交与盘口取决于经纪商和品种权限。
 - **[Pine 指标](docs/pine-input.md)**　在「技术指标 → 自定义 → 新建自编公式」粘贴带版本声明的 Pine v5 或 v6 指标，例如双均线。可预览、查看译文并保留原文。支持部分语法，跨周期计算请核对数据范围和交易时段。
 - **本地凭据**　行情 API 密钥和推送配置在本机加密保存，密钥由系统凭据库保管。请保持系统凭据库可用。另改进了指标回放、跨周期加载及 Windows 字体显示。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.4.4/Locus_0.4.4_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.4.4/Locus_0.4.4_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.4.4_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.4.4_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
 
 [版本说明与下载](https://github.com/HZXJason/Locus/releases/tag/v0.4.4)
 
@@ -336,6 +338,7 @@
 | :--- | :--- | :--- | :--- |
 | **macOS（通用版）** | `Locus_x.y.z_universal.dmg` | Apple Silicon 与 Intel Mac | 已完成 **Apple Developer ID 签名与 Apple 公证**，拖入「应用程序」即可直接运行 |
 | **Windows 64 位** | `Locus_x.y.z_x64-setup.exe`（推荐）<br />`Locus_x.y.z_x64_en-US.msi` | Windows 10 / 11 64 位（使用系统 WebView2） | 安装包未签署 Authenticode。安装前请核对发布页的 `SHA-256`。应用内更新包另有签名。 |
+| **Linux 预览版** | `Locus_x.y.z_amd64.deb` | Ubuntu 24.04 x86_64 桌面 | 校验 SHA-256 后手动安装或更新。暂不支持 MT5。 |
 
 > [!NOTE]
 > **升级说明**　升级后保留本地画线、自编公式、工作区模板、交易计划和复盘日志。原来使用 [旧版 Python Bridge](https://github.com/HZXJason/Locus/blob/v0.2.7/README.md) 的图表可重新选择标的。
