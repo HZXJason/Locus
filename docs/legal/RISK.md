@@ -49,7 +49,7 @@
 
 ## 5. Local Data & Credential Security Risks
 
-1. **Unencrypted Local Credentials:** Market API keys and push-channel credentials (Bot Tokens, Webhook URLs, secrets) saved in local SQLite are not encrypted at the application layer in the current version. Device theft, shared accounts, or local malware could expose them. Use read-only market-data keys exclusively and never enter trading or withdrawal credentials.
+1. **Local credentials** — Locus encrypts new market API keys and push configurations using a key in the system credential store. Old records remain readable until migration succeeds. Device theft, shared accounts, or local malware could expose them. Use read-only market-data keys exclusively and never enter trading or withdrawal credentials.
 2. **Plaintext Local Backups:** While exported `.json` backup files exclude API keys and push tokens, they store watchlists, trade plans, strategy notes, and optional chart snapshots in plaintext. Protect backup files accordingly.
 
 ---

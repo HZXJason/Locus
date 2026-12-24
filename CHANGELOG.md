@@ -1,6 +1,38 @@
-# Locus v0.4.3
+# Locus v0.4.4
 
 [English](#english)
+
+## 中文
+
+### MT5 快速报价、Pine 指标与凭据保护
+
+- **连接 MT5**　在 Mac 或 Windows 上启动 MT5 并登录，在 Locus 的行情连接中选择 MT5，连接当前账户并刷新品种。搜索时选「MT5」查看市场报价里的可见品种。Locus 只读取行情，重启后尝试恢复同一账户。
+- **报价刷新**　图表和交易计划约每 80 毫秒读取一次本机报价，仅在自选中可见的品种约每 240 毫秒读取一次。价格线可以先于新 K 线更新。快照可能跳过中间变化，逐笔成交与盘口取决于经纪商和品种权限。
+- **Pine 指标**　在「技术指标 → 自定义 → 新建自编公式」粘贴带版本声明的 Pine v5 或 v6 指标，例如双均线。可预览、查看译文并保留原文。支持部分语法，跨周期计算请核对数据范围和交易时段。
+- **本地凭据**　行情 API 密钥和推送配置在本机加密保存，密钥由系统凭据库保管。请保持系统凭据库可用。另改进了指标回放、跨周期加载及 Windows 字体显示。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.4) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.4/README.zh-CN.md)
+
+## English
+
+### MT5 quotes, Pine indicators and credential protection
+
+- **Connect MT5.** Sign in to MT5 on Mac or Windows, select MT5 in Market connections, connect the current account and refresh symbols. Filter search by MT5 to see visible Market Watch instruments. Locus reads market data only and tries to reconnect to the same account on restart.
+- **Quote updates.** Charts and trade plans sample local MT5 quotes about every 80 ms. Watchlist-only rows use 240 ms. The price line can move before the next candle arrives. Snapshots may skip intermediate changes. Trade prints and depth depend on broker and instrument permissions.
+- **Pine indicators.** Paste a supported Pine v5 or v6 indicator, such as a moving average crossover, into the custom formula editor. Include the version directive. Preview the result and inspect the translation while keeping the original. Check history coverage and sessions when comparing timeframes.
+- **Local credentials.** Feed API keys and notification settings are encrypted locally with a key held in the system credential store. Keep that store available. This release also improves indicator replay, cross-timeframe loading and Windows typography.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.4.4) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.4/README.en.md)
+
+---
+
+# Locus v0.4.3
+
+[English](#english-1)
 
 ## 中文
 

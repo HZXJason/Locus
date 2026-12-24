@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.3</a>
+  <a href="#highlights">✨ What's New in v0.4.4</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -58,6 +58,15 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <br />
 
 <a id="highlights"></a>
+
+## ✨ v0.4.4 · MT5 quotes, Pine indicators and credential protection
+
+- **Connect MT5.** Sign in to MT5 on Mac or Windows, select MT5 in Market connections, connect the current account and refresh symbols. Filter search by MT5 to see visible Market Watch instruments. Locus reads market data only and tries to reconnect to the same account on restart.
+- **Quote updates.** Charts and trade plans sample local MT5 quotes about every 80 ms. Watchlist-only rows use 240 ms. The price line can move before the next candle arrives. Snapshots may skip intermediate changes. Trade prints and depth depend on broker and instrument permissions.
+- **[Pine indicators](docs/pine-input.md)** Paste a supported Pine v5 or v6 indicator, such as a moving average crossover, into the custom formula editor. Include the version directive. Preview the result and inspect the translation while keeping the original. Check history coverage and sessions when comparing timeframes.
+- **Local credentials.** Feed API keys and notification settings are encrypted locally with a key held in the system credential store. Keep that store available. This release also improves indicator replay, cross-timeframe loading and Windows typography.
+
+[Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.4)
 
 ## ✨ v0.4.3 · Multi-chart data, indicator loading and trade plans
 
@@ -129,7 +138,7 @@ Click the source badge on the chart to open **Current symbol**. Compare the char
 
 - **Longbridge and Futu** — Open **Settings → Market Connections → Add connection**. Authorize Longbridge or connect to a local Futu OpenD instance. Choose separate providers for US and mainland Chinese equities. For example, use Longbridge for MSFT in your existing watchlist and keep your drawings and plans. Choose **ETH** on an intraday US chart to include extended hours. Daily bars keep the regular-session close. With Hong Kong data access, search for `00700`.
 - **Chinese futures** — The installer includes TqSdk. Sign in with your Shinny account. No separate Python installation is needed. Saving the login in the system credential store is selected by default. Clear it for a one-time session. A single volume change between snapshots can include multiple fills.
-- **IBKR, MT5 and Rithmic** — Run TWS or IB Gateway for IBKR. For MT5, compile LocusQuotes 2.00 in MetaEditor, attach it to a chart and pair it with Locus. Only **Rithmic Test** is available. Select the next expiry when rolling contracts.
+- **IBKR, MT5 and Rithmic** — Run TWS or IB Gateway for IBKR. Connect to the signed-in MT5 desktop terminal. Only **Rithmic Test** is available. Select the next expiry when rolling contracts.
 
 Broker connections are opt-in and read-only. Quotes, trades and depth can require separate permissions. Price direction on Longbridge US and IBKR feeds cannot identify the aggressor. Locus never places orders.
 
@@ -147,7 +156,7 @@ Leave: CROSSDOWN(C, Baseline), NODRAW;
 
 Choose Enter and Leave as the buy and sell signals in a backtest. The average updates only after a five-minute bar closes. To see how delays affect the results, use the times your computer actually received bar confirmations. Historical downloads cannot reconstruct past receipt times.
 
-Preview edits in a side pane or floating window. Each formula supports up to 256 inputs. Translate existing Pine scripts into Locus syntax before running them.
+Preview edits in a side pane or floating window. Each formula supports up to 256 inputs. Paste supported Pine v5 and v6 indicators directly.
 
 **Check simulated fills.** In **Portfolio & grid**, configure settlement, splits and dividends for supported equities. For Binance spot, select individual trades as the fill source and choose completed UTC dates. Locus downloads and verifies the daily archives so you can inspect partial fills. The model uses whole units of the base asset and a maximum of 31 daily archives across all symbols.
 
@@ -337,7 +346,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 
 - **Local-First by Default:** No Locus account, no publisher cloud sync, no market-data relay server, no ad SDK, no telemetry, and no automatic crash uploads.
 - **Non-Execution Boundary:** Locus **never** executes, routes, or modifies orders and never holds funds. Trade plan alerts are informational only.
-- **Credential Hygiene:** Proxy credentials use the system credential store. Market API keys, proxy server addresses and push tokens are stored in local SQLite (`locus.sqlite`) without application-layer encryption. **Use read-only market data keys only — never enter trading, withdrawal, or wallet private keys.**
+- **Credential Hygiene:** Proxy credentials use the system credential store. Market API keys and push configurations are encrypted locally using a key in the system credential store. Keep secrets out of market and proxy addresses, which remain readable. **Use read-only market data keys only — never enter trading, withdrawal, or wallet private keys.**
 - **Backup Isolation:** Exported workspace `.json` backups automatically exclude all API keys and push webhook tokens.
 
 ---
@@ -355,6 +364,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.4.4** — MT5 quotes, Pine indicators and credential protection
 - [x] **v0.4.3** — Multi-chart loading, volume controls across panes, longer A-share history and trade plan menus.
 - [ ] **Next:** Official Linux CI builds and installers.
 - [ ] Extend system credential storage to more local secrets.

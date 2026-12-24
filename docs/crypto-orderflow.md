@@ -24,11 +24,11 @@
 
 | 图表 | 足迹和气泡的含义 | 盘口每侧上限 |
 | --- | --- | --- |
-| [天勤主连及月份合约](cn-futures.md) | 两次快照间的成交量差归入最新价。每条增量可能包含多笔成交，方向为估算。首次可读取最近同一连续交易时段内最多 256 条快照 | 上期所和能源中心 5 档，其余 4 所 1 档 |
-| [MT5](BROKER_QUOTES.md#mt5) | 升级到 LocusQuotes 2.00 后重新配对。使用带有数量的真实成交和券商方向标记。只有报价的品种无法提供足迹，K 线 Tick 数不能代替手数 | 10 档 |
+| [天勤主连及月份合约](cn-futures.md) | 两次快照间的成交量差归入最新价。每条增量可能包含多笔成交，方向为估算。首次请求最多 10,000 条快照。切换周期时复用已记录的增量 | 上期所和能源中心 5 档，其余 4 所 1 档 |
+| [MT5](BROKER_QUOTES.md#mt5) | 通过 Windows x64 或官方 Mac 版 MT5 读取带有数量的真实成交和券商方向标记。只有报价的品种无法提供足迹，K 线 Tick 数不能代替手数 | 10 档 |
 | [IBKR 美股和月份期货](us-futures.md) | 对比相邻成交价，按下跌和上涨分列。首笔、平价、迟到和长间隔后的成交归为中性。美股按股、期货按张计算 | 10 档 |
 
-每个标的最多保留 32,768 条内存记录，退出登录即失效。没有跨日历史逐笔回补。天勤估算与 IBKR 涨跌方向不支持扫单推断。新浪历史、Yahoo 连续期货和其他美股源不会借用这些订阅。
+每个标的在内存中最多保留 32,768 条记录，退出登录即停止读取。天勤另有同一账号的本机缓存。选择 **天勤专业版回补** 可按授权请求可见范围内缺失的历史快照，默认最多 3 天，上限 30 天。选择 **实时和本地缓存** 可停止发起新请求。MT5 和 IBKR 仅提供本次登录的记录。天勤估算与 IBKR 涨跌方向不支持扫单推断。新浪历史、Yahoo 连续期货和其他美股源不会借用这些订阅。
 
 ### 同时看盘口
 
@@ -93,11 +93,11 @@ Select Longbridge as your US stock feed or open a connected US main board listin
 
 Footprints, volume bubbles, DOM and liquidity heatmaps can be enabled separately in **Candlestick settings**. Availability depends on the instrument and permissions.
 
-- **TqSdk** groups the increase in cumulative volume at the latest price. One change can cover multiple fills and prices. The first batch uses up to 256 snapshots in the latest uninterrupted session. Side, delta and CVD are estimates. SHFE and INE display up to five levels per side. The other four mainland futures venues show the best bid and ask. Sina history has no live streams.
-- **MT5** requires recompiling and pairing LocusQuotes 2.00. Footprints require actual trades with size. Direction comes from broker flags. Bar tick volume cannot substitute for trades. The ladder displays up to ten levels per side.
+- **TqSdk** groups the increase in cumulative volume at the latest price. One change can cover multiple fills and prices. The initial request covers up to 10,000 snapshots. Switching intervals reuses recorded volume changes. Side, delta and CVD are estimates. SHFE and INE display up to five levels per side. The other four mainland futures venues show the best bid and ask. Sina history has no live streams.
+- **MT5** connects to the current account in the local Windows x64 terminal or the official Mac app. Manual sign-in requires an investor password. Footprints require actual trades with size. Direction comes from broker flags. Bar tick volume cannot substitute for trades. The ladder displays up to ten levels per side.
 - **IBKR** US equities and dated futures use changes between consecutive trade prices. First, unchanged, late or widely separated prints are neutral. Equities use shares and futures use contracts. The ladder displays up to ten levels per side.
 
-Each instrument keeps at most 32,768 records in memory. Signing out revokes access. There is no multi-day trade backfill. TqSdk and IBKR do not infer sweeps.
+Each instrument keeps at most 32,768 records in memory. Signing out revokes access. TqSdk also saves volume changes locally for the same Shinny account. **TqSdk Pro backfill** requests missing sessions in view when authorized. The default is three days and the maximum is 30. Choose **Live and cached** to stop new historical requests from this chart. MT5 and IBKR keep only the current login’s records. TqSdk and IBKR do not infer sweeps.
 
 ### Viewing market depth
 
