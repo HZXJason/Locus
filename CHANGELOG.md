@@ -1,3 +1,39 @@
+# Locus v0.4.5
+
+[English](#english)
+
+## 中文
+
+### 股票筛选、快捷预警与指标样式
+
+- **筛选股票**　在自选里按行情快照或日线技术条件筛选，例如找出收盘价高于 20 日均线的股票。连接长桥或富途 OpenD 后，还可以用券商选股，结果取决于市场权限和接口限频。
+- **快捷预警**　在图表选取目标价，单独设置上限或下限，也可以同时设置两条提醒。按住 Shift 在图上拖动可临时测量涨跌幅。交易计划支持选用不同周期的条件。
+- **指标样式**　在指标设置中将布林带背景不透明度调到 0%，仅保留轨道线。自编指标的线条与填充可分开控制。另修正缠论笔的延伸判定。
+- **Pine 库**　在自编公式编辑器的脚本菜单中打开「Pine 库」，查看内置版本或安装本地源码。保存指标会保留引用的本地依赖。仅支持部分 Pine 语法和库，不会自动联网下载。
+- **后台监控**　有活跃计划或提醒时可设置关闭主窗口后继续监控。Windows 可在接通电源时请求防止自动休眠。唤醒后可尝试恢复原 MT5 账户的行情连接。退出应用或电脑休眠期间无法监控。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.4.5/Locus_0.4.5_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.4.5/Locus_0.4.5_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.4.5_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.4.5_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.5) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.5/README.zh-CN.md)
+
+## English
+
+### Stock screening, quick alerts and indicator styling
+
+- **Screen stocks.** Filter a watchlist using quote snapshots or daily technicals. For example, look for stocks closing above their 20-day moving average. Connect Longbridge or Futu OpenD to use broker screens, subject to market permissions and rate limits.
+- **Quick alerts.** Pick a chart price and set an upper alert, a lower alert or both. Hold Shift and drag to measure a move. Trade plans can use conditions from different timeframes.
+- **Indicator styling.** Set Bollinger fill opacity to 0% to keep only the lines. Adjust custom indicator strokes independently of fills. This release also corrects Chan pen extensions.
+- **Pine libraries.** Open Pine libraries from the formula editor’s script menu to inspect built-in versions or install local source. Saved indicators retain their local dependencies. Only a subset of Pine syntax and libraries is supported. No code is downloaded automatically.
+- **Background monitoring.** Keep active plans and alerts running when the main window closes. On Windows, request that the PC stay awake on AC power. Locus can try to reconnect to the same MT5 account after wake. Monitoring stops during sleep or when you quit.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.5/Locus_0.4.5_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.5/Locus_0.4.5_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.5_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.5_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.4.5) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.5/README.en.md)
+
 # Locus v0.4.4
 
 [English](#english)

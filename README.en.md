@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.4</a>
+  <a href="#highlights">✨ What's New in v0.4.5</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,19 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.4 · MT5 quotes, Pine indicators and credential protection
+## ✨ v0.4.5 · Stock screening, quick alerts and indicator styling
+
+- **Screen stocks.** Filter a watchlist using quote snapshots or daily technicals. For example, look for stocks closing above their 20-day moving average. Connect Longbridge or Futu OpenD to use broker screens, subject to market permissions and rate limits.
+- **Quick alerts.** Pick a chart price and set an upper alert, a lower alert or both. Hold Shift and drag to measure a move. Trade plans can use conditions from different timeframes.
+- **Indicator styling.** Set Bollinger fill opacity to 0% to keep only the lines. Adjust custom indicator strokes independently of fills. This release also corrects Chan pen extensions.
+- **Pine libraries.** Open Pine libraries from the formula editor’s script menu to inspect built-in versions or install local source. Saved indicators retain their local dependencies. Only a subset of Pine syntax and libraries is supported. No code is downloaded automatically.
+- **Background monitoring.** Keep active plans and alerts running when the main window closes. On Windows, request that the PC stay awake on AC power. Locus can try to reconnect to the same MT5 account after wake. Monitoring stops during sleep or when you quit.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.5/Locus_0.4.5_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.5/Locus_0.4.5_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.5_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.5_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+[Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.5)
+
+## v0.4.4 · MT5 quotes, Pine indicators and credential protection
 
 - **Connect MT5.** Sign in to MT5 on Mac or Windows, select MT5 in Market connections, connect the current account and refresh symbols. Filter search by MT5 to see visible Market Watch instruments. Locus reads market data only and tries to reconnect to the same account on restart.
 - **Quote updates.** Charts and trade plans sample local MT5 quotes about every 80 ms. Watchlist-only rows use 240 ms. The price line can move before the next candle arrives. Snapshots may skip intermediate changes. Trade prints and depth depend on broker and instrument permissions.
@@ -367,6 +379,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.4.5** — Stock screening, quick alerts and indicator styling
 - [x] **v0.4.4** — MT5 quotes, Pine indicators and credential protection
 - [x] **v0.4.3** — Multi-chart loading, volume controls across panes, longer A-share history and trade plan menus.
 - [ ] **Next:** Official Linux CI builds and installers.
