@@ -1,3 +1,37 @@
+# Locus v0.4.6
+
+[English](https://github.com/HZXJason/Locus/releases/tag/v0.4.6#english)
+
+## 中文
+
+### Locus Hub 社区指标、图例排序与周期栏滚动
+
+- **浏览和安装**　在「技术指标 → 社区」选择「仅同步一次」或「开启每 6 小时同步」。首发 11 个开源指标，无需登录。试试搜索 `hzxjason/atr-rails`，查看合成行情预览和公式源码，安装后添加到图表。[浏览全部指标](https://locuschart.com/hub/)
+- **管理版本**　目录与下载内容会在本机校验。已安装的指标可以离线使用，更新不会自动替换图表中已有的版本。可对比版本或编辑副本。已撤销的版本在成功同步后停用，离线时无法立即收到撤销信息。
+- **分享公式**　在自编公式编辑器的脚本菜单选择「分享至 Locus Hub」，检查并预览要公开的文件，导出投稿包后按 [GitHub 投稿指南](https://github.com/HZXJason/Locus-Hub/blob/main/CONTRIBUTING.zh-CN.md) 提交。导出只写入本机，应用内直接送审尚未开放。
+- **整理图表**　拖动图例手柄调整同一窗格内的指标顺序。周期栏放不下全部选项时，用滚轮横向浏览，选中项自动进入可见区域。指标的线条显示与背景不透明度可以分别设置，例如隐藏边线并保留淡色区域。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.4.6/Locus_0.4.6_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.4.6/Locus_0.4.6_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.4.6_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.4.6_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.6) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.6/README.zh-CN.md)
+
+## English
+
+### Locus Hub community indicators, legend sorting and timeframe scrolling
+
+- **Browse and install.** Open Indicators → Community and choose Sync once or Sync every 6 hours. Explore 11 open-source indicators without signing in. Search for `hzxjason/atr-rails`, inspect the synthetic chart and source, then install it and add it to a chart. [Browse all indicators](https://locuschart.com/en/hub/)
+- **Manage versions.** Locus verifies the signed catalog and downloaded files locally. Installed indicators work offline. Updates preserve versions already in use on charts. Compare versions or edit a copy. A successful sync disables revoked versions. Offline devices learn of revocations when they next sync.
+- **Share formulas.** Choose Share to Locus Hub in the formula editor’s script menu, check and preview the files, then export a package and follow the [GitHub contribution guide](https://github.com/HZXJason/Locus-Hub/blob/main/CONTRIBUTING.md). Exporting keeps the files on your device. Direct in-app submission is not available yet.
+- **Organize charts.** Drag legend handles to reorder indicators within a pane. Scroll the timeframe bar with the wheel when it overflows. The selected interval stays in view. Adjust line visibility independently of background opacity to keep a shaded area without its outline.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.6/Locus_0.4.6_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.6/Locus_0.4.6_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.6_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.6_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.4.6) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.6/README.en.md)
+
 # Locus v0.4.5
 
 [English](#english)

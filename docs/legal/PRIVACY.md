@@ -1,22 +1,22 @@
 # Locus Privacy Policy
 
-**Version:** 2026-12-13.1\
-**Effective Date:** 2026-12-13\
+**Version:** 2026-12-25.1\
+**Effective Date:** 2026-12-25\
 **Publisher & Privacy Contact:** Jason (Individual Developer, China)  
 **Email:** [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)  
 **Official Repository:** [https://github.com/HZXJason/Locus](https://github.com/HZXJason/Locus)
 
 > **Executive Summary**
 >
-> Official Locus desktop builds follow a **local-first architecture**. Locus has **no user account system, no publisher-operated cloud sync or market-data relay server, no advertising SDK, no usage analytics or telemetry upload, and no automatic crash-report submission**. Your research assets and settings remain on your device by default.
+> Official Locus desktop builds follow a **local-first architecture**. Locus has **no user account system, no publisher-operated cloud sync of personal workspaces or market-data relay, no advertising SDK, no usage analytics or telemetry upload, and no automatic crash-report submission**. Your research assets and settings remain on your device by default.
 >
-> **Important Notice:** Local-first does not mean completely offline. Whenever you enable a market data source, configure an outbound push/webhook channel, test a proxy, check for or download updates, or open an external link, your device communicates with the selected services using your configured route. **The system credential store protects the key used to encrypt saved market API keys and push configurations.** Please review this Policy carefully before using Locus.
+> **Important Notice:** Local-first does not mean completely offline. Whenever you enable a market data source, configure an outbound push/webhook channel, test a proxy, check for or download updates, use online features of Locus Hub, or open an external link, your device communicates with the selected services using your configured route. **The system credential store protects the key used to encrypt saved market API keys and push configurations.** Please review this Policy carefully before using Locus.
 
 ---
 
 ## 1. Scope & Definitions
 
-1. **Scope:** This Privacy Policy governs the official **Locus desktop application** (application identifier: `com.locus.terminal`), its bundled offline legal notices, and voluntary user-support communications sent to the Publisher.
+1. **Scope:** This Privacy Policy governs the official **Locus desktop application** (application identifier: `com.locus.terminal`), the Publisher’s optional Locus Hub distribution and submission services, bundled offline legal notices, and voluntary user-support communications sent to the Publisher.
 2. **Exclusions:** This Policy does not govern data processing conducted independently by market data providers you connect to, third-party messaging or webhook platforms, cloud storage providers you use for backups, code-hosting platforms, or your operating system. Those services are governed by their own terms and privacy policies.
 3. **Browser Development Previews:** Browser-based development previews may use synthetic data and browser storage and do not reflect the connectivity or storage behavior of official desktop releases.
 
@@ -24,7 +24,7 @@
 
 ## 2. Data Stored & Processed Locally on Your Device
 
-Locus processes and stores the following categories of data locally on your device to render charts, restore workspaces, evaluate trade-plan alerts, record trade reviews, and remember preferences. The Publisher does not receive or access these local records through any Locus server.
+Locus processes and stores the following categories of data locally on your device to render charts, restore workspaces, evaluate trade-plan alerts, record trade reviews, and remember preferences. Catalog sync does not send these records to the Publisher. Section 3.6 describes voluntary submissions and status checks.
 
 ### 2.1 Market Data Caches & Metadata (Local SQLite)
 
@@ -61,11 +61,16 @@ Locus processes and stores the following categories of data locally on your devi
 - **Credential Exclusion Safeguard:** Backup export **strictly excludes all market data source configurations (including API keys) and all push channel configurations (including Webhook URLs, Bot Tokens, and secrets)**. Restoring a backup merges workspace assets without reading, altering, or overwriting your local credentials or push channels.
 - **Plaintext Notice:** Exported `.json` files are **unencrypted plaintext** and may contain personal watchlists, trading strategy conditions, journal notes, and chart snapshots. If you store backup files in iCloud, Dropbox, Git repositories, or share them externally, protect them appropriately under your chosen storage service's terms.
 
+### 2.6 Community indicators and submission receipts
+
+- Local SQLite holds installed source and versions, revoked digests and publication history, including `hub_installs`, `hub_revocations` and `hub_coordinates`. The `hub.head.v1.*` folder beside the database caches verified catalogs, source and previews. Workspace backups may include installed source and version metadata.
+- `app_settings` stores sync preferences, catalog progress and a random receipt credential per submission (`hub.receipt.*`). This credential grants status access and has no separate encryption in the local database. Keep the database private. WebView storage under `locus.hub.*` holds favorites, read and withdrawal acknowledgements, submission IDs, brief metadata and review feedback. The submission journal excludes source code and receipt credentials.
+
 ---
 
 ## 3. Direct Outbound Connections & Third-Party Services
 
-Locus does not transmit your research assets without your configuration or action. Your device initiates **direct** outbound network requests (with no Locus relay server) solely in the following scenarios:
+Locus does not transmit your research assets without your configuration or action. The following features connect to their respective services according to your choices.
 
 ### 3.1 Market Data Providers
 
@@ -83,7 +88,7 @@ Locus does not transmit your research assets without your configuration or actio
   - When you enable IBKR, Locus sends the client ID, symbol search terms, contract descriptions and market data requests to TWS or IB Gateway on the specified port at 127.0.0.1. The IBKR client handles sign-in and may return account identifiers during the handshake. Locus does not store these identifiers in its application database or send them to the publisher. The port, client ID, market and product selections apply only to the session. Watchlists, charts and cached market data may remain on your device.
   - When you connect mainland futures, Locus passes your Shinny login to TqSdk in a local process. TqSdk connects directly to its provider for authentication and requests such as symbols and date ranges. This connection bypasses the in-app proxy. Locus excludes these credentials from SQLite and backups. You can save your login in the system credential store to reconnect on startup. Switching TqSdk off removes the saved login. Cached market data stays on your device. Footprints and bubbles use a local volume change cache separated by a hash of your account name. Cache writes periodically remove records older than about 30 days of market data. With historical access and backfill enabled, a separate local TqSdk process uses the same login to request missing snapshots.
   - When you enable and open Sina Finance futures history, Locus requests the continuous contract code over HTTPS from `stock2.finance.sina.com.cn` using the app’s network settings. These requests do not contain your Shinny credentials.
-  - If you configure an HTTP, HTTPS, SOCKS5 or SOCKS5h proxy in **Data Sources**, supported market-data requests, push/webhook alerts, update checks and downloads use it by default. Custom routing can send selected feeds and services directly to their destinations, which then see your direct outbound IP. Mainland futures SDKs, the Longbridge SDK and local broker terminals retain their own network settings. Loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) always bypass it.
+  - If you configure an HTTP, HTTPS, SOCKS5 or SOCKS5h proxy in **Data Sources**, supported market-data requests, push/webhook alerts, update checks, downloads and Locus Hub requests use it by default. Custom routing can send selected feeds and services directly to their destinations, which then see your direct outbound IP. Mainland futures SDKs, the Longbridge SDK and local broker terminals retain their own network settings. Loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) always bypass it.
   - **Test connection** ignores routing rules and always uses the draft proxy for the update manifest at `dl.locuschart.com` and a WebSocket handshake with `streamer.finance.yahoo.com`. It does not save the draft or send market account tokens. SOCKS5 resolves target names locally and SOCKS5h resolves them at the proxy. The proxy sees the destination. Use a trusted connection because HTTP and SOCKS5 proxy authentication is unencrypted.
   - Remote custom market APIs enforce `https://`; loopback addresses (`127.0.0.1`, `localhost`, `[::1]`) may use `http://`;
   - Submitting a new endpoint sends format-detection sample requests carrying the entered bearer token to that endpoint only; switching between saved endpoints isolates each token to its original address; automatic HTTP redirects are disabled.
@@ -114,6 +119,16 @@ Locus does not transmit your research assets without your configuration or actio
 - **External Links:** Clicking a GitHub repository, release, provider legal document, or `mailto:` link opens your system's browser or email client. GitHub and your email provider govern data processed on their platforms. **Public GitHub issues are visible to everyone.**
 - **Diagnostics:** Technical errors may write to local process stderr or OS diagnostic logs; Locus never uploads logs automatically. If you voluntarily share logs, screenshots, backup files, or database copies for troubleshooting, **redact all API keys, push/webhook tokens, personal financial holdings, and unrelated sensitive information beforehand**.
 
+### 3.6 Community indicators (Locus Hub)
+
+**Sync is off by default.** Sync once requests the signed catalog and its update information. With automatic sync enabled, the main window checks freshness at startup and when you open Community. It requests updates about six hours after the last successful sync while running and may retry failures. Turn off automatic sync in Community. Viewing details, reading source or installing a version may request its preview or source. Search and favorites stay local. Sync excludes positions, trades, charts, accounts, market API keys and the list of installed indicators.
+
+Requests follow the Community indicators rule in Network Proxy. Distribution hosts, configured read-only fallback sites, proxies and hosting providers may see connection details such as IP address, time and requested resources. Download requests may identify the indicator, version, digest and cache validator. Opening a link connects your browser to the destination.
+
+**Submission requires separate confirmation.** Local checks, synthetic previews and package export keep your submission on your device. Submit for review sends the reviewed source and comments, manifest (including IDs, public byline, GitHub login, license and provenance), documentation, changelog, synthetic tests, optional preview and a random receipt credential to the Publisher’s intake service. A status check sends only the submission ID and that credential. The service retains a credential digest to check receipts and temporarily counts requests by source to limit abuse. Submission and status requests stay off distribution mirrors. Check each file for personal information, secrets and unauthorized material.
+
+Reviewers may check authorship, calculation results and permissions. Material authorized for publication may appear in public code repositories, websites and mirrors. Others may retain and redistribute copies under the applicable license. Removing a listing may leave commit history, downloads and third-party copies intact.
+
 ---
 
 ## 4. Information You Voluntarily Provide When Contacting the Publisher
@@ -134,6 +149,8 @@ Locus does not transmit your research assets without your configuration or actio
 1. **User-Initiated Third-Party Connections:** Enabling market data feeds, overseas push/webhook platforms (such as Telegram or Discord), or remote custom gateways outside your country causes your device to communicate directly across borders with those third-party operators. Such transfers are initiated solely by your local configuration and are governed by the chosen provider's location, terms, and privacy policy. The Publisher does not relay these requests and makes no representation regarding a third-party provider's transfer safeguards; accepting these terms is not blanket consent to third-party international transfers.
 2. **Support Communications:** The Publisher is based in the People's Republic of China. If you contact the Publisher from outside mainland China by email or GitHub, the correspondence you voluntarily send will be received and processed in China solely to handle your request.
 
+3. Community distribution, review, code hosting and mirrors may operate outside your country. Online use transfers the data in section 3.6 to the relevant services. Published works may be accessed worldwide.
+
 ---
 
 ## 6. Retention, Storage Locations & Complete Deletion
@@ -152,6 +169,12 @@ Locus does not transmit your research assets without your configuration or actio
 
 - Emails and correspondence are retained only for as long as necessary to resolve your request, comply with applicable legal obligations, or address disputes, after which they are manually deleted (no automated scheduled deletion is promised).
 - You may request deletion at [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com). Underlying email hosts and backups may retain copies temporarily under their own policies.
+
+### 6.3 Clearing community data
+
+Uninstall unreferenced versions in Community. In My submissions, remove local records for unsent, returned or declined packages. The app attempts to clear the local receipt credential when it detects publication. Uninstalling preserves withdrawal and version-integrity records. For full local removal follow section 6.1 and check separate exports and backups. Deleting a local record leaves submitted files with the reviewer.
+
+The intake queue removes package files when a submission is returned, declined or closed by a maintainer after publication. At cleanup, unresolved manual reviews are returned once 30 days have elapsed since submission. Compact receipts and feedback are normally kept for up to 30 days after closure and may be cleared sooner for capacity reasons. This schedule applies to the intake queue only. For earlier removal, public history or other review copies, contact the Publisher at the address above with the submission ID. Keep your receipt credential private.
 
 ---
 

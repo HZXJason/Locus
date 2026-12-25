@@ -1,0 +1,70 @@
+# Installed in HZXJason/Locus by the release coordinator. No access to private source.
+name: Mirror verified Locus packages
+run-name: Mirror ${{ inputs.tag }} / ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {type: string, required: true}
+      digest: {type: string, required: true}
+      request_id: {type: string, required: true}
+permissions:
+  contents: write
+concurrency: locus-public-mirror
+jobs:
+  mirror:
+    if: github.repository == 'HZXJason/Locus' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Verify every CDN file before publishing the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: HZXJason/Locus
+          TAG: ${{ inputs.tag }}
+          DIGEST: ${{ inputs.digest }}
+        shell: python
+        run: |
+          import hashlib, json, os, re, subprocess as sp
+          from pathlib import Path
+          tag = os.environ['TAG']
+          if not re.fullmatch(r'v[0-9]+[.][0-9]+[.][0-9]+', tag):
+              raise ValueError('Invalid release tag')
+          def gh(*args):
+              return sp.check_output(['gh', *args], text=True).strip()
+          def release():
+              return json.loads(gh('release', 'view', tag, '--json', 'isDraft,assets,tagName'))
+          def fetch(name, digest):
+              if Path(name).name != name or not re.fullmatch(r'[A-Za-z0-9._-]+', name):
+                  raise ValueError(name)
+              sp.run(['curl','-fsS','--retry','3','--max-time','480','-o',name,
+                      f'https://dl.locuschart.com/releases/{tag}/{name}'],check=True)
+              if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
+                  raise ValueError('Digest mismatch ' + name)
+          fetch('mirror.json', os.environ['DIGEST'])
+          data = json.loads(Path('mirror.json').read_text())
+          if data['latest']['tag'] != tag or len(data['files']) != 13:
+              raise ValueError('Wrong mirror metadata')
+          Path('latest.json').write_text(json.dumps(data['latest'], ensure_ascii=False, indent=2))
+          expected = dict(data['files'])
+          expected['latest.json'] = hashlib.sha256(Path('latest.json').read_bytes()).hexdigest()
+          remote = release()
+          present = {a['name']: a['digest'] for a in remote['assets']}
+          for name, digest in present.items():
+              if digest != 'sha256:' + expected[name]:
+                  raise ValueError('Conflicting release asset ' + name)
+          for name, digest in expected.items():
+              if name in present:
+                  continue
+              if not remote['isDraft']:
+                  raise ValueError('Incomplete published release')
+              if name != 'latest.json':
+                  fetch(name, digest)
+              gh('release','upload',tag,name)
+          if {a['name']: a['digest'] for a in release()['assets']} != {k:'sha256:'+v for k,v in expected.items()}:
+              raise ValueError('GitHub digest mismatch')
+          if remote['isDraft']:
+              current = json.loads(sp.check_output(['curl','-fsS','--retry','3',
+                  'https://dl.locuschart.com/latest.json?mirror=' + os.environ['GITHUB_RUN_ID']]))
+              if current['tag'] != tag:
+                  raise ValueError('Superseded release')
+              gh('release','edit',tag,'--draft=false','--latest')

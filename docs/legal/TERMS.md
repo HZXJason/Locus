@@ -1,7 +1,7 @@
 # Locus Terms of Use & Software License Agreement
 
-**Version:** 2026-12-13.1\
-**Effective Date:** 2026-12-13\
+**Version:** 2026-12-25.1\
+**Effective Date:** 2026-12-25\
 **Publisher:** Jason (Individual Developer, China)  
 **Email:** [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)  
 **Official Repository:** [https://github.com/HZXJason/Locus](https://github.com/HZXJason/Locus)
@@ -28,6 +28,8 @@
 2. **Restrictions:** Except as expressly permitted by mandatory law, this grant **does not permit** you to sell, rent, lease, sublicense, redistribute, repackage, or offer Locus binaries as a hosted service for third parties, nor to remove or alter copyright, license, or legal notices bundled with the Software.
 3. **Source Code Copyright Reserved:** Original Locus source code is copyright © 2026 Jason. All rights reserved. **Publicly hosting the repository does not grant an open-source license.** Apart from rights required by applicable law and platform rights granted under the hosting service's terms (including viewing and platform-forking on GitHub), copying, modifying, redistributing, or incorporating the original source code into another product requires prior written permission from the Publisher. See [LICENSE](../../LICENSE) for the full license text.
 4. **Third-Party Components & External Rights:** Bundled third-party dependencies remain governed by their own licenses and copyrights; see [Third-Party Software Notices](../../THIRD_PARTY_NOTICES.md). Nothing in this Agreement restricts rights granted under those licenses, and this license grants no rights to third-party market data, exchange APIs, push platforms, or trademarks.
+
+5. **Community works and submissions** follow the license listed for each version. Retain applicable credits and license notices when using, modifying or redistributing a work. An indicator license grants no redistribution rights to the proprietary desktop application. Before submitting, check each file, confirm that you may publish it under the selected license, credit any original work and authorize review, listing and distribution. Review and withdrawal decisions may affect listing, updates and availability.
 
 ---
 

@@ -1,7 +1,7 @@
 # Locus Investment & Trade Alert Risk Disclosure
 
-**Version:** 2026-12-13.1\
-**Effective Date:** 2026-12-13\
+**Version:** 2026-12-25.1\
+**Effective Date:** 2026-12-25\
 **Publisher:** Jason (China) · [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)
 
 > **Key Risk Warning**
@@ -44,6 +44,8 @@
 1. **Calculation Variance:** Corporate-action adjustments (QFQ/HFQ), trading-session filters (RTH / ETH / overnight), time-zone alignment, timeframe resampling, missing historical bars, and provider methodology differences can cause charts, drawing coordinates, or indicator values to differ from your broker or exchange display.
 2. **Custom Indicators:** If you use custom formulas or signal markers, you and the script author bear sole responsibility for calculation correctness, look-ahead bias, and stability.
 3. **Cached & Preview Data:** Locally cached bars and synthetic data in browser development previews must never be treated as executable quotes. Verify data source, timestamp, connection status, and live exchange order books before taking action.
+
+**Community indicator risks** include errors in third-party formulas. Signatures and digests check publication origin and file integrity. Sample reviews cover limited inputs. Intrabar changes, historical revisions and parameter choices can alter results. Check source, version, inputs and close-confirmation rules. Existing charts, trade plans and alerts may retain older versions after upgrades. Offline use or failed sync may delay safety withdrawals. Disabling a version can interrupt calculations or alerts. Check editable copies separately.
 
 ---
 

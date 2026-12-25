@@ -1,7 +1,7 @@
 # Locus Market Data & Third-Party Services Notice
 
-**Version:** 2026-12-13.1\
-**Effective Date:** 2026-12-13\
+**Version:** 2026-12-25.1\
+**Effective Date:** 2026-12-25\
 **Publisher:** Jason (China) · [zixuan_hui@foxmail.com](mailto:zixuan_hui@foxmail.com)
 
 ---

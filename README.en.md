@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.5</a>
+  <a href="#highlights">✨ What's New in v0.4.6</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,20 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.5 · Stock screening, quick alerts and indicator styling
+## ✨ v0.4.6 · Locus Hub community indicators, legend sorting and timeframe scrolling
+
+- **Browse and install.** Open Indicators → Community and choose Sync once or Sync every 6 hours. Explore 11 open-source indicators without signing in. Search for `hzxjason/atr-rails`, inspect the synthetic chart and source, then install it and add it to a chart. [Browse all indicators](https://locuschart.com/en/hub/)
+- **Manage versions.** Locus verifies the signed catalog and downloaded files locally. Installed indicators work offline. Updates preserve versions already in use on charts. Compare versions or edit a copy. A successful sync disables revoked versions. Offline devices learn of revocations when they next sync.
+- **Share formulas.** Choose Share to Locus Hub in the formula editor’s script menu, check and preview the files, then export a package and follow the [GitHub contribution guide](https://github.com/HZXJason/Locus-Hub/blob/main/CONTRIBUTING.md). Exporting keeps the files on your device. Direct in-app submission is not available yet.
+- **Organize charts.** Drag legend handles to reorder indicators within a pane. Scroll the timeframe bar with the wheel when it overflows. The selected interval stays in view. Adjust line visibility independently of background opacity to keep a shaded area without its outline.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.6/Locus_0.4.6_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.6/Locus_0.4.6_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.6_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.6_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Release notes and downloads](https://github.com/HZXJason/Locus/releases/tag/v0.4.6)
+
+## v0.4.5 · Stock screening, quick alerts and indicator styling
 
 - **Screen stocks.** Filter a watchlist using quote snapshots or daily technicals. For example, look for stocks closing above their 20-day moving average. Connect Longbridge or Futu OpenD to use broker screens, subject to market permissions and rate limits.
 - **Quick alerts.** Pick a chart price and set an upper alert, a lower alert or both. Hold Shift and drag to measure a move. Trade plans can use conditions from different timeframes.
@@ -379,6 +392,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.4.6** — Locus Hub community indicators, legend sorting and timeframe scrolling
 - [x] **v0.4.5** — Stock screening, quick alerts and indicator styling
 - [x] **v0.4.4** — MT5 quotes, Pine indicators and credential protection
 - [x] **v0.4.3** — Multi-chart loading, volume controls across panes, longer A-share history and trade plan menus.

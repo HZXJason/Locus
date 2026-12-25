@@ -32,7 +32,7 @@
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ 下载 macOS / Windows 正式版及 Linux 预览版</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ v0.4.5 亮点</a>
+  <a href="#highlights">✨ v0.4.6 亮点</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 更新日志</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,18 @@
 
 <a id="highlights"></a>
 
-## ✨ v0.4.5 · 股票筛选、快捷预警与指标样式
+## ✨ v0.4.6 · Locus Hub 社区指标、图例排序与周期栏滚动
+
+- **浏览和安装**　在「技术指标 → 社区」选择「仅同步一次」或「开启每 6 小时同步」。首发 11 个开源指标，无需登录。试试搜索 `hzxjason/atr-rails`，查看合成行情预览和公式源码，安装后添加到图表。[浏览全部指标](https://locuschart.com/hub/)
+- **管理版本**　目录与下载内容会在本机校验。已安装的指标可以离线使用，更新不会自动替换图表中已有的版本。可对比版本或编辑副本。已撤销的版本在成功同步后停用，离线时无法立即收到撤销信息。
+- **分享公式**　在自编公式编辑器的脚本菜单选择「分享至 Locus Hub」，检查并预览要公开的文件，导出投稿包后按 [GitHub 投稿指南](https://github.com/HZXJason/Locus-Hub/blob/main/CONTRIBUTING.zh-CN.md) 提交。导出只写入本机，应用内直接送审尚未开放。
+- **整理图表**　拖动图例手柄调整同一窗格内的指标顺序。周期栏放不下全部选项时，用滚轮横向浏览，选中项自动进入可见区域。指标的线条显示与背景不透明度可以分别设置，例如隐藏边线并保留淡色区域。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.4.6/Locus_0.4.6_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.4.6/Locus_0.4.6_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.4.6_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.4.6_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+[版本说明与下载](https://github.com/HZXJason/Locus/releases/tag/v0.4.6)
+
+## v0.4.5 · 股票筛选、快捷预警与指标样式
 
 - **筛选股票**　在自选里按行情快照或日线技术条件筛选，例如找出收盘价高于 20 日均线的股票。连接长桥或富途 OpenD 后，还可以用券商选股，结果取决于市场权限和接口限频。
 - **快捷预警**　在图表选取目标价，单独设置上限或下限，也可以同时设置两条提醒。按住 Shift 在图上拖动可临时测量涨跌幅。交易计划支持选用不同周期的条件。
@@ -379,6 +390,7 @@
 - [x] **v0.4.0**　订单流、四种成交量分布工具、券商行情连接、内置天勤和 387 个公式指标。
 - [x] **v0.4.1**　应用内下载与重启更新、SOCKS5 和按行情源及服务自定义分流。
 - [x] **v0.4.2**　平滑滚轮缩放、自选分组横向拖动和 Mac 默认高刷新率。
+- [x] **v0.4.6** — Locus Hub 社区指标、图例排序与周期栏滚动
 - [x] **v0.4.5** — 股票筛选、快捷预警与指标样式
 - [x] **v0.4.4** — MT5 快速报价、Pine 指标与凭据保护
 - [x] **v0.4.3**　多屏行情与指标加载、统一隐藏主图成交量、A 股周月线历史补齐和交易计划下拉菜单修复。
