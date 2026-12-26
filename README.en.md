@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.7</a>
+  <a href="#highlights">✨ What's New in v0.4.8</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,17 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.7 · More market data, AI connections and chart drawing controls
+## ✨ v0.4.8 · Fixes for footprint charts, futures sessions and position drawings
+
+- **Footprint charts.** Switching timeframes and reopening a chart now prioritizes visible price levels and reuses recent trades. Footprints also refresh when historical candle times are corrected. The first load and gaps in trade history may still require a download from your provider.
+- **Chinese futures.** Improved TongDaXin contract search, continuous series selection and trading dates for night sessions. For example, search for `AL0` and choose Weighted to find the aluminum series. Choose GFEX spreads to view calendar spread bids and asks, then select a month to open that contract. Coverage depends on the feed.
+- **Position drawings.** Long and short positions now offer Show labels only on hover. Changing label visibility while replaying bars before entry now preserves saved stop adjustments.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.8/Locus_0.4.8_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.8/Locus_0.4.8_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.8_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.8_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+## v0.4.7 · More market data, AI connections and chart drawing controls
 
 - **Market data and search.** Configure TongDaXin for mainland China quotes and fund flows, or TqSdk for Chinese commodity options chains. Search for BTC/USDT and filter by exchange and instrument type. Depth, latency, historical coverage and available options depend on your provider and account permissions.
 - **Connect an AI client.** In MCP settings, choose a client, enable the market data and analysis tools you need, and follow the connection instructions. For example, ask your client to compare candles across timeframes. Authorize only trusted clients. External AI services process the data you share with them.
@@ -404,6 +414,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.4.8** — Fixes for footprint charts, futures sessions and position drawings
 - [x] **v0.4.7** — More market data, AI connections and chart drawing controls
 - [x] **v0.4.6** — Locus Hub community indicators, legend sorting and timeframe scrolling
 - [x] **v0.4.5** — Stock screening, quick alerts and indicator styling

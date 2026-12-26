@@ -1,3 +1,35 @@
+# Locus v0.4.8
+
+[English](https://github.com/HZXJason/Locus/releases/tag/v0.4.8#english)
+
+## 中文
+
+### 修复订单流切换、期货交易日和仓位绘图问题
+
+- **订单流**　切换周期再打开足迹图时，优先加载当前视窗的价档，减少等待和重复读取。修复历史 K 线时间修正后足迹可能没有及时刷新的问题。首次打开或缺少成交记录时，仍需等待数据源回补。
+- **国内期货**　改进通达信合约搜索、连续合约切换和夜盘交易日归属。例如，搜索 `AL0` 后选择「加权」可找到沪铝加权合约。选择「广期所价差」可查看近远月买卖报价，点击月份打开对应合约。可用合约和报价取决于数据源。
+- **仓位绘图**　多头和空头仓位支持「仅鼠标悬停时显示文字」。修复回放到入场前切换标签显示时，已保存的止损调整可能丢失的问题。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.4.8/Locus_0.4.8_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.4.8/Locus_0.4.8_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.4.8_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.4.8_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.8) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.8/README.zh-CN.md)
+
+## English
+
+### Fixes for footprint charts, futures sessions and position drawings
+
+- **Footprint charts.** Switching timeframes and reopening a chart now prioritizes visible price levels and reuses recent trades. Footprints also refresh when historical candle times are corrected. The first load and gaps in trade history may still require a download from your provider.
+- **Chinese futures.** Improved TongDaXin contract search, continuous series selection and trading dates for night sessions. For example, search for `AL0` and choose Weighted to find the aluminum series. Choose GFEX spreads to view calendar spread bids and asks, then select a month to open that contract. Coverage depends on the feed.
+- **Position drawings.** Long and short positions now offer Show labels only on hover. Changing label visibility while replaying bars before entry now preserves saved stop adjustments.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.8/Locus_0.4.8_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.8/Locus_0.4.8_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.8_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.8_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.4.8) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.8/README.en.md)
+
 # Locus v0.4.7
 
 [English](https://github.com/HZXJason/Locus/releases/tag/v0.4.7#english)
