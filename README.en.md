@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.6</a>
+  <a href="#highlights">✨ What's New in v0.4.7</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,19 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.6 · Locus Hub community indicators, legend sorting and timeframe scrolling
+## ✨ v0.4.7 · More market data, AI connections and chart drawing controls
+
+- **Market data and search.** Configure TongDaXin for mainland China quotes and fund flows, or TqSdk for Chinese commodity options chains. Search for BTC/USDT and filter by exchange and instrument type. Depth, latency, historical coverage and available options depend on your provider and account permissions.
+- **Connect an AI client.** In MCP settings, choose a client, enable the market data and analysis tools you need, and follow the connection instructions. For example, ask your client to compare candles across timeframes. Authorize only trusted clients. External AI services process the data you share with them.
+- **Drawings.** Click the active tool group again to see its tools. Fib Time Zone measures two points and projects intervals of 0, 1, 2, 3, 5, 8 and beyond from the first point. Trend-Based Fib Time uses a third point as its origin. Adjust bands, baselines and labels separately. Setting background opacity to zero keeps the lines visible.
+- **Charts and watchlists.** Customize candle colors and workspace appearance, jump to a time and use compact legends in tiled charts. Drag a main chart indicator handle or a manually ordered watchlist row to preview its destination. Press Esc to cancel. Watchlist transfers preserve symbols and sections.
+- **Analysis.** Try the RSI divergence indicator. This release also improves formula execution, replay, position drawings, order book display and hourly history handling.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.7/Locus_0.4.7_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.7/Locus_0.4.7_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.7_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.7_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+## v0.4.6 · Locus Hub community indicators, legend sorting and timeframe scrolling
 
 - **Browse and install.** Open Indicators → Community and choose Sync once or Sync every 6 hours. Explore 11 open-source indicators without signing in. Search for `hzxjason/atr-rails`, inspect the synthetic chart and source, then install it and add it to a chart. [Browse all indicators](https://locuschart.com/en/hub/)
 - **Manage versions.** Locus verifies the signed catalog and downloaded files locally. Installed indicators work offline. Updates preserve versions already in use on charts. Compare versions or edit a copy. A successful sync disables revoked versions. Offline devices learn of revocations when they next sync.
@@ -392,6 +404,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.4.7** — More market data, AI connections and chart drawing controls
 - [x] **v0.4.6** — Locus Hub community indicators, legend sorting and timeframe scrolling
 - [x] **v0.4.5** — Stock screening, quick alerts and indicator styling
 - [x] **v0.4.4** — MT5 quotes, Pine indicators and credential protection

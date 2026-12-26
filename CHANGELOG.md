@@ -1,3 +1,39 @@
+# Locus v0.4.7
+
+[English](https://github.com/HZXJason/Locus/releases/tag/v0.4.7#english)
+
+## 中文
+
+### 更多行情来源、AI 连接与图表绘图升级
+
+- **行情与搜索**　在数据源中配置通达信查看 A 股行情和资金流，或通过天勤查看国内商品期权链。搜索 BTC/USDT 时可按交易所和现货、合约类型筛选。行情深度、延迟、历史长度和期权覆盖取决于数据源与账户权限。
+- **连接 AI**　在 MCP 设置中选择客户端，按需开放行情和分析工具，再按页面提示配置连接。例如让客户端读取当前标的的 K 线并比较不同周期。请只授权可信客户端，发给外部 AI 的数据由相应服务处理。
+- **绘图**　再次点击已选中的工具组展开列表。普通斐波那契时区用两点确定跨度，从第一点按 0、1、2、3、5、8 等档位投射。趋势斐波那契时间用第三点指定起点。可单独调节档间背景、基线和标签，把背景不透明度设为 0 仍能看到线条。
+- **图表与自选**　可自定义 K 线颜色和工作区外观，按时间定位图表，多图布局下使用紧凑图例。拖动主图指标手柄或手动排序的自选行，可预览新位置，按 Esc 取消。自选导入导出保留标的和分段。
+- **分析工具**　新增 RSI 背离指标，改进公式运行、历史回放、仓位绘图、盘口展示及小时线历史数据处理。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.4.7/Locus_0.4.7_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.4.7/Locus_0.4.7_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.4.7_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.4.7_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.7) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.7/README.zh-CN.md)
+
+## English
+
+### More market data, AI connections and chart drawing controls
+
+- **Market data and search.** Configure TongDaXin for mainland China quotes and fund flows, or TqSdk for Chinese commodity options chains. Search for BTC/USDT and filter by exchange and instrument type. Depth, latency, historical coverage and available options depend on your provider and account permissions.
+- **Connect an AI client.** In MCP settings, choose a client, enable the market data and analysis tools you need, and follow the connection instructions. For example, ask your client to compare candles across timeframes. Authorize only trusted clients. External AI services process the data you share with them.
+- **Drawings.** Click the active tool group again to see its tools. Fib Time Zone measures two points and projects intervals of 0, 1, 2, 3, 5, 8 and beyond from the first point. Trend-Based Fib Time uses a third point as its origin. Adjust bands, baselines and labels separately. Setting background opacity to zero keeps the lines visible.
+- **Charts and watchlists.** Customize candle colors and workspace appearance, jump to a time and use compact legends in tiled charts. Drag a main chart indicator handle or a manually ordered watchlist row to preview its destination. Press Esc to cancel. Watchlist transfers preserve symbols and sections.
+- **Analysis.** Try the RSI divergence indicator. This release also improves formula execution, replay, position drawings, order book display and hourly history handling.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.7/Locus_0.4.7_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.7/Locus_0.4.7_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.7_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.7_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.4.7) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.7/README.en.md)
+
 # Locus v0.4.6
 
 [English](https://github.com/HZXJason/Locus/releases/tag/v0.4.6#english)
