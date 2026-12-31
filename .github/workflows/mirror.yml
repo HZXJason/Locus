@@ -12,16 +12,43 @@ permissions:
 concurrency: locus-public-mirror
 jobs:
   mirror:
-    if: github.repository == 'HZXJason/Locus' && github.ref == 'refs/heads/main'
+    if: github.repository == 'HZXJason/Locus' && github.ref == 'refs/heads/release-053-mirror' && inputs.tag == 'v0.5.3'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 300
     steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          fetch-depth: 2
+      - name: Await authenticated v0.5.3 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base=https://dl.locuschart.com/releases/v0.5.3
+          test "$(git rev-parse HEAD^)" = 1760b8b1b756def1dec45de2bdadcb6e84315479
+          for i in {1..480}; do
+            if curl -fs --max-time 15 "$base/ready.json?check=$GITHUB_RUN_ID-$i" -o ready.json; then
+              break
+            fi
+            sleep 30
+          done
+          jq -er .signature ready.json | base64 -d > ready.sig
+          curl -fsS --retry 4 "$base/mirror.json" -o verified.json
+          openssl dgst -sha256 -verify release053.pub -signature ready.sig verified.json
+          jq -e '.latest.tag=="v0.5.3" and (.files|length)==13' verified.json
+          current=$(curl -fsS --retry 3 "https://dl.locuschart.com/latest.json?check=$GITHUB_RUN_ID" | jq -er .tag)
+          test "$current" = v0.5.3
+          echo "MIRROR_DIGEST=$(sha256sum verified.json | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          git push --atomic origin 1760b8b1b756def1dec45de2bdadcb6e84315479:refs/heads/main 1760b8b1b756def1dec45de2bdadcb6e84315479:refs/tags/v0.5.3
+          if ! gh release view v0.5.3 >/dev/null 2>&1; then
+            gh release create v0.5.3 --draft --verify-tag -t "Locus v0.5.3" -F release053.md
+          fi
       - name: Verify every CDN file before publishing the draft
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: HZXJason/Locus
           TAG: ${{ inputs.tag }}
-          DIGEST: ${{ inputs.digest }}
+          DIGEST: ${{ env.MIRROR_DIGEST }}
         shell: python
         run: |
           import hashlib, json, os, re, subprocess as sp
