@@ -1,4 +1,4 @@
-# Installed in HZXJason/Locus by the release coordinator. No access to private source.
+# Installed in the public repository by the release coordinator. No access to private source.
 name: Mirror verified Locus packages
 run-name: Mirror ${{ inputs.tag }} / ${{ inputs.request_id }}
 on:
@@ -12,14 +12,14 @@ permissions:
 concurrency: locus-public-mirror
 jobs:
   mirror:
-    if: github.repository == 'HZXJason/Locus' && github.ref == 'refs/heads/main'
+    if: github.repository_id == '1481786126' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Verify every CDN file before publishing the draft
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: HZXJason/Locus
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ inputs.tag }}
           DIGEST: ${{ inputs.digest }}
         shell: python

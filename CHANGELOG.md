@@ -1,3 +1,45 @@
+# Locus v0.5.6
+
+[English](https://github.com/HZXJason/Locus/releases/tag/v0.5.6#english)
+
+## 中文
+
+### 标的搜索、交易日历与期货成交明细
+
+- **标的搜索**　大列表只渲染可见结果及附近行，减少打开搜索和移动鼠标时的卡顿。
+- **历史数据**　修正美股日线 CSV 纯日期可能提前一天的问题。统一部分外汇和 CFD 图表、回放与指标的交易日边界。已导入且日期错位的文件需要重新导入，显式时间戳保持不变。
+- **图表**　修复 KDJ 等副图被 Pine 信号标记压缩、文字被裁切的问题。新增两种三图布局，支持拖动设置窗口和右键结束画线。
+- **期货成交明细**　在支持的期货合约上查看相邻行情快照之间的成交量变化。一次快照增量可能包含多笔成交，开平根据持仓量变化和成交方向估算。
+- **大单筛选**　打开「同时显示大单明细」，可为当前合约设置最少手数，也可按前一交易日均量的倍数筛选。均量根据本机缓存的快照增量估算，样本可能不完整。
+- **订单流**　开启声音提醒后，查看图表其他区域时也能听到订单流变化提示。
+- **周期和导入**　MT5 支持两分钟周期。国内期货可导入自备的 1 分钟和 5 分钟 CSV，主连数据须自行拼接，离线数据不接续实时行情。
+- **自选和分析工具**　新增自选分类、成交额列、区间动量 RSI 和带筛选的 IIO 指标，支持斐波那契警报模板和批量删除计划。成交额取决于行情源。
+
+macOS [安装包](https://github.com/HZXJason/Locus/releases/download/v0.5.6/Locus_0.5.6_universal.dmg) 沿用 `universal` 文件名，仅支持 Apple M 系列芯片。Intel Mac 请保留 [0.5.1](https://github.com/HZXJason/Locus/releases/tag/v0.5.1)。Windows x64 请沿用原安装格式（EXE 或 MSI）。手动安装包未加 Authenticode 签名，请先核对 SHA-256。应用内更新包有独立签名。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.5.6/Locus_0.5.6_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.5.6/Locus_0.5.6_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.5.6_amd64.deb.sha256`，通过后运行 `sudo apt install ./Locus_0.5.6_amd64.deb`。更新需手动安装。保存凭据需要 Secret Service（如 GNOME Keyring），暂不支持 MT5。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.5.6) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.5.6/README.zh-CN.md)
+
+## English
+
+### Symbol search, trading calendars and the futures tape
+
+- **Symbol search** Search opens and highlights rows more smoothly in large symbol lists.
+- **Historical data** Fixed a one-day shift in US daily CSV imports. Aligned trading days across charts, replay and indicators for selected FX and CFD feeds. Reimport affected date-only files. Explicit timestamps are preserved.
+- **Charts** Fixed Pine signal markers compressing panes such as KDJ and clipping labels. Try two new three-chart layouts, drag settings windows and right-click to finish drawing.
+- **Futures tape** View volume changes between quotes for supported futures contracts. A single snapshot can include several trades. Opening and closing activity is estimated from changes in open interest and trade direction.
+- **Large trades** Enable “Show large trades” and set a minimum lot count per contract or a multiple of the prior trading day’s average volume change. The average uses locally cached snapshots and may reflect an incomplete session.
+- **Order flow** Enable sound alerts to follow changes in order flow while looking elsewhere on the chart.
+- **Intervals and imports** MT5 supports two-minute bars. Import your own one-minute and five-minute mainland futures CSVs. Supply a preassembled continuous series when needed. Offline bars stay separate from live data.
+- **Watchlists and analysis** Added watchlist categories, turnover where supplied by the feed, Range RSI, filtered IIO, Fibonacci alert templates and bulk plan deletion.
+
+macOS [downloads](https://github.com/HZXJason/Locus/releases/download/v0.5.6/Locus_0.5.6_universal.dmg) retain the legacy `universal` filename and require Apple silicon. Intel Mac users can stay on [0.5.1](https://github.com/HZXJason/Locus/releases/tag/v0.5.1). On Windows x64, keep your existing installer format (EXE or MSI). Installers lack Authenticode signatures. Check SHA-256 before manual installation. In-app updates are signed separately.
+
+**Linux preview** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.5.6/Locus_0.5.6_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.5.6/Locus_0.5.6_amd64.deb.sha256). Run `sha256sum -c Locus_0.5.6_amd64.deb.sha256` in the download directory, then `sudo apt install ./Locus_0.5.6_amd64.deb` after verification. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.5.6) · [English guide](https://github.com/HZXJason/Locus/blob/v0.5.6/README.en.md)
+
 # Locus v0.5.4
 
 [English](https://github.com/HZXJason/Locus/releases/tag/v0.5.4#english)

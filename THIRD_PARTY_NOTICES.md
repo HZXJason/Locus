@@ -6,10 +6,12 @@ Generated from the locked npm production dependency graph, the Rust workspace de
 
 License expressions are upstream metadata, not a new license election. The index links to the collected upstream license, copyright and notice texts. For MPL-covered components, the exact upstream source archive is linked with each entry; original upstream code has not been modified by this notice generator. Review the actual release, modifications and applicable obligations before redistribution.
 
-Dependency lock fingerprint: `03a9edb2ba966f880306e0f2151a8d1abc0d2e27dfb517fb6ecf4c3740c0d3f6`
+Dependency lock fingerprint: `ff508c6b01a1ef717234efdeb5cf56d6a9d7b3783cb67be71b7828ab58ffe42d`
 
 ## Dependency index
 
+- **npm: @tanstack/react-virtual 3.15.7** — MIT. [Upstream source](https://www.npmjs.com/package/@tanstack/react-virtual/v/3.15.7). [LICENSE](docs/legal/licenses/part-01.md#notice-277d2a8e459713d6c596)
+- **npm: @tanstack/virtual-core 3.22.5** — MIT. [Upstream source](https://www.npmjs.com/package/@tanstack/virtual-core/v/3.22.5). [LICENSE](docs/legal/licenses/part-01.md#notice-277d2a8e459713d6c596)
 - **npm: @tauri-apps/api 2.12.5** — Apache-2.0 OR MIT. [Upstream source](https://www.npmjs.com/package/@tauri-apps/api/v/2.12.5). [LICENSE-APACHE-2.0](docs/legal/licenses/part-01.md#notice-4bf96504d6e83ce5c6fc) · [LICENSE-MIT](docs/legal/licenses/part-01.md#notice-89ff9689dcf9dd539687)
 - **npm: @tauri-apps/plugin-opener 2.7.3** — MIT OR Apache-2.0. [Upstream source](https://www.npmjs.com/package/@tauri-apps/plugin-opener/v/2.7.3). [LICENSE.spdx](docs/legal/licenses/part-01.md#notice-eb8a6c84630461b352ba)
 - **npm: @types/debug 4.1.13** — MIT. [Upstream source](https://www.npmjs.com/package/@types/debug/v/4.1.13). [LICENSE](docs/legal/licenses/part-01.md#notice-ff82c90f84945c60601e)

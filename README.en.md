@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.5.4</a>
+  <a href="#highlights">✨ What's New in v0.5.6</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,18 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.5.4 · Footprint CVD, moving cost distribution and replay by date
+## ✨ v0.5.6 · Symbol search, trading calendars and the futures tape
+
+- **Symbol search** Search opens and highlights rows more smoothly in large symbol lists.
+- **Historical data** Fixed a one-day shift in US daily CSV imports. Aligned trading days across charts, replay and indicators for selected FX and CFD feeds. Reimport affected date-only files. Explicit timestamps are preserved.
+- **Charts** Fixed Pine signal markers compressing panes such as KDJ and clipping labels. Try two new three-chart layouts, drag settings windows and right-click to finish drawing.
+- **Futures tape** View volume changes between quotes for supported futures contracts. A single snapshot can include several trades. Opening and closing activity is estimated from changes in open interest and trade direction.
+- **Large trades** Enable “Show large trades” and set a minimum lot count per contract or a multiple of the prior trading day’s average volume change. The average uses locally cached snapshots and may reflect an incomplete session.
+- **Order flow** Enable sound alerts to follow changes in order flow while looking elsewhere on the chart.
+- **Intervals and imports** MT5 supports two-minute bars. Import your own one-minute and five-minute mainland futures CSVs. Supply a preassembled continuous series when needed. Offline bars stay separate from live data.
+- **Watchlists and analysis** Added watchlist categories, turnover where supplied by the feed, Range RSI, filtered IIO, Fibonacci alert templates and bulk plan deletion.
+
+## v0.5.4 · Footprint CVD, moving cost distribution and replay by date
 
 - **Order flow** Add Footprint CVD to a regular candlestick chart to track the net volume of buys and sells. It starts at the visible range and resets after gaps. The feed must supply trade direction. An ≈ marks estimates or partial data. On a footprint chart, drag the Σ Δ heading to move the volume profile to the other side.
 - **Moving cost distribution** Add CYQ and move the crosshair to see estimated costs and the share in profit at that bar. The estimate uses loaded prices and volume and assumes long positions. On a continuous futures chart, you can start at the first session after a roll.
@@ -478,6 +489,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.5.6** — Symbol search, trading calendars and the futures tape
 - [x] **v0.5.4** — Footprint CVD, moving cost distribution and replay by date
 - [x] **v0.5.3** — Pine array compatibility and replay trading improvements
 - [x] **v0.5.2** — Custom interval history and backtests (Apple silicon required on Mac)
