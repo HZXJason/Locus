@@ -46,7 +46,7 @@
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://t.me/+YIHaOd-o5bphNzNl">Telegram</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://discord.gg/uD2xf4rhFG">Discord</a>
+  <a href="[https://discord.gg/uD2xf4rhFG](https://discord.gg/ASwjZNydr)">Discord</a>
 </p>
 
 <br />
